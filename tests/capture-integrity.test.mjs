@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { prepare, verify } from '../scripts/capture/bundle.mjs';
+import { prepare, verify, pruneRuns } from '../scripts/capture/bundle.mjs';
 import { sha256 } from '../scripts/software/data.mjs';
 
 const processor = fileURLToPath(new URL('../scripts/capture/bundle.mjs', import.meta.url));
@@ -204,4 +204,44 @@ test('modified site bytes fail hash verification and an existing immutable batch
     assert.throws(() => verify(item.workspace), /Artifact mismatch/);
     assert.equal(cli('import', item.workspace, path.join(item.temporary, 'other-site')).status, 1);
   } finally { item.clean(); }
+});
+
+test('importBundle and pruneRuns garbage-collect superseded runs and pending placeholders while keeping active versions', () => {
+  const first = fixture(), second = fixture();
+  try {
+    const firstState = finishFixture(first);
+    const destination = path.join(first.temporary, 'published');
+    fs.mkdirSync(path.join(destination, 'runs/pending-deadbeef01'), { recursive: true });
+    write(path.join(destination, 'runs/pending-deadbeef01/manifest.json'), '{}');
+    fs.mkdirSync(path.join(destination, 'runs/capture-20260101000000000-keepother'), { recursive: true });
+    writeJson(path.join(destination, 'versions.json'), {
+      schemaVersion: 1,
+      versions: [
+        { version: 'older-lts', captureId: 'capture-20260101000000000-keepother', manifestFile: 'runs/capture-20260101000000000-keepother/manifest.json', manifestSha256: '0'.repeat(64), product: 'fixture-only', status: 'passed' },
+      ],
+    });
+    assert.equal(cli('import', first.workspace, destination).status, 0);
+    assert.equal(fs.existsSync(path.join(destination, 'runs/pending-deadbeef01')), false);
+    assert.equal(fs.existsSync(path.join(destination, `runs/${firstState.id}`)), true);
+    assert.equal(fs.existsSync(path.join(destination, 'runs/capture-20260101000000000-keepother')), true);
+
+    const secondState = finishFixture(second);
+    assert.notEqual(secondState.id, firstState.id);
+    assert.equal(cli('import', second.workspace, destination).status, 0);
+    assert.equal(fs.existsSync(path.join(destination, `runs/${firstState.id}`)), false);
+    assert.equal(fs.existsSync(path.join(destination, `runs/${secondState.id}`)), true);
+    assert.equal(fs.existsSync(path.join(destination, 'runs/capture-20260101000000000-keepother')), true);
+
+    // Also verify duplicate version entries in legacy versions.json are deduplicated and pruned.
+    fs.mkdirSync(path.join(destination, 'runs/capture-20260101000000001-dupold'), { recursive: true });
+    const versions = read(path.join(destination, 'versions.json'));
+    versions.versions.push({ ...versions.versions[0], captureId: 'capture-20260101000000001-dupold', manifestFile: 'runs/capture-20260101000000001-dupold/manifest.json' });
+    writeJson(path.join(destination, 'versions.json'), versions);
+    const pruned = pruneRuns(destination);
+    assert.deepEqual(pruned.removed, ['capture-20260101000000001-dupold']);
+    assert.equal(read(path.join(destination, 'versions.json')).versions.length, 2);
+  } finally {
+    first.clean();
+    second.clean();
+  }
 });

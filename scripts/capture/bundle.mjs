@@ -222,6 +222,47 @@ export function verify(workspace) {
   if (state.status === 'passed' && (state.errors.length || Object.values(state.snapshots).some(snapshot => !snapshot.complete) || read(path.join(workspace, 'examples.json')).examples.some(group => group.status !== 'passed'))) throw new Error('Invalid passed status');
   return { state, manifest };
 }
+export function pruneRuns(destination) {
+  const versionsFile = path.join(destination, 'versions.json');
+  const activeIds = new Set();
+  if (fs.existsSync(versionsFile)) {
+    const versions = read(versionsFile);
+    const seenVersions = new Set();
+    const deduplicated = [];
+    for (const item of versions.versions ?? []) {
+      if (!item || typeof item.version !== 'string' || seenVersions.has(item.version)) continue;
+      seenVersions.add(item.version);
+      deduplicated.push(item);
+      if (typeof item.captureId === 'string') activeIds.add(item.captureId);
+    }
+    if (deduplicated.length !== (versions.versions ?? []).length) {
+      versions.versions = deduplicated;
+      write(versionsFile, versions);
+    }
+  }
+  const lockFile = path.join(destination, 'import-lock.json');
+  if (fs.existsSync(lockFile)) {
+    const lock = read(lockFile);
+    if (typeof lock?.captureId === 'string') activeIds.add(lock.captureId);
+  }
+  const rootManifestFile = path.join(destination, 'manifest.json');
+  if (fs.existsSync(rootManifestFile)) {
+    const rootManifest = read(rootManifestFile);
+    if (typeof rootManifest?.capture?.id === 'string') activeIds.add(rootManifest.capture.id);
+  }
+  const runsDir = path.join(destination, 'runs');
+  const removed = [];
+  if (activeIds.size > 0 && fs.existsSync(runsDir)) {
+    for (const entry of fs.readdirSync(runsDir, { withFileTypes: true })) {
+      if (!entry.isDirectory() || activeIds.has(entry.name)) continue;
+      if (!/^(?:capture|pending)-[a-z0-9-]+$/.test(entry.name)) continue;
+      fs.rmSync(inside(destination, `runs/${entry.name}`), { recursive: true, force: true });
+      removed.push(entry.name);
+    }
+  }
+  removed.sort();
+  return { kept: [...activeIds].sort(), removed };
+}
 export function importBundle(workspace, destination) {
   const { state, manifest } = verify(workspace), source = path.join(workspace, 'site');
   fs.mkdirSync(destination, { recursive: true });
@@ -243,7 +284,8 @@ export function importBundle(workspace, destination) {
   write(path.join(destination, 'import-lock.json.next'), { schemaVersion: 1, ...entry, sourceRepository: state.sourceRepository, sourceSha: state.sourceSha, toolSha: state.toolSha, protocolVersion: 2, dataRevision: null });
   fs.renameSync(path.join(destination, 'import-lock.json.next'), path.join(destination, 'import-lock.json'));
   fs.writeFileSync(path.join(destination, 'manifest.json'), bytes);
-  console.log(JSON.stringify({ imported: state.id, status: state.status, destination }));
+  const pruned = pruneRuns(destination);
+  console.log(JSON.stringify({ imported: state.id, status: state.status, destination, pruned: pruned.removed }));
 }
 export function archive(workspace, destination) {
   const { state, manifest } = verify(workspace);
@@ -266,7 +308,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     else if (command === 'finish') { if (finish(...args).status !== 'passed') process.exitCode = 2; }
     else if (command === 'verify') console.log(JSON.stringify({ valid: true, status: verify(...args).state.status }));
     else if (command === 'import') importBundle(...args);
+    else if (command === 'prune') console.log(JSON.stringify(pruneRuns(...args)));
     else if (command === 'archive') archive(...args);
-    else throw new Error('bundle.mjs prepare|validate-images|finish|verify|import');
+    else throw new Error('bundle.mjs prepare|validate-images|finish|verify|import|prune|archive');
   } catch (error) { console.error(error.stack); process.exitCode = 1; }
 }
