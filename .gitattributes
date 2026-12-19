@@ -1,8 +1,10 @@
 *.sh text eol=lf
 /scripts/capture/** text eol=lf
 /support/capture/** text eol=lf
-/compose/mongo-samples/input/* text eol=lf
+# These files are checked byte-for-byte against the capture summary.
+# Some result sets contain original CRLF or mixed line endings.
+/compose/*-samples/input/** -text
+/compose/*-samples/output/** -text
+/compose/*-samples/meta.json -text
 /compose/mongo-samples/scripts/* text eol=lf
 /compose/mongo-samples/source.json text eol=lf
-/compose/mongo-samples/meta.json text eol=lf
-/compose/mongo-samples/output/** text eol=lf
