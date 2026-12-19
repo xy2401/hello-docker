@@ -81,4 +81,6 @@ Hello Docker 提供 [Ubuntu 26.04 基线](support/capture/ubuntu/Dockerfile)和[
 
 `docs/` 包含手册和实验台，`compose/` 收录本地服务与配套脚本。`scenarios/` 定义场景清单，`labs/` 保存实验源码，`scripts/lib/` 提供公共逻辑，`tests/` 保存测试。`evidence/` 保存 Actions 证据，`.github/workflows/` 定义工作流。
 
+实验台通过 `/playground/?scenario=<场景 ID>` 打开对应的复现计划。选项来自场景清单，手动切换后可复制地址分享。项目路径与命令内容留在本页。
+
 公共视觉模板的副本保存在 `docs/.vitepress/`，构建使用本仓库内的文件。运行时转换与 WASM 资产由独立的 [hello-wasm 仓库](https://github.com/xy2401/hello-wasm)维护。

@@ -91,6 +91,9 @@ export function renderEvidence(root, manifest, directory, options) {
   const stdout = fs.readFileSync(path.join(directory, 'stdout.txt'), 'utf8')
   const stderr = fs.readFileSync(path.join(directory, 'stderr.txt'), 'utf8')
   const page = `# ${escape(manifest.title)}：Actions 验证证据\n\n` +
+    (manifest.output.page === `docs/evidence/${manifest.id}.md`
+      ? `[🧪 实验台](/playground/?scenario=${manifest.id})提供本场景的配置和复现计划。\n\n`
+      : '') +
     `此页面由通过校验的 GitHub Actions 结果生成。原有 Docker 采集结果保留在原目录，本页只表示本试点场景。\n\n` +
     `- 采集时间：${result.capturedAt}\n- 源码提交：\`${result.source.sha}\`\n- 公共工具提交：\`${result.toolSha}\`\n- 平台：\`${result.platform}\`\n- [工作流与完整日志](${result.workflowUrl})\n\n` +
     `## 镜像与环境\n\n${codeBlock(JSON.stringify({ images: result.images, docker: result.engine.Server.Version, compose: result.composeVersion, environment: result.environment }, null, 2))}\n\n` +

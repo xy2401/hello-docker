@@ -62,7 +62,8 @@ docker compose down
 ## 嵌入式、分析 OLAP 与时序（5 套）
 
 - **SQLite 3**（[compose/sqlite-samples](https://github.com/xy2401/hello-docker/tree/main/compose/sqlite-samples)）
-  - 锁定镜像：`debian:bookworm-slim`（内置 SQLite CLI） · 实测 **8 / 8 通过**（`2026-12-19`）
+  - 锁定基础镜像 `debian:bookworm-slim` · SQLite 3.40.1 实测 **8 / 8 通过**（`2026-12-19`）
+  - 首次初始化时，`scripts/seed.sh` 检测到缺少 `sqlite3` 就会通过 APT 联网安装。基础镜像摘要只固定镜像内容，CLI 包版本取决于软件源。离线运行前需预装 CLI。
   - 覆盖：`FILTER`、`json_each`、`ON CONFLICT ... RETURNING`、`FTS5` 与 `EXPLAIN QUERY PLAN`。
 - **DuckDB**（[compose/duckdb-samples](https://github.com/xy2401/hello-docker/tree/main/compose/duckdb-samples)）
   - 锁定镜像：`debian:bookworm-slim`（安装 DuckDB CLI） · 实测 **8 / 8 通过**（`2026-12-19`）

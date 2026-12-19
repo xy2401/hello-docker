@@ -23,7 +23,7 @@ Tag 是可移动的名称，digest 标识内容。多平台索引的 digest 与�
 
 首批公共执行器只允许只读源码挂载；Compose 入门场景不使用持久卷。SQL、MQ 后续接入时，需要明确“每次重新开始”还是“保留状态”，并单独设计恢复与清理策略。
 
-多阶段构建实验检查构建阶段文件不会自动进入最终镜像，见[构建场景](/evidence/image-build)。
+[多阶段构建实验](/playground/?scenario=image-build)检查构建阶段文件是否进入最终镜像。执行结果见[构建证据](/evidence/image-build)。
 
 ## 资料
 

@@ -24,7 +24,7 @@ Kubelet → CRI → containerd / CRI-O → OCI 运行时
 
 ## 最小实验
 
-[单容器场景](/evidence/container-basics)检查进程环境与 `/proc`，输出 Bash 的真实版本。它只验证该场景的执行条件，不足以证明所有隔离机制或安全配置。
+在[🧪 实验台](/playground/?scenario=container-basics)查看单容器场景的命令。[场景证据](/evidence/container-basics)记录进程环境、`/proc` 和 Bash 的实际版本。它只验证该场景的执行条件，不足以证明所有隔离机制或安全配置。
 
 建议依次阅读[隔离与资源](./isolation)、[镜像与存储](./images-storage)、[网络](./network)，再进入[Docker 生命周期](/docker/)。
 

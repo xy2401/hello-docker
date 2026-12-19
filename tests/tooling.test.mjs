@@ -102,6 +102,8 @@ for (const id of ['container-basics', 'image-build', 'compose-http']) test(`${id
   assert.equal(state.result.status, 'passed')
   assert.equal(state.result.execution, 'fixture')
   assert.equal(checkEvidence(state.root, state.manifest, state.output, { allowFixture: true }).scenarioId, id)
+  const { page } = renderEvidence(state.root, state.manifest, state.output, { allowFixture: true })
+  assert(page.includes(`](/playground/?scenario=${id})`))
   assert.throws(() => checkEvidence(state.root, state.manifest, state.output), /Fixture/)
   assert(state.calls.some(call => call.args.includes('rm') || call.args.includes('down')))
 })

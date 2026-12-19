@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue'
-import { withBase } from 'vitepress'
+import { useRouter, withBase } from 'vitepress'
 import catalog from '../data/catalog.json'
 import { formatCommand } from '../../../../scripts/lib/shell.mjs'
 import { evidenceFor, hasActionsEvidence } from '../data/evidence'
+import { usePlaygroundSelection } from '../data/usePlaygroundSelection'
 
 const selectedId = ref(catalog[0].id)
+usePlaygroundSelection(useRouter(), selectedId, 'scenario', catalog.map(scene => scene.id))
 const shell = ref('powershell')
 const projectRoot = ref('D:/path/to/hello-docker')
 const activePanel = ref('plan')

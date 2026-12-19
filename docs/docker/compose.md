@@ -28,7 +28,7 @@ node bin/hello-docker.mjs plan --manifest scenarios/compose-http.json --shell po
 
 先检查插值后的 `docker compose config`，再看健康状态、服务日志和客户端断言。公共脚本会校验插值后的镜像是否仍在清单允许的 digest 集合中。
 
-预计响应是预期条件，[证据页](/evidence/compose-http)只有首轮真实工作流成功后才会显示结果。
+在[🧪 实验台](/playground/?scenario=compose-http)查看服务定义和预期响应。[证据页](/evidence/compose-http)只有首轮真实工作流成功后才会显示结果。
 
 ## 资料与实测实例
 
