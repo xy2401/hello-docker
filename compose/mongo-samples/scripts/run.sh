@@ -45,8 +45,8 @@ mapfile -t scripts <<< "$manifest_inputs"
 for script in "${scripts[@]}"; do
   filename="$(basename -- "$script")"
   rm -f -- "${output_root}/${filename}.json" "${output_root}/${filename}.json.part" \
-    "${records_dir}/${filename}.json" "${records_dir}/${filename}.stdout.txt" \
-    "${records_dir}/${filename}.stderr.txt" "${records_dir}/${filename}.exit-code.txt"
+    "${records_dir}/${filename}.json" "${records_dir}/${filename}.plan.json" "${records_dir}/${filename}.plan.json.part" \
+    "${records_dir}/${filename}.stdout.txt" "${records_dir}/${filename}.stderr.txt" "${records_dir}/${filename}.exit-code.txt"
 done
 rm -f -- "${output_root}/summary.json"
 

@@ -1,1 +1,1 @@
-{"input":"00-movie-count.js","status":"passed","output":"00-movie-count.js.json","error":null}
+{"input":"00-movie-count.js","status":"passed","output":"00-movie-count.js.json","plan":null,"error":null}

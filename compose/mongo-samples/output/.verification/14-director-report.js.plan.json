@@ -1,0 +1,310 @@
+{
+  "explainVersion": "1",
+  "stages": [
+    {
+      "$cursor": {
+        "queryPlanner": {
+          "namespace": "sample_mflix.movies",
+          "parsedQuery": {
+            "$and": [
+              {
+                "directors": {
+                  "$exists": true
+                }
+              },
+              {
+                "directors": {
+                  "$not": {
+                    "$eq": null
+                  }
+                }
+              },
+              {
+                "directors": {
+                  "$not": {
+                    "$eq": []
+                  }
+                }
+              },
+              {
+                "year": {
+                  "$type": [
+                    "number"
+                  ]
+                }
+              }
+            ]
+          },
+          "indexFilterSet": false,
+          "queryHash": "F17F7B13",
+          "planCacheShapeHash": "F17F7B13",
+          "planCacheKey": "AF5B67E7",
+          "optimizationTimeMillis": 0,
+          "maxIndexedOrSolutionsReached": false,
+          "maxIndexedAndSolutionsReached": false,
+          "maxScansToExplodeReached": false,
+          "prunedSimilarIndexes": false,
+          "winningPlan": {
+            "isCached": false,
+            "stage": "PROJECTION_DEFAULT",
+            "transformBy": {
+              "directors": 1,
+              "imdb.rating": 1,
+              "_id": 0
+            },
+            "inputStage": {
+              "stage": "COLLSCAN",
+              "filter": {
+                "$and": [
+                  {
+                    "directors": {
+                      "$exists": true
+                    }
+                  },
+                  {
+                    "directors": {
+                      "$not": {
+                        "$eq": null
+                      }
+                    }
+                  },
+                  {
+                    "directors": {
+                      "$not": {
+                        "$eq": []
+                      }
+                    }
+                  },
+                  {
+                    "year": {
+                      "$type": [
+                        "number"
+                      ]
+                    }
+                  }
+                ]
+              },
+              "direction": "forward"
+            }
+          },
+          "rejectedPlans": []
+        },
+        "executionStats": {
+          "executionSuccess": true,
+          "nReturned": 21107,
+          "executionTimeMillis": 76,
+          "totalKeysExamined": 0,
+          "totalDocsExamined": 21349,
+          "executionStages": {
+            "isCached": false,
+            "stage": "PROJECTION_DEFAULT",
+            "nReturned": 21107,
+            "executionTimeMillisEstimate": 16,
+            "works": 21350,
+            "advanced": 21107,
+            "needTime": 242,
+            "needYield": 0,
+            "saveState": 12,
+            "restoreState": 12,
+            "isEOF": 1,
+            "transformBy": {
+              "directors": 1,
+              "imdb.rating": 1,
+              "_id": 0
+            },
+            "inputStage": {
+              "stage": "COLLSCAN",
+              "filter": {
+                "$and": [
+                  {
+                    "directors": {
+                      "$exists": true
+                    }
+                  },
+                  {
+                    "directors": {
+                      "$not": {
+                        "$eq": null
+                      }
+                    }
+                  },
+                  {
+                    "directors": {
+                      "$not": {
+                        "$eq": []
+                      }
+                    }
+                  },
+                  {
+                    "year": {
+                      "$type": [
+                        "number"
+                      ]
+                    }
+                  }
+                ]
+              },
+              "nReturned": 21107,
+              "executionTimeMillisEstimate": 6,
+              "works": 21350,
+              "advanced": 21107,
+              "needTime": 242,
+              "needYield": 0,
+              "saveState": 12,
+              "restoreState": 12,
+              "isEOF": 1,
+              "direction": "forward",
+              "docsExamined": 21349
+            }
+          }
+        }
+      },
+      "nReturned": 21107,
+      "executionTimeMillisEstimate": 31
+    },
+    {
+      "$unwind": {
+        "path": "$directors"
+      },
+      "nReturned": 23229,
+      "executionTimeMillisEstimate": 41
+    },
+    {
+      "$match": {
+        "directors": {
+          "$not": {
+            "$in": [
+              null,
+              ""
+            ]
+          }
+        }
+      },
+      "nReturned": 23229,
+      "executionTimeMillisEstimate": 41
+    },
+    {
+      "$group": {
+        "_id": "$directors",
+        "movieCount": {
+          "$sum": {
+            "$const": 1
+          }
+        },
+        "averageRating": {
+          "$avg": "$imdb.rating"
+        }
+      },
+      "maxAccumulatorMemoryUsageBytes": {
+        "movieCount": 1387904,
+        "averageRating": 1127672
+      },
+      "totalOutputDataSizeBytes": 3263267,
+      "usedDisk": false,
+      "spills": 0,
+      "spilledDataStorageSize": 0,
+      "numBytesSpilledEstimate": 0,
+      "spilledRecords": 0,
+      "nReturned": 10843,
+      "executionTimeMillisEstimate": 70
+    },
+    {
+      "$sort": {
+        "sortKey": {
+          "movieCount": -1
+        },
+        "limit": 5
+      },
+      "totalDataSizeSortedBytesEstimate": 1541,
+      "usedDisk": false,
+      "spills": 0,
+      "spilledDataStorageSize": 0,
+      "nReturned": 5,
+      "executionTimeMillisEstimate": 70
+    },
+    {
+      "$project": {
+        "movieCount": true,
+        "director": "$_id",
+        "averageRating": {
+          "$round": [
+            "$averageRating",
+            {
+              "$const": 2
+            }
+          ]
+        },
+        "_id": false
+      },
+      "nReturned": 5,
+      "executionTimeMillisEstimate": 70
+    }
+  ],
+  "command": {
+    "aggregate": "movies",
+    "pipeline": [
+      {
+        "$match": {
+          "directors": {
+            "$exists": true,
+            "$ne": null,
+            "$not": {
+              "$eq": []
+            }
+          },
+          "year": {
+            "$type": "number"
+          }
+        }
+      },
+      {
+        "$unwind": "$directors"
+      },
+      {
+        "$match": {
+          "directors": {
+            "$nin": [
+              null,
+              ""
+            ]
+          }
+        }
+      },
+      {
+        "$group": {
+          "_id": "$directors",
+          "movieCount": {
+            "$sum": 1
+          },
+          "averageRating": {
+            "$avg": "$imdb.rating"
+          }
+        }
+      },
+      {
+        "$sort": {
+          "movieCount": -1
+        }
+      },
+      {
+        "$limit": 5
+      },
+      {
+        "$project": {
+          "director": "$_id",
+          "movieCount": 1,
+          "averageRating": {
+            "$round": [
+              "$averageRating",
+              2
+            ]
+          },
+          "_id": 0
+        }
+      }
+    ],
+    "cursor": {},
+    "$db": "sample_mflix"
+  },
+  "ok": 1
+}

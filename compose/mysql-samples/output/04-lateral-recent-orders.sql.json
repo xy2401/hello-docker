@@ -1,0 +1,9 @@
+[
+{"customer_id":1,"customer_name":"Customer-001","order_id":118,"total_cents":85642,"created_at":"2026-10-01 00:59:00"},
+{"customer_id":1,"customer_name":"Customer-001","order_id":236,"total_cents":85084,"created_at":"2026-10-01 01:58:00"},
+{"customer_id":2,"customer_name":"Customer-002","order_id":60,"total_cents":51340,"created_at":"2026-10-01 00:30:00"},
+{"customer_id":2,"customer_name":"Customer-002","order_id":178,"total_cents":50782,"created_at":"2026-10-01 01:29:00"},
+{"customer_id":3,"customer_name":"Customer-003","order_id":61,"total_cents":59259,"created_at":"2026-10-01 00:30:30"},
+{"customer_id":3,"customer_name":"Customer-003","order_id":179,"total_cents":58701,"created_at":"2026-10-01 01:29:30"},
+{"customer_id":4,"customer_name":"Customer-004","order_id":null,"total_cents":null,"created_at":null}
+]

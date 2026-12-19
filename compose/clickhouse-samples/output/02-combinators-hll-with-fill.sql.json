@@ -1,0 +1,50 @@
+[
+  {
+    "bucket": "2026-10-01 00:00:00",
+    "total_requests": 112,
+    "error_5xx": 9,
+    "approx_uv": 105
+  },
+  {
+    "bucket": "2026-10-01 00:15:00",
+    "total_requests": 113,
+    "error_5xx": 9,
+    "approx_uv": 105
+  },
+  {
+    "bucket": "2026-10-01 00:30:00",
+    "total_requests": 112,
+    "error_5xx": 8,
+    "approx_uv": 105
+  },
+  {
+    "bucket": "2026-10-01 00:45:00",
+    "total_requests": 0,
+    "error_5xx": 0,
+    "approx_uv": 0
+  },
+  {
+    "bucket": "2026-10-01 01:00:00",
+    "total_requests": 112,
+    "error_5xx": 7,
+    "approx_uv": 105
+  },
+  {
+    "bucket": "2026-10-01 01:15:00",
+    "total_requests": 113,
+    "error_5xx": 9,
+    "approx_uv": 105
+  },
+  {
+    "bucket": "2026-10-01 01:30:00",
+    "total_requests": 112,
+    "error_5xx": 8,
+    "approx_uv": 105
+  },
+  {
+    "bucket": "2026-10-01 01:45:00",
+    "total_requests": 113,
+    "error_5xx": 8,
+    "approx_uv": 105
+  }
+]

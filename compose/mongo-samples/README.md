@@ -176,20 +176,19 @@ JSON 只保存表达式直接返回的值。`find(...).toArray()` 和 `aggregate
 
 ### 真实验证
 
-2026-10-07 在 WSL Ubuntu-26.04 中复用已有 Podman 容器 `mongo-demo`，MongoDB 7.0.43、mongosh 2.12.0，实际执行本组纯语句：
+2026-12-19 按当前 `compose.yaml` 启动固定摘要的 `mongo:8.0` 容器（MongoDB 8.0.29、mongosh 2.10.0），导入官方 `sampledata.archive` 后实际执行本组纯语句：
 
 | 项目 | 结果 |
 | --- | --- |
 | 输入表达式 | 22 个，来源覆盖上游 15 个业务入口和 21 处集合调用 |
 | 通过 / 失败 / 跳过 / 未执行 | 20 / 0 / 2 / 0 |
-| 成功生成结果文件 | 20 个同名 `.js.json` |
+| 成功生成结果文件 | 20 个同名 `.js.json`（仅保存直接返回值） |
+| 执行计划与耗时记录 | 10 个只读查询/聚合案例在 `output/.verification/*.plan.json` 保存 `.explain('executionStats')` JSON，并在汇总中记录阶段摘要、扫描键数/文档数、耗时与 SHA-256 |
 | 跳过项 | `15-search-movies.js`、`16-vector-search.js`，额外搜索条件未启用 |
 | 样例库数量 | 执行前后均为 21,349 部电影、41,079 条评论 |
 | 本批次临时数据库 | 验证后全部清理 |
 
 可以查看 [查询列表](output/01-list-movies.js.json)、[插入结果](output/04-insert-one.js.json)、[最新评论](output/12-comments-report.js.json)、[年份统计](output/13-year-report.js.json) 和 [索引列表](output/18-list-indexes.js.json)。每项都是直接结果，没有验证信息外层包装。年份统计得到 108 个年份分组、21,314 条数值年份电影，数量与包含非数值年份的样例库总数不同。
-
-Compose 镜像仍固定为 MongoDB 8.0；本轮使用现有 7.0.43 容器，没有拉取镜像或重新下载样例归档。本次把脚本复制进现有容器，再将结果复制回宿主机；按 Compose 文件启动时，`output/` 通过绑定挂载直接共享。这轮结果不表示完成了 MongoDB 8.0 或额外搜索环境的运行验收。
 
 补充回归确认：按元数据调整执行顺序，未列入清单的输入不会运行；来源文件缺失或 JSON 损坏仍可生成查询结果；增删改失败时停止后续案例、清理本项临时库且不生成成功结果。回归数据和日志保存在 Git 忽略的 `.artifacts/mflix-meta-fixtures/`，未混入这里的成功查询结果。
 

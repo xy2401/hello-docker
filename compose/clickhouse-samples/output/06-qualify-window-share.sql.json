@@ -1,0 +1,26 @@
+[
+  {
+    "category": "云存储",
+    "sku": "CBS-ESSD",
+    "revenue_cents": 2190000,
+    "category_share_pct": 54.07
+  },
+  {
+    "category": "云存储",
+    "sku": "COS-STD",
+    "revenue_cents": 1320000,
+    "category_share_pct": 32.59
+  },
+  {
+    "category": "计算实例",
+    "sku": "CVM-16C32G",
+    "revenue_cents": 2420000,
+    "category_share_pct": 46.27
+  },
+  {
+    "category": "计算实例",
+    "sku": "CVM-8C16G",
+    "revenue_cents": 1850000,
+    "category_share_pct": 35.37
+  }
+]

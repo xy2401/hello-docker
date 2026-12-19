@@ -1,0 +1,38 @@
+[
+  {
+    "trade_id": 1,
+    "currency": "EUR",
+    "trade_ts": "2026-10-01 08:15:00",
+    "amount": 1200,
+    "quote_ts": "2026-10-01 08:00:00",
+    "rate_to_usd": 1.085,
+    "usd_notional": 1302
+  },
+  {
+    "trade_id": 2,
+    "currency": "EUR",
+    "trade_ts": "2026-10-01 09:40:00",
+    "amount": 2500,
+    "quote_ts": "2026-10-01 09:00:00",
+    "rate_to_usd": 1.089,
+    "usd_notional": 2722.5
+  },
+  {
+    "trade_id": 3,
+    "currency": "JPY",
+    "trade_ts": "2026-10-01 09:10:00",
+    "amount": 150000,
+    "quote_ts": "2026-10-01 08:00:00",
+    "rate_to_usd": 0.0068,
+    "usd_notional": 1020
+  },
+  {
+    "trade_id": 4,
+    "currency": "JPY",
+    "trade_ts": "2026-10-01 09:50:00",
+    "amount": 200000,
+    "quote_ts": "2026-10-01 09:30:00",
+    "rate_to_usd": 0.0069,
+    "usd_notional": 1380
+  }
+]

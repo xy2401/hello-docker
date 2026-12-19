@@ -1,0 +1,12 @@
+-> Sort: c.id, `(top_o.total_cents is null)`, top_o.total_cents DESC  (actual time=0.186..0.186 rows=7 loops=1)
+    -> Stream results  (cost=25.2 rows=12) (actual time=0.13..0.181 rows=7 loops=1)
+        -> Nested loop left join  (cost=25.2 rows=12) (actual time=0.128..0.177 rows=7 loops=1)
+            -> Invalidate materialized tables (row from c)  (cost=6.25 rows=6) (actual time=0.0128..0.0267 rows=4 loops=1)
+                -> Filter: (c.tier = 'VIP')  (cost=6.25 rows=6) (actual time=0.0118..0.0255 rows=4 loops=1)
+                    -> Table scan on c  (cost=6.25 rows=60) (actual time=0.0109..0.0211 rows=60 loops=1)
+            -> Table scan on top_o  (cost=2.81..3 rows=2) (actual time=0.0259..0.026 rows=1.5 loops=4)
+                -> Materialize (invalidate on row from c)  (cost=2.63..2.63 rows=2) (actual time=0.0256..0.0256 rows=1.5 loops=4)
+                    -> Limit: 2 row(s)  (cost=2.43 rows=2) (actual time=0.0228..0.0229 rows=1.5 loops=4)
+                        -> Sort: o.total_cents DESC, o.id DESC, limit input to 2 row(s) per chunk  (cost=2.43 rows=6.94) (actual time=0.0226..0.0227 rows=1.5 loops=4)
+                            -> Index lookup on o using idx_orders_customer_total (customer_id=c.id, status='PAID')  (cost=2.43 rows=6.94) (actual time=0.00909..0.0194 rows=16.5 loops=4)
+

@@ -1,0 +1,13 @@
+-> Sort: tree.depth, tree.id  (cost=7.55..7.55 rows=2) (actual time=0.094..0.0943 rows=4 loops=1)
+    -> Table scan on tree  (cost=5.89..7.15 rows=2) (actual time=0.0698..0.0704 rows=4 loops=1)
+        -> Materialize recursive CTE tree  (cost=4.63..4.63 rows=2) (actual time=0.0694..0.0694 rows=4 loops=1)
+            -> Filter: (categories.parent_id is null)  (cost=0.85 rows=1) (actual time=0.0153..0.0181 rows=1 loops=1)
+                -> Table scan on categories  (cost=0.85 rows=6) (actual time=0.0147..0.0167 rows=6 loops=1)
+            -> Repeat until convergence
+                -> Filter: (locate(concat('/',c.id,'/'),t.id_path) = 0)  (cost=3.58 rows=1) (actual time=0.0106..0.0114 rows=1 loops=3)
+                    -> Inner hash join (c.parent_id = t.id)  (cost=3.58 rows=1) (actual time=0.00787..0.00851 rows=1 loops=3)
+                        -> Table scan on c  (cost=0.351 rows=6) (actual time=0.00129..0.00186 rows=6 loops=3)
+                        -> Hash
+                            -> Filter: (t.depth < 10)  (cost=2.73 rows=1) (actual time=0.00104..0.00122 rows=1.33 loops=3)
+                                -> Scan new records on t  (cost=2.73 rows=2) (actual time=671e-6..764e-6 rows=1.33 loops=3)
+

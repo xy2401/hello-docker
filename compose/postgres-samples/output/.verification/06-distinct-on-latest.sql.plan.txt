@@ -1,0 +1,12 @@
+Unique  (cost=14.89..16.09 rows=4 width=44) (actual time=0.176..0.197 rows=4.00 loops=1)
+  Buffers: shared hit=12
+  ->  Sort  (cost=14.89..15.49 rows=240 width=44) (actual time=0.176..0.183 rows=240.00 loops=1)
+        Sort Key: service, reported_at DESC, id DESC
+        Sort Method: quicksort  Memory: 40kB
+        Buffers: shared hit=12
+        ->  Seq Scan on service_heartbeats  (cost=0.00..5.40 rows=240 width=44) (actual time=0.009..0.026 rows=240.00 loops=1)
+              Buffers: shared hit=3
+Planning:
+  Buffers: shared hit=136
+Planning Time: 0.545 ms
+Execution Time: 0.259 ms

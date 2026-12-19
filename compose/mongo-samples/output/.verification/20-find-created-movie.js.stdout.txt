@@ -1,1 +1,1 @@
-{"input":"20-find-created-movie.js","status":"passed","output":"20-find-created-movie.js.json","error":null}
+{"input":"20-find-created-movie.js","status":"passed","output":"20-find-created-movie.js.json","plan":".verification/20-find-created-movie.js.plan.json","error":null}

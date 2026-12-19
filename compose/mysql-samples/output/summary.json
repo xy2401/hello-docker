@@ -1,0 +1,255 @@
+{
+  "cases": [
+    {
+      "id": "01-null-safe-keyset-pagination",
+      "input": "01-null-safe-keyset-pagination.sql",
+      "output": "01-null-safe-keyset-pagination.sql.json",
+      "status": "passed",
+      "execution": {
+        "metrics": [
+          {
+            "unit": "rows",
+            "label": "产出行数",
+            "value": 6
+          },
+          {
+            "unit": "rows",
+            "label": "算子累计处理行",
+            "value": 208
+          }
+        ],
+        "summary": "Limit: 6 row(s) ← Filter: ((orders.coupon_code <=> NULL) and ((ord…",
+        "durationMs": 0.268
+      },
+      "planFormat": "text",
+      "planOutput": ".verification/01-null-safe-keyset-pagination.sql.plan.txt",
+      "planSha256": "4ea728e6d1398f405ffe74290d90739bc250f56cd8da653460b1bc10afca5ee5",
+      "inputSha256": "279abe364b82ee9005946a1ca230929b4f8587f19594f0c6dfc5f10d652560cb",
+      "outputSha256": "aedd898295bacdec77997f28867a18a1ce22fe26d6102c9e7d779eb6432a6630"
+    },
+    {
+      "id": "02-nulls-last-ordering",
+      "input": "02-nulls-last-ordering.sql",
+      "output": "02-nulls-last-ordering.sql.json",
+      "status": "passed",
+      "execution": {
+        "metrics": [
+          {
+            "unit": "rows",
+            "label": "产出行数",
+            "value": 8
+          },
+          {
+            "unit": "rows",
+            "label": "算子累计处理行",
+            "value": 78
+          }
+        ],
+        "summary": "Limit: 8 row(s) ← Sort: (orders.shipped_at is null), orders.shippe…",
+        "durationMs": 0.216
+      },
+      "planFormat": "text",
+      "planOutput": ".verification/02-nulls-last-ordering.sql.plan.txt",
+      "planSha256": "39e071a4b55759e71ea1ac0e5143682d496f4dde782786db7beb8371b10485dd",
+      "inputSha256": "9130509d70a608ef8909d8f67bfe876206ba991480a53795888a957e7236dd0e",
+      "outputSha256": "903542f02cf5d571f6499dc28a6abc587c791cf0a99e1816700813865dc04e30"
+    },
+    {
+      "id": "03-conditional-agg-gapfill",
+      "input": "03-conditional-agg-gapfill.sql",
+      "output": "03-conditional-agg-gapfill.sql.json",
+      "status": "passed",
+      "execution": {
+        "metrics": [
+          {
+            "unit": "rows",
+            "label": "产出行数",
+            "value": 8
+          },
+          {
+            "unit": "rows",
+            "label": "算子累计处理行",
+            "value": 932
+          }
+        ],
+        "summary": "Nested loop left join ← Sort: s.bucket",
+        "durationMs": 0.563
+      },
+      "planFormat": "text",
+      "planOutput": ".verification/03-conditional-agg-gapfill.sql.plan.txt",
+      "planSha256": "3e75e31512fb85306c9372ffecd44af6aca86aa6eb4bb3e8e5eb8ce5ce112af5",
+      "inputSha256": "386fdb36dd733127622304bf8a6592e96f5f105b4d905125cefa3554427763e8",
+      "outputSha256": "e653ccc12b04a938108e48cde8c454e06157fd8b8d3da38158a9b5e15947f144"
+    },
+    {
+      "id": "04-lateral-recent-orders",
+      "input": "04-lateral-recent-orders.sql",
+      "output": "04-lateral-recent-orders.sql.json",
+      "status": "passed",
+      "execution": {
+        "metrics": [
+          {
+            "unit": "rows",
+            "label": "产出行数",
+            "value": 7
+          },
+          {
+            "unit": "rows",
+            "label": "算子累计处理行",
+            "value": 89
+          }
+        ],
+        "summary": "Sort: c.id, `(top_o.total_cents is null)`, top_o… ← Stream results",
+        "durationMs": 0.186
+      },
+      "planFormat": "text",
+      "planOutput": ".verification/04-lateral-recent-orders.sql.plan.txt",
+      "planSha256": "b40c7898968e1fb2386f21d8c754fe6cbf20609beab3a69abbd16af1f4b5facf",
+      "inputSha256": "2e61fd0f54018f6af8461921e2713973ed16d61a0588fd29b1c7ca813ef781e9",
+      "outputSha256": "0a5eb0afde917309df6a247a27f3b462f381cbbb2ed8b9c14be009b87b693428"
+    },
+    {
+      "id": "05-recursive-cte-hierarchy",
+      "input": "05-recursive-cte-hierarchy.sql",
+      "output": "05-recursive-cte-hierarchy.sql.json",
+      "status": "passed",
+      "execution": {
+        "metrics": [
+          {
+            "unit": "rows",
+            "label": "产出行数",
+            "value": 4
+          },
+          {
+            "unit": "rows",
+            "label": "算子累计处理行",
+            "value": 43
+          }
+        ],
+        "summary": "Sort: tree.depth, tree.id ← Table scan on tree",
+        "durationMs": 0.0943
+      },
+      "planFormat": "text",
+      "planOutput": ".verification/05-recursive-cte-hierarchy.sql.plan.txt",
+      "planSha256": "95971446530910d37dfb469fdc5b48dc495a86291db433ddc89aea350a8cff8c",
+      "inputSha256": "28c79c9a4d580f0e7694849dcbb4a15a81bab74be5b91c868b6f67fb948c241e",
+      "outputSha256": "51d81ddc7ff0938e7fc10c01561dc2b802f986e3f22aa697f2c01ccb4c6871ca"
+    },
+    {
+      "id": "06-window-topn-ranking",
+      "input": "06-window-topn-ranking.sql",
+      "output": "06-window-topn-ranking.sql.json",
+      "status": "passed",
+      "execution": {
+        "metrics": [
+          {
+            "unit": "rows",
+            "label": "产出行数",
+            "value": 4
+          },
+          {
+            "unit": "rows",
+            "label": "算子累计处理行",
+            "value": 38
+          }
+        ],
+        "summary": "Sort: ranked.category, ranked.rn ← Filter: (ranked.rn <= 2)",
+        "durationMs": 0.0708
+      },
+      "planFormat": "text",
+      "planOutput": ".verification/06-window-topn-ranking.sql.plan.txt",
+      "planSha256": "05156a50ba1808e908521c5ff968e3a6b7a11d556bfbfaf60e4e78dfb6e65028",
+      "inputSha256": "e384400d2a42ed69d8c6f091f0c4903746d9621787db9b312f2dcf5698b82866",
+      "outputSha256": "7f3f92f9b22713584afcce16da1a2563cf6208b54ea8db0a2dc528ff8edaef7e"
+    },
+    {
+      "id": "07-json-multivalued-index",
+      "input": "07-json-multivalued-index.sql",
+      "output": "07-json-multivalued-index.sql.json",
+      "status": "passed",
+      "execution": {
+        "metrics": [
+          {
+            "unit": "rows",
+            "label": "产出行数",
+            "value": 8
+          },
+          {
+            "unit": "rows",
+            "label": "算子累计处理行",
+            "value": 136
+          }
+        ],
+        "summary": "Limit: 8 row(s) ← Sort: o.id, jt.sku, limit input to 8 row(s) per …",
+        "durationMs": 0.207
+      },
+      "planFormat": "text",
+      "planOutput": ".verification/07-json-multivalued-index.sql.plan.txt",
+      "planSha256": "0719caceb6f4b6a02d63c3ade6ee2b770488ec19afb8643bbb23dfe7ce1806d8",
+      "inputSha256": "f628b71f75abcb214d6495b5f053379bc23cb74c303fe402ea217adf7836b174",
+      "outputSha256": "1fd59c6b8bef059dcc6fcb9552aa46a72a616b553e9c19be105a637e26c06b45"
+    },
+    {
+      "id": "08-ngram-fulltext-search",
+      "input": "08-ngram-fulltext-search.sql",
+      "output": "08-ngram-fulltext-search.sql.json",
+      "status": "passed",
+      "execution": {
+        "metrics": [
+          {
+            "unit": "rows",
+            "label": "产出行数",
+            "value": 2
+          },
+          {
+            "unit": "rows",
+            "label": "算子累计处理行",
+            "value": 6
+          }
+        ],
+        "summary": "Sort row IDs: relevance_score DESC, kb_articles.… ← Filter: (match kb_articles.title,kb_articles.sum…",
+        "durationMs": 0.0229
+      },
+      "planFormat": "text",
+      "planOutput": ".verification/08-ngram-fulltext-search.sql.plan.txt",
+      "planSha256": "701e289d8c11cdc8fde4cac9da457e72c7ba31d031cb14b26f907046a23315c4",
+      "inputSha256": "5a90f7e7ef87e84b0705a467ff05c036425c0d5520122c6368b0ed9cd90c1833",
+      "outputSha256": "4579f21b340a9a667bf4f81f8c698cf5a5e5776b34a7fcd0a1f6959b88a8c036"
+    }
+  ],
+  "runId": "20261219T031103Z-276",
+  "counts": {
+    "failed": 0,
+    "passed": 8,
+    "not-run": 0,
+    "skipped": 0
+  },
+  "status": "completed",
+  "database": {
+    "after": {
+      "orders": 1200,
+      "api_logs": 435,
+      "customers": 60,
+      "categories": 6,
+      "kb_articles": 4,
+      "product_sales": 6
+    },
+    "before": {
+      "orders": 1200,
+      "api_logs": 435,
+      "customers": 60,
+      "categories": 6,
+      "kb_articles": 4,
+      "product_sales": 6
+    },
+    "engine": "MySQL 8.4.11 · mysql 8.4.11",
+    "version": "8.4.11",
+    "clientVersion": "8.4.11",
+    "sampleCountsUnchanged": true
+  },
+  "metaSha256": "5b63d56a3c19484aef6bd54a87d0f3b301219e237a9a02c589c2889a46991a6d",
+  "seedSha256": "4de270d0438b3aa9873633161514c31d2cf2c95a53735e0699c5b260dd737587",
+  "generatedAt": "2026-12-19T03:11:06Z",
+  "runnerSha256": "70d2960c542021eef9494454d3773fade1a718a6026f15121cb312e3c9744b5c",
+  "schemaVersion": 1
+}

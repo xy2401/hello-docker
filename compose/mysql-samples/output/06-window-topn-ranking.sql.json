@@ -1,0 +1,6 @@
+[
+{"category":"存储组件","sku":"SKU-DB-01","product_name":"NVMe 高速缓存盘","revenue_cents":920000,"rn":1},
+{"category":"存储组件","sku":"SKU-DB-02","product_name":"企业级 RAID 控制器","revenue_cents":780000,"rn":2},
+{"category":"网络设备","sku":"SKU-NET-02","product_name":"TOR 核心交换机","revenue_cents":1450000,"rn":1},
+{"category":"网络设备","sku":"SKU-NET-01","product_name":"25G 万兆网卡","revenue_cents":860000,"rn":2}
+]

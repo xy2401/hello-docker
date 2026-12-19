@@ -1,0 +1,317 @@
+{
+  "schemaVersion": 1,
+  "runId": "20261219T031242Z-789",
+  "generatedAt": "2026-12-19T03:12:55.387Z",
+  "status": "completed",
+  "metaSha256": "26a52d4ece2b4b0137c49733eeec83d233ca486d4559b612626d870d641da7b5",
+  "runnerSha256": "ba8439fe103050726d54215e07014f2169c5fd318f8d6f437fb5e79d7552f86d",
+  "seedSha256": "679d6e6e71a4c29806f8e4c7342296461351099e6cb64200be2ad54038e1dda1",
+  "database": {
+    "engine": "ClickHouse 25.8.32.4 · clickhouse-client",
+    "sampleCountsUnchanged": true
+  },
+  "counts": {
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "not-run": 0
+  },
+  "cases": [
+    {
+      "id": "01-sparse-pk-keyset-pagination",
+      "input": "01-sparse-pk-keyset-pagination.sql",
+      "status": "passed",
+      "inputSha256": "50a25d755c6f0cb6cff9b893588bda01b933184ae6b4fa61c64314294a9c2394",
+      "output": "01-sparse-pk-keyset-pagination.sql.json",
+      "outputSha256": "7c7a1e5996621ba6e2f08aeb282440e14c0a5628541d7132a177b5dcfd791176",
+      "planOutput": ".verification/01-sparse-pk-keyset-pagination.sql.plan.txt",
+      "planFormat": "text",
+      "planSha256": "25d050b43e4de22978c8353ee55dd3da538fc5d2268c3761c46478c84854160a",
+      "execution": {
+        "durationMs": 4.43,
+        "summary": "Expression (Project names) ← LazilyRead (Lazily Read) ← Limit (preliminary LIMIT (without OFFSET) · Granules 4/15",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 6,
+            "unit": "rows"
+          },
+          {
+            "label": "扫描行数",
+            "value": 1918,
+            "unit": "rows"
+          },
+          {
+            "label": "读取字节",
+            "value": 27663,
+            "unit": "B"
+          },
+          {
+            "label": "颗粒剪枝",
+            "value": "4/15",
+            "unit": "granules"
+          }
+        ]
+      }
+    },
+    {
+      "id": "02-combinators-hll-with-fill",
+      "input": "02-combinators-hll-with-fill.sql",
+      "status": "passed",
+      "inputSha256": "8a199fb00a524c9af3ad64f322035093a318014f6518e3d812a69b8a6e044574",
+      "output": "02-combinators-hll-with-fill.sql.json",
+      "outputSha256": "aab1ed8ae5b44efcb803f7cfa1ebc3c73e5d81336555230840cb3c59e0917586",
+      "planOutput": ".verification/02-combinators-hll-with-fill.sql.plan.txt",
+      "planFormat": "text",
+      "planSha256": "9243032dac3cc792530c93cc327de9391cc927ad813f337d2d96e2c78494d9c6",
+      "execution": {
+        "durationMs": 4.81,
+        "summary": "Expression (Project names) ← Filling ← Sorting (Sorting for ORDER BY) · Granules 2/15",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 8,
+            "unit": "rows"
+          },
+          {
+            "label": "扫描行数",
+            "value": 1024,
+            "unit": "rows"
+          },
+          {
+            "label": "读取字节",
+            "value": 15399,
+            "unit": "B"
+          },
+          {
+            "label": "颗粒剪枝",
+            "value": "2/15",
+            "unit": "granules"
+          }
+        ]
+      }
+    },
+    {
+      "id": "03-numeric-bucket-histogram",
+      "input": "03-numeric-bucket-histogram.sql",
+      "status": "passed",
+      "inputSha256": "08ae8784feb346a06951228c116437a685a483427bc0c227d67e65c793398106",
+      "output": "03-numeric-bucket-histogram.sql.json",
+      "outputSha256": "49cee38b558c974ed8776a1b4086eda88fdd8ba72358bb5a31badb75065e9e7e",
+      "planOutput": ".verification/03-numeric-bucket-histogram.sql.plan.txt",
+      "planFormat": "text",
+      "planSha256": "e7eb7726ed432cabd111661f0004f928bda6f80c947e218dbd0bcb5308d43481",
+      "execution": {
+        "durationMs": 4.48,
+        "summary": "Expression ((Project names + (Before ORDER BY + Projection) ← Sorting (Sorting for ORDER BY) ← Expression ((Before ORDER BY + Projection) · Granules 5/15",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 5,
+            "unit": "rows"
+          },
+          {
+            "label": "扫描行数",
+            "value": 2560,
+            "unit": "rows"
+          },
+          {
+            "label": "读取字节",
+            "value": 12854,
+            "unit": "B"
+          },
+          {
+            "label": "颗粒剪枝",
+            "value": "5/15",
+            "unit": "granules"
+          }
+        ]
+      }
+    },
+    {
+      "id": "04-asof-join-fx-rates",
+      "input": "04-asof-join-fx-rates.sql",
+      "status": "passed",
+      "inputSha256": "ebb15b711fa15789d170affdc52938e53c431a4e968cf61fc1645c029a5e3435",
+      "output": "04-asof-join-fx-rates.sql.json",
+      "outputSha256": "73bea124e8a51a77a8667124ecb73743d33526b0367d25ce4713199ab0183157",
+      "planOutput": ".verification/04-asof-join-fx-rates.sql.plan.txt",
+      "planFormat": "text",
+      "planSha256": "1f549c9c8e07cb07089f5518dfda70ae37d3be993fad46d1ad8a993b654262a1",
+      "execution": {
+        "durationMs": 3,
+        "summary": "Expression ((Project names + (Before ORDER BY + Projection) ← Sorting (Sorting for ORDER BY) ← Expression ((Before ORDER BY + Projection) · Granules 1/1",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 4,
+            "unit": "rows"
+          },
+          {
+            "label": "扫描行数",
+            "value": 9,
+            "unit": "rows"
+          },
+          {
+            "label": "读取字节",
+            "value": 193,
+            "unit": "B"
+          },
+          {
+            "label": "颗粒剪枝",
+            "value": "1/1",
+            "unit": "granules"
+          }
+        ]
+      }
+    },
+    {
+      "id": "05-limit-by-topn",
+      "input": "05-limit-by-topn.sql",
+      "status": "passed",
+      "inputSha256": "f797b9537e088ef10c4f5b7208c900f5f3c140ba555833c737f1bd360be4d3c4",
+      "output": "05-limit-by-topn.sql.json",
+      "outputSha256": "e53f57f94cffcfa43467fcc029c27d5b608923fedeebf0f69e3b6e7574e24f81",
+      "planOutput": ".verification/05-limit-by-topn.sql.plan.txt",
+      "planFormat": "text",
+      "planSha256": "05c89d657666f820eb408e2a7a32a9293baddf81e4ea66d334b69374a53a204b",
+      "execution": {
+        "durationMs": 2.48,
+        "summary": "Expression (Project names) ← LimitBy ← Expression (Before LIMIT BY) · Granules 1/1",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 4,
+            "unit": "rows"
+          },
+          {
+            "label": "扫描行数",
+            "value": 6,
+            "unit": "rows"
+          },
+          {
+            "label": "读取字节",
+            "value": 388,
+            "unit": "B"
+          },
+          {
+            "label": "颗粒剪枝",
+            "value": "1/1",
+            "unit": "granules"
+          }
+        ]
+      }
+    },
+    {
+      "id": "06-qualify-window-share",
+      "input": "06-qualify-window-share.sql",
+      "status": "passed",
+      "inputSha256": "4fe76aa0d9d7bdd5710f91f52a0fb146e4bd2d96581a8cceb641cd67e3a05eae",
+      "output": "06-qualify-window-share.sql.json",
+      "outputSha256": "c7d7f85c8488419d0028707dffed1e7ad4fdfcf6431c61d3e3388937acdbaaec",
+      "planOutput": ".verification/06-qualify-window-share.sql.plan.txt",
+      "planFormat": "text",
+      "planSha256": "da6bdb9515501868718e9856e5d9de2fb0b7ca8dc651cdc92bd6c5830d70e4fb",
+      "execution": {
+        "durationMs": 2.94,
+        "summary": "Expression ((Project names + (Before ORDER BY + Projection) ← Sorting (Sorting for ORDER BY) ← Expression ((Before ORDER BY + Projection) · Granules 1/1",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 4,
+            "unit": "rows"
+          },
+          {
+            "label": "扫描行数",
+            "value": 6,
+            "unit": "rows"
+          },
+          {
+            "label": "读取字节",
+            "value": 196,
+            "unit": "B"
+          },
+          {
+            "label": "颗粒剪枝",
+            "value": "1/1",
+            "unit": "granules"
+          }
+        ]
+      }
+    },
+    {
+      "id": "07-array-exists-same-element",
+      "input": "07-array-exists-same-element.sql",
+      "status": "passed",
+      "inputSha256": "9be2b57f9ffad42743f2d77abf50a46ff2ac09e10a841ed62e9fc90abd298dfe",
+      "output": "07-array-exists-same-element.sql.json",
+      "outputSha256": "166fafbd1f1b7959cac13419c6cd624aef705cd8c966bcaecfc0c1ffa6589ecb",
+      "planOutput": ".verification/07-array-exists-same-element.sql.plan.txt",
+      "planFormat": "text",
+      "planSha256": "80558c4f0c742cbd629419823a44ad7264efe9aa38decf594801be649b464dec",
+      "execution": {
+        "durationMs": 3.44,
+        "summary": "Expression (Project names) ← Sorting (Sorting for ORDER BY) ← Expression ((Before ORDER BY + Projection) · Granules 1/1",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 2,
+            "unit": "rows"
+          },
+          {
+            "label": "扫描行数",
+            "value": 4,
+            "unit": "rows"
+          },
+          {
+            "label": "读取字节",
+            "value": 296,
+            "unit": "B"
+          },
+          {
+            "label": "颗粒剪枝",
+            "value": "1/1",
+            "unit": "granules"
+          }
+        ]
+      }
+    },
+    {
+      "id": "08-replacing-mergetree-argmax",
+      "input": "08-replacing-mergetree-argmax.sql",
+      "status": "passed",
+      "inputSha256": "0620496aa2823ba65b3569f5a5ac5278353545f38fc3e919ab48b875326d9adb",
+      "output": "08-replacing-mergetree-argmax.sql.json",
+      "outputSha256": "3881b8170ecf7366d82c68cea64d607f23c53e7f369f75b8ed2a713b29012b5c",
+      "planOutput": ".verification/08-replacing-mergetree-argmax.sql.plan.txt",
+      "planFormat": "text",
+      "planSha256": "f1ce3b3081aa528110bed675cd36dd364c5ba44b68dd18777b19f14698b23f10",
+      "execution": {
+        "durationMs": 5.49,
+        "summary": "Expression (Project names) ← Sorting (Sorting for ORDER BY) ← Expression ((Before ORDER BY + Projection) · Granules 2/2",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 2,
+            "unit": "rows"
+          },
+          {
+            "label": "扫描行数",
+            "value": 5,
+            "unit": "rows"
+          },
+          {
+            "label": "读取字节",
+            "value": 377,
+            "unit": "B"
+          },
+          {
+            "label": "颗粒剪枝",
+            "value": "2/2",
+            "unit": "granules"
+          }
+        ]
+      }
+    }
+  ]
+}

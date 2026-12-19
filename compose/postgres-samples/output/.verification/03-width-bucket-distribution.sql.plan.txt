@@ -1,0 +1,15 @@
+GroupAggregate  (cost=103.47..133.86 rows=935 width=52) (actual time=0.349..0.454 rows=4.00 loops=1)
+  Group Key: (width_bucket(total_cents, '{0,5000,15000,30000,100000}'::integer[]))
+  Buffers: shared hit=46
+  ->  Sort  (cost=103.47..105.81 rows=935 width=8) (actual time=0.337..0.372 rows=935.00 loops=1)
+        Sort Key: (width_bucket(total_cents, '{0,5000,15000,30000,100000}'::integer[]))
+        Sort Method: quicksort  Memory: 46kB
+        Buffers: shared hit=46
+        ->  Seq Scan on orders  (cost=0.00..57.34 rows=935 width=8) (actual time=0.021..0.197 rows=935.00 loops=1)
+              Filter: (status = 'PAID'::text)
+              Rows Removed by Filter: 265
+              Buffers: shared hit=43
+Planning:
+  Buffers: shared hit=202
+Planning Time: 1.038 ms
+Execution Time: 0.513 ms

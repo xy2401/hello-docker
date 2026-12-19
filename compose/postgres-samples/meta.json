@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "id": "postgres-samples",
+  "title": "PostgreSQL 18 常用查询与执行计划示例",
+  "description": "覆盖行值游标分页、FILTER + date_bin 空桶补零、width_bucket 分桶、LATERAL 关联、递归 CTE CYCLE 防环、DISTINCT ON、JSONB GIN 索引及 PG 18 RETURNING OLD/NEW 的实测查询与 EXPLAIN (ANALYZE, BUFFERS) 执行计划。",
+  "runtime": "psql",
+  "outputFormat": "json",
+  "engineUrl": "https://github.com/xy2401/hello-docker/tree/main/compose/postgres-samples",
+  "compose": "compose.yaml",
+  "importScript": "scripts/seed.sh",
+  "runScript": "scripts/run.sh",
+  "summary": "output/summary.json",
+  "defaultExampleId": "01-keyset-pagination",
+  "files": [
+    {
+      "id": "01-keyset-pagination",
+      "title": "行值游标深分页与空值安全过滤",
+      "category": "筛选与分页",
+      "operation": "SELECT · Keyset",
+      "namespace": "shop_lab.orders",
+      "input": "input/01-keyset-pagination.sql",
+      "output": "output/01-keyset-pagination.sql.json",
+      "notes": [
+        "使用 (created_at, id) < (:ts::timestamptz, :id::bigint) 行值构造器配合复合索引 (status, created_at DESC, id DESC) 实现免 OFFSET 深翻页。",
+        "搭配 IS NOT DISTINCT FROM 安全筛选可能为 NULL 的优惠码字段，避免 = NULL 恒返回 UNKNOWN。"
+      ]
+    },
+    {
+      "id": "02-filter-date-bin-gapfill",
+      "title": "FILTER 条件聚合与 date_bin 空桶补零",
+      "category": "聚合与分桶",
+      "operation": "GROUP BY · date_bin",
+      "namespace": "shop_lab.api_logs",
+      "input": "input/02-filter-date-bin-gapfill.sql",
+      "output": "output/02-filter-date-bin-gapfill.sql.json",
+      "notes": [
+        "通过 date_bin('15 minutes', ...) 对齐固定时间步长，配合 COUNT(*) FILTER (WHERE ...) 单趟统计总请求与 5xx 错误数。",
+        "使用 generate_series 生成完整刻度轴左连接聚合结果，确保无流量的空白时段显式补 0。"
+      ]
+    },
+    {
+      "id": "03-width-bucket-distribution",
+      "title": "width_bucket 自定义边界金额分桶",
+      "category": "聚合与分桶",
+      "operation": "GROUP BY · width_bucket",
+      "namespace": "shop_lab.orders",
+      "input": "input/03-width-bucket-distribution.sql",
+      "output": "output/03-width-bucket-distribution.sql.json",
+      "notes": [
+        "传入显式单调数组 ARRAY[0, 5000, 15000, 30000, 100000] 将订单金额（分）划分为自定义左闭右开档位，越界值自动落入末桶之后。"
+      ]
+    },
+    {
+      "id": "04-lateral-top-orders",
+      "title": "LATERAL 横向关联每位客户最高额订单",
+      "category": "关联与窗口",
+      "operation": "LEFT JOIN LATERAL",
+      "namespace": "shop_lab.customers",
+      "input": "input/04-lateral-top-orders.sql",
+      "output": "output/04-lateral-top-orders.sql.json",
+      "notes": [
+        "利用 LEFT JOIN LATERAL 为每位 VIP 客户在子查询内直接走 (customer_id, total_cents DESC) 索引取前 2 笔高额订单，保留无订单客户行。"
+      ]
+    },
+    {
+      "id": "05-recursive-cte-cycle",
+      "title": "递归 CTE 原生 CYCLE 防环层级展开",
+      "category": "关联与窗口",
+      "operation": "WITH RECURSIVE · CYCLE",
+      "namespace": "shop_lab.categories",
+      "input": "input/05-recursive-cte-cycle.sql",
+      "output": "output/05-recursive-cte-cycle.sql.json",
+      "notes": [
+        "使用 PostgreSQL 14+ 原生 CYCLE id SET is_cycle USING traversal_path 自动识别并截断测试数据中的脏环引用。"
+      ]
+    },
+    {
+      "id": "06-distinct-on-latest",
+      "title": "DISTINCT ON 获取各服务最新心跳",
+      "category": "关联与窗口",
+      "operation": "DISTINCT ON",
+      "namespace": "shop_lab.service_heartbeats",
+      "input": "input/06-distinct-on-latest.sql",
+      "output": "output/06-distinct-on-latest.sql.json",
+      "notes": [
+        "分组 Top-1 首选专有语法 DISTINCT ON (service)，ORDER BY 首列必须与 DISTINCT ON 列表一致以利用 (service, reported_at DESC) 索引。"
+      ]
+    },
+    {
+      "id": "07-jsonb-path-gin",
+      "title": "JSONB @? 路径匹配命中 jsonb_path_ops GIN 索引",
+      "category": "JSON 与检索",
+      "operation": "JSONB · GIN",
+      "namespace": "shop_lab.orders",
+      "input": "input/07-jsonb-path-gin.sql",
+      "output": "output/07-jsonb-path-gin.sql.json",
+      "notes": [
+        "通过 SQL/JSON path 操作符 @? 约束同一个数组元素同时满足 qty >= 3 且 unit_cents <= 4000，命中 jsonb_path_ops GIN 位图索引扫描。"
+      ]
+    },
+    {
+      "id": "08-upsert-returning-old-new",
+      "title": "PG 18 幂等 Upsert 与 RETURNING OLD / NEW",
+      "category": "幂等写入",
+      "operation": "ON CONFLICT · RETURNING",
+      "namespace": "shop_lab.inventory（事务回滚隔离）",
+      "mode": "rollback-dml",
+      "input": "input/08-upsert-returning-old-new.sql",
+      "output": "output/08-upsert-returning-old-new.sql.json",
+      "notes": [
+        "演示 PostgreSQL 18 新增的 RETURNING OLD.*, NEW.* 能力，在单条 ON CONFLICT DO UPDATE 中原子返回变更前后的库存值。",
+        "采集脚本在 BEGIN ... ROLLBACK 事务内捕获真实返回行与 EXPLAIN (ANALYZE, BUFFERS) 计划，原始种子库存保持不变。"
+      ]
+    }
+  ]
+}

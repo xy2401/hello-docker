@@ -1,0 +1,4 @@
+-> Sort row IDs: relevance_score DESC, kb_articles.id  (cost=0.35 rows=1) (actual time=0.0223..0.0229 rows=2 loops=1)
+    -> Filter: (match kb_articles.title,kb_articles.summary against ('+分布式 +事务' in boolean mode))  (cost=0.35 rows=1) (actual time=0.00975..0.011 rows=2 loops=1)
+        -> Full-text index search on kb_articles using ft_kb_ngram (title='+分布式 +事务')  (cost=0.35 rows=1) (actual time=0.00823..0.00934 rows=2 loops=1)
+

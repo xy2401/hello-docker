@@ -1,0 +1,30 @@
+[
+    {
+        "avg_cents": 2877,
+        "max_cents": 4343,
+        "min_cents": 1430,
+        "price_tier": 1,
+        "order_count": 41
+    },
+    {
+        "avg_cents": 9940,
+        "max_cents": 14888,
+        "min_cents": 5131,
+        "price_tier": 2,
+        "order_count": 115
+    },
+    {
+        "avg_cents": 22620,
+        "max_cents": 29963,
+        "min_cents": 15159,
+        "price_tier": 3,
+        "order_count": 162
+    },
+    {
+        "avg_cents": 58174,
+        "max_cents": 85642,
+        "min_cents": 30004,
+        "price_tier": 4,
+        "order_count": 617
+    }
+]

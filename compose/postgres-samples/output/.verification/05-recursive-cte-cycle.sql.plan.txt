@@ -1,0 +1,28 @@
+Sort  (cost=15.24..15.26 rows=11 width=77) (actual time=0.121..0.122 rows=4.00 loops=1)
+  Sort Key: category_tree.depth, category_tree.id
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=7
+  CTE category_tree
+    ->  Recursive Union  (cost=0.00..14.77 rows=11 width=62) (actual time=0.012..0.086 rows=4.00 loops=1)
+          Storage: Memory  Maximum Storage: 33kB
+          Buffers: shared hit=4
+          ->  Seq Scan on categories  (cost=0.00..1.06 rows=1 width=62) (actual time=0.011..0.012 rows=1.00 loops=1)
+                Filter: (parent_id IS NULL)
+                Rows Removed by Filter: 5
+                Buffers: shared hit=1
+          ->  Hash Join  (cost=0.25..1.36 rows=1 width=62) (actual time=0.017..0.018 rows=1.00 loops=3)
+                Hash Cond: (c.parent_id = t.id)
+                Buffers: shared hit=3
+                ->  Seq Scan on categories c  (cost=0.00..1.06 rows=6 width=25) (actual time=0.001..0.002 rows=6.00 loops=3)
+                      Buffers: shared hit=3
+                ->  Hash  (cost=0.22..0.22 rows=2 width=40) (actual time=0.005..0.005 rows=1.33 loops=3)
+                      Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                      ->  WorkTable Scan on category_tree t  (cost=0.00..0.22 rows=2 width=40) (actual time=0.001..0.001 rows=1.33 loops=3)
+                            Filter: ((NOT is_cycle) AND (depth < 10))
+  ->  CTE Scan on category_tree  (cost=0.00..0.28 rows=11 width=77) (actual time=0.019..0.096 rows=4.00 loops=1)
+        Storage: Memory  Maximum Storage: 17kB
+        Buffers: shared hit=4
+Planning:
+  Buffers: shared hit=97
+Planning Time: 0.728 ms
+Execution Time: 0.239 ms

@@ -1,0 +1,20 @@
+Sort  (cost=33.21..33.23 rows=8 width=41) (actual time=0.061..0.062 rows=7.00 loops=1)
+  Sort Key: c.id, o.total_cents DESC NULLS LAST
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=21
+  ->  Nested Loop Left Join  (cost=0.28..33.09 rows=8 width=41) (actual time=0.020..0.033 rows=7.00 loops=1)
+        Buffers: shared hit=15
+        ->  Seq Scan on customers c  (cost=0.00..1.75 rows=4 width=21) (actual time=0.007..0.009 rows=4.00 loops=1)
+              Filter: (tier = 'VIP'::text)
+              Rows Removed by Filter: 56
+              Buffers: shared hit=1
+        ->  Limit  (cost=0.28..7.81 rows=2 width=20) (actual time=0.004..0.005 rows=1.50 loops=4)
+              Buffers: shared hit=14
+              ->  Index Scan using idx_orders_customer_total on orders o  (cost=0.28..60.57 rows=16 width=20) (actual time=0.004..0.005 rows=1.50 loops=4)
+                    Index Cond: ((customer_id = c.id) AND (status = 'PAID'::text))
+                    Index Searches: 4
+                    Buffers: shared hit=14
+Planning:
+  Buffers: shared hit=218
+Planning Time: 1.036 ms
+Execution Time: 0.118 ms

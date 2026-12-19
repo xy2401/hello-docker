@@ -39,6 +39,14 @@
           if (record.status === 'passed') {
             JSON.parse(fs.readFileSync(outputFile, 'utf8'));
             if (record.output !== path.basename(definition.output) || record.outputSha256 !== hash(outputFile) || !(record.assertions > 0)) throw new Error('Result hash or assertions mismatch');
+            if (record.planOutput || record.planSha256) {
+              const expectedPlanOutput = `.verification/${filename}.plan.json`;
+              const planFile = path.join(outputDir, expectedPlanOutput);
+              JSON.parse(fs.readFileSync(planFile, 'utf8'));
+              if (record.planOutput !== expectedPlanOutput || record.planSha256 !== hash(planFile) || !record.execution) {
+                throw new Error('Execution plan hash or metadata mismatch');
+              }
+            }
           } else if (record.status !== 'skipped') {
             throw new Error('Unknown verification status');
           }
@@ -68,10 +76,16 @@
       };
     }
     if (record.status !== 'passed') {
+      const planFile = path.join(recordsDir, `${filename}.plan.json`);
       if (fs.existsSync(outputFile)) fs.unlinkSync(outputFile);
       if (fs.existsSync(`${outputFile}.part`)) fs.unlinkSync(`${outputFile}.part`);
+      if (fs.existsSync(planFile)) fs.unlinkSync(planFile);
+      if (fs.existsSync(`${planFile}.part`)) fs.unlinkSync(`${planFile}.part`);
       delete record.output;
       delete record.outputSha256;
+      delete record.execution;
+      delete record.planOutput;
+      delete record.planSha256;
     }
     if (fs.existsSync(exitFile)) fs.writeFileSync(recordFile, JSON.stringify(record, null, 2) + '\n');
     cases.push(record);

@@ -1,0 +1,21 @@
+Sort  (cost=31.03..31.05 rows=8 width=56) (actual time=0.128..0.129 rows=8.00 loops=1)
+  Sort Key: gs.gs
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=7
+  ->  Hash Right Join  (cost=17.23..30.91 rows=8 width=56) (actual time=0.103..0.108 rows=8.00 loops=1)
+        Hash Cond: ((date_bin('00:15:00'::interval, api_logs.created_at, '2026-10-01 00:00:00+00'::timestamp with time zone)) = gs.gs)
+        Buffers: shared hit=4
+        ->  HashAggregate  (cost=17.05..24.66 rows=435 width=56) (actual time=0.081..0.084 rows=7.00 loops=1)
+              Group Key: date_bin('00:15:00'::interval, api_logs.created_at, '2026-10-01 00:00:00+00'::timestamp with time zone)
+              Batches: 1  Memory Usage: 48kB
+              Buffers: shared hit=4
+              ->  Seq Scan on api_logs  (cost=0.00..11.61 rows=435 width=16) (actual time=0.007..0.041 rows=435.00 loops=1)
+                    Filter: ((created_at >= '2026-10-01 00:00:00+00'::timestamp with time zone) AND (created_at < '2026-10-01 02:00:00+00'::timestamp with time zone))
+                    Buffers: shared hit=4
+        ->  Hash  (cost=0.08..0.08 rows=8 width=8) (actual time=0.010..0.010 rows=8.00 loops=1)
+              Buckets: 1024  Batches: 1  Memory Usage: 9kB
+              ->  Function Scan on generate_series gs  (cost=0.00..0.08 rows=8 width=8) (actual time=0.005..0.006 rows=8.00 loops=1)
+Planning:
+  Buffers: shared hit=127
+Planning Time: 0.768 ms
+Execution Time: 0.201 ms

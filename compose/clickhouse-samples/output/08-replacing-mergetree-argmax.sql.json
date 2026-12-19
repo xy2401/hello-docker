@@ -1,0 +1,14 @@
+[
+  {
+    "doc_id": "doc-1",
+    "latest_title": "ClickHouse 索引设计终版",
+    "latest_status": "PUBLISHED",
+    "latest_ver": 2
+  },
+  {
+    "doc_id": "doc-3",
+    "latest_title": "列式压缩基准报告",
+    "latest_status": "PUBLISHED",
+    "latest_ver": 1
+  }
+]

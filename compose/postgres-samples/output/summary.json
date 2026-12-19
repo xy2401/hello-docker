@@ -1,0 +1,337 @@
+{
+    "cases": [
+        {
+            "id": "01-keyset-pagination",
+            "input": "01-keyset-pagination.sql",
+            "output": "01-keyset-pagination.sql.json",
+            "status": "passed",
+            "execution": {
+                "metrics": [
+                    {
+                        "unit": "rows",
+                        "label": "返回行数",
+                        "value": 6
+                    },
+                    {
+                        "unit": "blocks",
+                        "label": "Shared Hit",
+                        "value": 3
+                    },
+                    {
+                        "unit": "blocks",
+                        "label": "Shared Read",
+                        "value": 0
+                    },
+                    {
+                        "unit": "ms",
+                        "label": "规划耗时",
+                        "value": 0.844
+                    }
+                ],
+                "summary": "Limit ← Index Scan(idx_orders_cursor) ← Index Scan(idx_orders_cursor) · 缓存命中 3 块",
+                "durationMs": 0.067
+            },
+            "planFormat": "text",
+            "planOutput": ".verification/01-keyset-pagination.sql.plan.txt",
+            "planSha256": "6477e53a30a274abd302da2871143bd9fccffc5106c5a0c4705628088d664cd8",
+            "inputSha256": "09a8fd24ebc37164a004ec350e72de18ae4b9edfad440e5a84d8e1794a12b849",
+            "outputSha256": "492d46ec06669653b061900d519052ee9809c395d23e781034191ef7af5b6117"
+        },
+        {
+            "id": "02-filter-date-bin-gapfill",
+            "input": "02-filter-date-bin-gapfill.sql",
+            "output": "02-filter-date-bin-gapfill.sql.json",
+            "status": "passed",
+            "execution": {
+                "metrics": [
+                    {
+                        "unit": "rows",
+                        "label": "返回行数",
+                        "value": 8
+                    },
+                    {
+                        "unit": "blocks",
+                        "label": "Shared Hit",
+                        "value": 7
+                    },
+                    {
+                        "unit": "blocks",
+                        "label": "Shared Read",
+                        "value": 0
+                    },
+                    {
+                        "unit": "ms",
+                        "label": "规划耗时",
+                        "value": 0.705
+                    }
+                ],
+                "summary": "Sort ← Hash Join ← Hash Join ← Aggregate · 缓存命中 7 块",
+                "durationMs": 0.198
+            },
+            "planFormat": "text",
+            "planOutput": ".verification/02-filter-date-bin-gapfill.sql.plan.txt",
+            "planSha256": "912d0165175a71eef1cc1cd80c3090fc17d0a609fcb8825cdd16f68827671c90",
+            "inputSha256": "224c4b0e7098fb7a18111e325f7eb986d902d6c44f4eab87b767cbbdfb028ed4",
+            "outputSha256": "e79d495c339304d5dff07a0b2dc180d0548b475eec434ff93a17be229b6e6f50"
+        },
+        {
+            "id": "03-width-bucket-distribution",
+            "input": "03-width-bucket-distribution.sql",
+            "output": "03-width-bucket-distribution.sql.json",
+            "status": "passed",
+            "execution": {
+                "metrics": [
+                    {
+                        "unit": "rows",
+                        "label": "返回行数",
+                        "value": 4
+                    },
+                    {
+                        "unit": "blocks",
+                        "label": "Shared Hit",
+                        "value": 46
+                    },
+                    {
+                        "unit": "blocks",
+                        "label": "Shared Read",
+                        "value": 0
+                    },
+                    {
+                        "unit": "ms",
+                        "label": "规划耗时",
+                        "value": 1.069
+                    }
+                ],
+                "summary": "Aggregate ← Sort ← Sort ← Seq Scan · 缓存命中 46 块",
+                "durationMs": 0.491
+            },
+            "planFormat": "text",
+            "planOutput": ".verification/03-width-bucket-distribution.sql.plan.txt",
+            "planSha256": "24f77403ae93bae0a44442db67af47287bdff1100877bc66c623568b0059c931",
+            "inputSha256": "bfb9dfb4a66b4cd5ec4413157e83f06bcc6b50d612e559c102b74f26836e3141",
+            "outputSha256": "dc92bac753a06d2404df4d6e83108fd493e6a09a33123accc673acdd62978d30"
+        },
+        {
+            "id": "04-lateral-top-orders",
+            "input": "04-lateral-top-orders.sql",
+            "output": "04-lateral-top-orders.sql.json",
+            "status": "passed",
+            "execution": {
+                "metrics": [
+                    {
+                        "unit": "rows",
+                        "label": "返回行数",
+                        "value": 7
+                    },
+                    {
+                        "unit": "blocks",
+                        "label": "Shared Hit",
+                        "value": 21
+                    },
+                    {
+                        "unit": "blocks",
+                        "label": "Shared Read",
+                        "value": 0
+                    },
+                    {
+                        "unit": "ms",
+                        "label": "规划耗时",
+                        "value": 1.060
+                    }
+                ],
+                "summary": "Sort ← Nested Loop ← Nested Loop ← Seq Scan · 缓存命中 21 块",
+                "durationMs": 0.135
+            },
+            "planFormat": "text",
+            "planOutput": ".verification/04-lateral-top-orders.sql.plan.txt",
+            "planSha256": "7f65d7d039197b950371b4bc96d65d07fbb75e2440724e13e1b58b91594a4049",
+            "inputSha256": "9952c0c92582618943447803c96292e2469ed4266e8e6288f023c24d46a73b06",
+            "outputSha256": "ebb509e43fa4aefa0f2a4d3978004d6dc0b0349e893d88a0f5261feed49854b1"
+        },
+        {
+            "id": "05-recursive-cte-cycle",
+            "input": "05-recursive-cte-cycle.sql",
+            "output": "05-recursive-cte-cycle.sql.json",
+            "status": "passed",
+            "execution": {
+                "metrics": [
+                    {
+                        "unit": "rows",
+                        "label": "返回行数",
+                        "value": 4
+                    },
+                    {
+                        "unit": "blocks",
+                        "label": "Shared Hit",
+                        "value": 7
+                    },
+                    {
+                        "unit": "blocks",
+                        "label": "Shared Read",
+                        "value": 0
+                    },
+                    {
+                        "unit": "ms",
+                        "label": "规划耗时",
+                        "value": 0.597
+                    }
+                ],
+                "summary": "Sort ← Recursive Union ← CTE Scan ← Recursive Union · 缓存命中 7 块",
+                "durationMs": 0.195
+            },
+            "planFormat": "text",
+            "planOutput": ".verification/05-recursive-cte-cycle.sql.plan.txt",
+            "planSha256": "c8b7938c385b2c02d5ef85304235328081f5c10858532a4b3b0383452dfceb34",
+            "inputSha256": "40bd1c32a5c0603f8af559b698176e8473c40802f5236c315bdd3d758b43c531",
+            "outputSha256": "316a88fd3b2245f383883a71f97577f97fbd683d5a93a920185f8664163fe3f1"
+        },
+        {
+            "id": "06-distinct-on-latest",
+            "input": "06-distinct-on-latest.sql",
+            "output": "06-distinct-on-latest.sql.json",
+            "status": "passed",
+            "execution": {
+                "metrics": [
+                    {
+                        "unit": "rows",
+                        "label": "返回行数",
+                        "value": 4
+                    },
+                    {
+                        "unit": "blocks",
+                        "label": "Shared Hit",
+                        "value": 12
+                    },
+                    {
+                        "unit": "blocks",
+                        "label": "Shared Read",
+                        "value": 0
+                    },
+                    {
+                        "unit": "ms",
+                        "label": "规划耗时",
+                        "value": 0.549
+                    }
+                ],
+                "summary": "Unique ← Sort ← Sort ← Seq Scan · 缓存命中 12 块",
+                "durationMs": 0.270
+            },
+            "planFormat": "text",
+            "planOutput": ".verification/06-distinct-on-latest.sql.plan.txt",
+            "planSha256": "406bd3d3e11d32cfe1bacafd540733e12b0ee78e64e34041370bcb7e159609c7",
+            "inputSha256": "9b5a928e2f694a5fe080d741443c5263154de82f6b86563d31f8e397f43fca10",
+            "outputSha256": "474972cf79d4e14d577798b6cde69ec79b09fc89218d2cac8291cd311d57a461"
+        },
+        {
+            "id": "07-jsonb-path-gin",
+            "input": "07-jsonb-path-gin.sql",
+            "output": "07-jsonb-path-gin.sql.json",
+            "status": "passed",
+            "execution": {
+                "metrics": [
+                    {
+                        "unit": "rows",
+                        "label": "返回行数",
+                        "value": 8
+                    },
+                    {
+                        "unit": "blocks",
+                        "label": "Shared Hit",
+                        "value": 43
+                    },
+                    {
+                        "unit": "blocks",
+                        "label": "Shared Read",
+                        "value": 0
+                    },
+                    {
+                        "unit": "ms",
+                        "label": "规划耗时",
+                        "value": 0.821
+                    }
+                ],
+                "summary": "Limit ← Sort ← Sort ← Seq Scan · 缓存命中 43 块",
+                "durationMs": 0.549
+            },
+            "planFormat": "text",
+            "planOutput": ".verification/07-jsonb-path-gin.sql.plan.txt",
+            "planSha256": "57c1424b5e7f4916da131fd98e9492ec61dfbb4f26e69f535368398cea1275ec",
+            "inputSha256": "1f474fbb552c64654cbf2e46beb54e87fabc4ef77a846c7479a85c1890142842",
+            "outputSha256": "b6145e70e77d3c343613baf5e10090773db7cd87a474f76be4679f1ad56c107f"
+        },
+        {
+            "id": "08-upsert-returning-old-new",
+            "input": "08-upsert-returning-old-new.sql",
+            "output": "08-upsert-returning-old-new.sql.json",
+            "status": "passed",
+            "execution": {
+                "metrics": [
+                    {
+                        "unit": "rows",
+                        "label": "返回行数",
+                        "value": 2
+                    },
+                    {
+                        "unit": "blocks",
+                        "label": "Shared Hit",
+                        "value": 17
+                    },
+                    {
+                        "unit": "blocks",
+                        "label": "Shared Read",
+                        "value": 0
+                    },
+                    {
+                        "unit": "ms",
+                        "label": "规划耗时",
+                        "value": 0.187
+                    }
+                ],
+                "summary": "ModifyTable ← Values Scan ← Values Scan · 缓存命中 17 块",
+                "durationMs": 0.186
+            },
+            "planFormat": "text",
+            "planOutput": ".verification/08-upsert-returning-old-new.sql.plan.txt",
+            "planSha256": "6d121c2d1e461d426f988c77b9a0ec4284d8acd8299d49147e9f04a921c9990b",
+            "inputSha256": "637a3bc50a9d182a16c3cd33f951535203601d164a3228c4c3b9b39fe0024e68",
+            "outputSha256": "8699c3f724b328b14348755089831ab8d987540ccb19b84057b05359aff63919"
+        }
+    ],
+    "runId": "20261219T030736Z-267",
+    "counts": {
+        "failed": 0,
+        "passed": 8,
+        "not-run": 0,
+        "skipped": 0
+    },
+    "status": "completed",
+    "database": {
+        "after": {
+            "orders": 1200,
+            "api_logs": 435,
+            "customers": 60,
+            "inventory": 3,
+            "categories": 6,
+            "inventory_sum": 195,
+            "service_heartbeats": 240
+        },
+        "before": {
+            "orders": 1200,
+            "api_logs": 435,
+            "customers": 60,
+            "inventory": 3,
+            "categories": 6,
+            "inventory_sum": 195,
+            "service_heartbeats": 240
+        },
+        "engine": "PostgreSQL 18.6 · psql 18.6",
+        "version": "18.6",
+        "clientVersion": "18.6",
+        "sampleCountsUnchanged": true
+    },
+    "metaSha256": "71fd27d9a23990b54348058762cca27c38a044406240a2eaa50b9793cec1ee51",
+    "seedSha256": "04c3cdeb9f10858fe24ddd979690e22668bfb2383312582d570bac903e340ff3",
+    "generatedAt": "2026-12-19T03:07:36Z",
+    "runnerSha256": "14e002b25d1a32616dbac04ab21ee99eb69bbccfef6a08ef1083fd4241b9de4c",
+    "schemaVersion": 1
+}

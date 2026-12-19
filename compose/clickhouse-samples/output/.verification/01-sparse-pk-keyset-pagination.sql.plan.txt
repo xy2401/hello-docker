@@ -1,0 +1,16 @@
+Expression (Project names)
+  LazilyRead (Lazily Read)
+    Limit (preliminary LIMIT (without OFFSET))
+      Sorting (Sorting for ORDER BY)
+        Expression ((Before ORDER BY + Projection))
+          Expression ((WHERE + Change column names to column identifiers))
+            ReadFromMergeTree (analytics_lab.span_logs)
+            Indexes:
+              PrimaryKey
+                Keys:
+                  service
+                Condition: (service in [\'payment\', \'payment\'])
+                Parts: 1/1
+                Granules: 4/15
+                Search Algorithm: binary search
+                Ranges: 1

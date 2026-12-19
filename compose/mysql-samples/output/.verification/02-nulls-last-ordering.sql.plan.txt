@@ -1,0 +1,4 @@
+-> Limit: 8 row(s)  (cost=28.4 rows=8) (actual time=0.215..0.216 rows=8 loops=1)
+    -> Sort: (orders.shipped_at is null), orders.shipped_at, orders.id, limit input to 8 row(s) per chunk  (cost=28.4 rows=62) (actual time=0.213..0.214 rows=8 loops=1)
+        -> Index range scan on orders using idx_orders_customer_total over (customer_id = 1) OR (customer_id = 2), with index condition: (orders.customer_id in (1,2))  (cost=28.4 rows=62) (actual time=0.0573..0.114 rows=62 loops=1)
+

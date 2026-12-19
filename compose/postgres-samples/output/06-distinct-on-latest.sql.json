@@ -1,0 +1,30 @@
+[
+    {
+        "mem_mb": 560,
+        "cpu_pct": 36.5,
+        "service": "auth-svc",
+        "instance_id": "pod-1-1",
+        "reported_at": "2026-10-01T07:20:00+00:00"
+    },
+    {
+        "mem_mb": 473,
+        "cpu_pct": 31.4,
+        "service": "billing-svc",
+        "instance_id": "pod-2-1",
+        "reported_at": "2026-10-01T07:19:00+00:00"
+    },
+    {
+        "mem_mb": 502,
+        "cpu_pct": 33.1,
+        "service": "order-svc",
+        "instance_id": "pod-3-2",
+        "reported_at": "2026-10-01T07:19:20+00:00"
+    },
+    {
+        "mem_mb": 531,
+        "cpu_pct": 34.8,
+        "service": "search-svc",
+        "instance_id": "pod-4-3",
+        "reported_at": "2026-10-01T07:19:40+00:00"
+    }
+]

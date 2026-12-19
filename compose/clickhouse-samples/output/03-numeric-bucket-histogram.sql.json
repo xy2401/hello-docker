@@ -1,0 +1,32 @@
+[
+  {
+    "latency_bucket_ms": 0,
+    "span_count": 331,
+    "avg_ms": 57.2,
+    "p95_ms": 93
+  },
+  {
+    "latency_bucket_ms": 100,
+    "span_count": 393,
+    "avg_ms": 149.3,
+    "p95_ms": 193
+  },
+  {
+    "latency_bucket_ms": 200,
+    "span_count": 392,
+    "avg_ms": 249.1,
+    "p95_ms": 293
+  },
+  {
+    "latency_bucket_ms": 300,
+    "span_count": 393,
+    "avg_ms": 348.9,
+    "p95_ms": 393
+  },
+  {
+    "latency_bucket_ms": 400,
+    "span_count": 378,
+    "avg_ms": 447,
+    "p95_ms": 489
+  }
+]

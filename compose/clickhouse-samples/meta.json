@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "id": "clickhouse-samples",
+  "title": "ClickHouse 25.8 列式查询与索引剪枝示例",
+  "description": "覆盖稀疏主键 Granules 剪枝游标翻页、countIf + uniq HLL 近似去重与 WITH FILL 空桶补零、intDiv 数值直方图、ASOF LEFT JOIN 时序对齐、LIMIT n BY 分组 Top-N、QUALIFY 窗口过滤、arrayExists 同元素匹配及 ReplacingMergeTree argMax 去重的实测结果与 EXPLAIN PLAN indexes = 1 计划。",
+  "runtime": "clickhouse-client",
+  "outputFormat": "json",
+  "engineUrl": "https://github.com/xy2401/hello-docker/tree/main/compose/clickhouse-samples",
+  "compose": "compose.yaml",
+  "importScript": "scripts/seed.sh",
+  "runScript": "scripts/run.sh",
+  "summary": "output/summary.json",
+  "defaultExampleId": "01-sparse-pk-keyset-pagination",
+  "files": [
+    {
+      "id": "01-sparse-pk-keyset-pagination",
+      "title": "稀疏主键前缀剪枝与元组游标分页",
+      "category": "筛选与分页",
+      "operation": "MergeTree · Keyset",
+      "namespace": "analytics_lab.span_logs",
+      "input": "input/01-sparse-pk-keyset-pagination.sql",
+      "output": "output/01-sparse-pk-keyset-pagination.sql.json",
+      "notes": [
+        "过滤条件命中 MergeTree 物理排序键前缀 service = 'payment'，并使用元组比较 (ts, span_id) < (...) 实现有序游标翻页。",
+        "在执行计划视图中可观察到 PrimaryKey 将扫描颗粒（Granules）大幅裁剪。"
+      ]
+    },
+    {
+      "id": "02-combinators-hll-with-fill",
+      "title": "countIf 组合子、uniq HLL 去重与 WITH FILL 补零",
+      "category": "聚合与分桶",
+      "operation": "countIf · uniq · WITH FILL",
+      "namespace": "analytics_lab.span_logs",
+      "input": "input/02-combinators-hll-with-fill.sql",
+      "output": "output/02-combinators-hll-with-fill.sql.json",
+      "notes": [
+        "使用 -If 后缀组合子与自适应近似去重函数 uniq(user_id) 在单趟列扫描中统计请求量、错误数与近似 UV。",
+        "通过 ORDER BY bucket WITH FILL ... STEP ... INTERPOLATE 原生补齐无流量的空白 15 分钟刻度，无需手写时间维表 LEFT JOIN。"
+      ]
+    },
+    {
+      "id": "03-numeric-bucket-histogram",
+      "title": "intDiv 延迟分桶与 P95 分位数统计",
+      "category": "聚合与分桶",
+      "operation": "intDiv · quantile",
+      "namespace": "analytics_lab.span_logs",
+      "input": "input/03-numeric-bucket-histogram.sql",
+      "output": "output/03-numeric-bucket-histogram.sql.json",
+      "notes": [
+        "利用整数整除 intDiv(duration_ms, 100) * 100 将请求耗时按 100ms 等宽分桶，并结合 quantileTDigest 计算桶内 P95 耗时。"
+      ]
+    },
+    {
+      "id": "04-asof-join-fx-rates",
+      "title": "ASOF LEFT JOIN 时序最近邻汇率对齐",
+      "category": "关联与窗口",
+      "operation": "ASOF LEFT JOIN",
+      "namespace": "analytics_lab.trades",
+      "input": "input/04-asof-join-fx-rates.sql",
+      "output": "output/04-asof-join-fx-rates.sql.json",
+      "notes": [
+        "严格遵循“大事实表在左、小维表在右”原则，使用 ASOF LEFT JOIN 为每笔外币成交自动匹配不晚于成交时刻的最新一条汇率报价。"
+      ]
+    },
+    {
+      "id": "05-limit-by-topn",
+      "title": "LIMIT n BY 专有零子查询分组 Top-N",
+      "category": "关联与窗口",
+      "operation": "LIMIT n BY",
+      "namespace": "analytics_lab.product_metrics",
+      "input": "input/05-limit-by-topn.sql",
+      "output": "output/05-limit-by-topn.sql.json",
+      "notes": [
+        "使用 ClickHouse 专有子句 ORDER BY revenue_cents DESC LIMIT 2 BY category 直接取每个品类的前 2 名，免去窗口派生表包装。"
+      ]
+    },
+    {
+      "id": "06-qualify-window-share",
+      "title": "QUALIFY 窗口排名过滤与品类占比",
+      "category": "关联与窗口",
+      "operation": "QUALIFY · OVER",
+      "namespace": "analytics_lab.product_metrics",
+      "input": "input/06-qualify-window-share.sql",
+      "output": "output/06-qualify-window-share.sql.json",
+      "notes": [
+        "在同一层 SELECT 中计算商品占所属品类总营收的百分比，并用 QUALIFY ROW_NUMBER() OVER (...) <= 2 过滤窗口结果。"
+      ]
+    },
+    {
+      "id": "07-array-exists-same-element",
+      "title": "arrayExists 数组同元素多条件向量化匹配",
+      "category": "JSON 与数组",
+      "operation": "arrayExists · Nested",
+      "namespace": "analytics_lab.store_inspections",
+      "input": "input/07-array-exists-same-element.sql",
+      "output": "output/07-array-exists-same-element.sql.json",
+      "notes": [
+        "使用高阶函数 arrayExists((g, s) -> g = 'A' AND s <= 8, grades_grade, grades_score) 在平行列式数组上确保多个过滤条件命中同一次检查记录。"
+      ]
+    },
+    {
+      "id": "08-replacing-mergetree-argmax",
+      "title": "ReplacingMergeTree 单趟 argMax 强一致去重读",
+      "category": "幂等去重",
+      "operation": "ReplacingMergeTree · argMax",
+      "namespace": "analytics_lab.doc_changelog",
+      "input": "input/08-replacing-mergetree-argmax.sql",
+      "output": "output/08-replacing-mergetree-argmax.sql.json",
+      "notes": [
+        "后台异步合并尚未触发时，按业务主键分组并用 argMax(col, ver) 取最高版本字段值、过滤 is_deleted = 1 的软删除记录，无需阻塞等待后台 Merge。"
+      ]
+    }
+  ]
+}

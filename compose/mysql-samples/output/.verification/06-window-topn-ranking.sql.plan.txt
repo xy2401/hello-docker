@@ -1,0 +1,8 @@
+-> Sort: ranked.category, ranked.rn  (cost=5.93..5.93 rows=6) (actual time=0.0706..0.0708 rows=4 loops=1)
+    -> Filter: (ranked.rn <= 2)  (cost=1.13..3.78 rows=6) (actual time=0.0504..0.065 rows=4 loops=1)
+        -> Table scan on ranked  (cost=1.03..3.18 rows=6) (actual time=0.0491..0.0499 rows=6 loops=1)
+            -> Materialize  (cost=0.6..0.6 rows=6) (actual time=0.048..0.048 rows=6 loops=1)
+                -> Window aggregate: row_number() OVER (PARTITION BY product_sales.category ORDER BY product_sales.revenue_cents desc,product_sales.sku )   (cost=0 rows=6) (actual time=0.0328..0.0374 rows=6 loops=1)
+                    -> Sort: product_sales.category, product_sales.revenue_cents DESC, product_sales.sku  (cost=0.85 rows=6) (actual time=0.0284..0.0292 rows=6 loops=1)
+                        -> Table scan on product_sales  (cost=0.85 rows=6) (actual time=0.0152..0.0174 rows=6 loops=1)
+

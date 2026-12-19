@@ -1,0 +1,50 @@
+[
+  {
+    "span_id": 11347,
+    "service": "payment",
+    "endpoint": "/v1/verify",
+    "http_status": 200,
+    "duration_ms": 426,
+    "ts": "2026-10-01 00:44:54"
+  },
+  {
+    "span_id": 11343,
+    "service": "payment",
+    "endpoint": "/v1/verify",
+    "http_status": 200,
+    "duration_ms": 134,
+    "ts": "2026-10-01 00:44:46"
+  },
+  {
+    "span_id": 11339,
+    "service": "payment",
+    "endpoint": "/v1/verify",
+    "http_status": 200,
+    "duration_ms": 322,
+    "ts": "2026-10-01 00:44:38"
+  },
+  {
+    "span_id": 11335,
+    "service": "payment",
+    "endpoint": "/v1/verify",
+    "http_status": 200,
+    "duration_ms": 30,
+    "ts": "2026-10-01 00:44:30"
+  },
+  {
+    "span_id": 11331,
+    "service": "payment",
+    "endpoint": "/v1/verify",
+    "http_status": 200,
+    "duration_ms": 218,
+    "ts": "2026-10-01 00:44:22"
+  },
+  {
+    "span_id": 11327,
+    "service": "payment",
+    "endpoint": "/v1/verify",
+    "http_status": 200,
+    "duration_ms": 406,
+    "ts": "2026-10-01 00:44:14"
+  }
+]

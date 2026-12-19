@@ -1,0 +1,8 @@
+-> Limit: 8 row(s)  (actual time=0.206..0.207 rows=8 loops=1)
+    -> Sort: o.id, jt.sku, limit input to 8 row(s) per chunk  (actual time=0.205..0.206 rows=8 loops=1)
+        -> Stream results  (cost=10.8 rows=30) (actual time=0.0532..0.19 rows=30 loops=1)
+            -> Nested loop left join  (cost=10.8 rows=30) (actual time=0.0513..0.184 rows=30 loops=1)
+                -> Filter: json'"flash_sale"' member of (cast(json_extract(tags,_utf8mb4'$') as char(32) array))  (cost=5.25 rows=15) (actual time=0.0403..0.132 rows=15 loops=1)
+                    -> Index lookup on o using idx_orders_tags_mv (cast(json_extract(tags,_utf8mb4'$') as char(32) array)=json'"flash_sale"')  (cost=5.25 rows=15) (actual time=0.0387..0.127 rows=15 loops=1)
+                -> Materialize table function  (cost=0.182 rows=2) (actual time=0.00277..0.00296 rows=2 loops=15)
+

@@ -1,0 +1,26 @@
+[
+  {
+    "category": "云存储",
+    "sku": "CBS-ESSD",
+    "product_name": "极速型 SSD 云硬盘",
+    "revenue_cents": 2190000
+  },
+  {
+    "category": "云存储",
+    "sku": "COS-STD",
+    "product_name": "标准对象存储包",
+    "revenue_cents": 1320000
+  },
+  {
+    "category": "计算实例",
+    "sku": "CVM-16C32G",
+    "product_name": "内存增强型 16 核实例",
+    "revenue_cents": 2420000
+  },
+  {
+    "category": "计算实例",
+    "sku": "CVM-8C16G",
+    "product_name": "通用计算型 8 核实例",
+    "revenue_cents": 1850000
+  }
+]

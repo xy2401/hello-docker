@@ -1,0 +1,28 @@
+[
+  {
+    "store_id": 101,
+    "store_name": "静安中心店",
+    "city": "上海",
+    "grades_grade": [
+      "B",
+      "A"
+    ],
+    "grades_score": [
+      14,
+      6
+    ]
+  },
+  {
+    "store_id": 103,
+    "store_name": "南山科技店",
+    "city": "深圳",
+    "grades_grade": [
+      "A",
+      "A"
+    ],
+    "grades_score": [
+      8,
+      12
+    ]
+  }
+]

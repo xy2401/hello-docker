@@ -1,24 +1,24 @@
 {
   "schemaVersion": 3,
-  "runId": "20261007T144227Z-4564",
+  "runId": "20261219T020512Z-3748",
   "id": "00-movie-count",
   "input": "00-movie-count.js",
   "status": "passed",
-  "startedAt": "2026-10-07T14:42:28.832Z",
+  "startedAt": "2026-12-19T02:05:13.362Z",
   "inputSha256": "b5097657b95bb78544e02339904f597a1f410c8fb71ea6a6da93037d084d565c",
-  "metaSha256": "8f19a98cd53a7045ed2671a4c70d453c7ebc5b35c0312e1b688cb57c812d9394",
+  "metaSha256": "d894b180d14972435e1ab77fd4d84ca4729101f12442982abe788b856b1aff55",
   "runtimeSha256": {
     "scripts/meta.cjs": "0bcca18e85325fe7add5623c24894028023d6bab1c0fb620edf64b65e244d4bc",
-    "scripts/run-query.js": "897dad4f34dbfded99c147f6a2b79fed3d39045581c5cfd3c1d461425af8fda3",
-    "scripts/summarize.js": "30c1ef1a219e34eebc851ab2627ae2e23895d471cc11db0a21a74b0e9a78ef47",
+    "scripts/run-query.js": "5538b2b8db43474405ce6f2bdd3670e0f39c6a42097d874b958cc7d4ee0bc1ee",
+    "scripts/summarize.js": "c4d9d7e8a7fa4e95f7c5f40d40b952362ed708720834c38128f517189d219024",
     "scripts/mflix-rules.js": "283c5103d04507072046a048e3bb9556e0e4f84b221e8d2a3f881cf1f6156b5e",
     "scripts/query-utils.js": "47aa190f6ec29149bfd4d6506b5f9c781d80ea89e278d4e235bce299c3f9b7e7"
   },
-  "runnerSha256": "c1da40d36b53ae292192a9ef9d81972828a7b6ef7da04742e1768405bd7ea79a",
+  "runnerSha256": "c0698d3d253adafc2e2bc073fac7d7185cef70c8ff61f27a214a171ef832db86",
   "sourceDatabase": "sample_mflix",
   "preparationInputs": [],
-  "mongoDBVersion": "7.0.43",
-  "mongoshVersion": "2.12.0",
+  "mongoDBVersion": "8.0.29",
+  "mongoshVersion": "2.10.0",
   "sourceSnapshot": {
     "movies": 21349,
     "comments": 41079
@@ -34,13 +34,13 @@
     "mongodbStatement": false
   },
   "assertions": 10,
-  "finishedAt": "2026-10-07T14:42:28.886Z",
+  "finishedAt": "2026-12-19T02:05:13.450Z",
   "output": "00-movie-count.js.json",
   "outputSha256": "d490821786c871f31184121d302588e9c720e686c6b68acfa7ad79cc054abfbe",
   "exitCode": 0,
   "logs": {
     "stdout": ".verification/00-movie-count.js.stdout.txt",
-    "stdoutSha256": "b599d3fdba1b7628939778b387ef8dc9e53b31836a0e981a7bc2facd21ca94d4",
+    "stdoutSha256": "c22437c5d683aa2bbdc596af02cc71b749af8a9d7db3572ddb95cf3fa47fc7d6",
     "stderr": ".verification/00-movie-count.js.stderr.txt",
     "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "exitCodeSha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"

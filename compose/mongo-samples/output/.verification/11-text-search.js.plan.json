@@ -1,0 +1,177 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "hello_case_validation_6b25e66200d52dc10fdc4683.movies",
+    "parsedQuery": {
+      "$text": {
+        "$search": "spaceship",
+        "$language": "english",
+        "$caseSensitive": false,
+        "$diacriticSensitive": false
+      }
+    },
+    "indexFilterSet": false,
+    "queryHash": "5925CAD2",
+    "planCacheShapeHash": "5925CAD2",
+    "planCacheKey": "A66A758F",
+    "optimizationTimeMillis": 0,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "SORT",
+      "sortPattern": {
+        "title": 1
+      },
+      "memLimit": 104857600,
+      "limitAmount": 20,
+      "type": "simple",
+      "inputStage": {
+        "stage": "TEXT_MATCH",
+        "indexPrefix": {},
+        "indexName": "text_search_index",
+        "parsedTextQuery": {
+          "terms": [
+            "spaceship"
+          ],
+          "negatedTerms": [],
+          "phrases": [],
+          "negatedPhrases": []
+        },
+        "textIndexVersion": 3,
+        "inputStage": {
+          "stage": "FETCH",
+          "inputStage": {
+            "stage": "IXSCAN",
+            "keyPattern": {
+              "_fts": "text",
+              "_ftsx": 1
+            },
+            "indexName": "text_search_index",
+            "isMultiKey": true,
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "backward",
+            "indexBounds": {}
+          }
+        }
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 1,
+    "executionTimeMillis": 0,
+    "totalKeysExamined": 1,
+    "totalDocsExamined": 1,
+    "executionStages": {
+      "isCached": false,
+      "stage": "SORT",
+      "nReturned": 1,
+      "executionTimeMillisEstimate": 0,
+      "works": 4,
+      "advanced": 1,
+      "needTime": 2,
+      "needYield": 0,
+      "saveState": 0,
+      "restoreState": 0,
+      "isEOF": 1,
+      "sortPattern": {
+        "title": 1
+      },
+      "memLimit": 104857600,
+      "limitAmount": 20,
+      "type": "simple",
+      "totalDataSizeSorted": 1044,
+      "usedDisk": false,
+      "spills": 0,
+      "spilledDataStorageSize": 0,
+      "inputStage": {
+        "stage": "TEXT_MATCH",
+        "nReturned": 1,
+        "executionTimeMillisEstimate": 0,
+        "works": 2,
+        "advanced": 1,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "indexPrefix": {},
+        "indexName": "text_search_index",
+        "parsedTextQuery": {
+          "terms": [
+            "spaceship"
+          ],
+          "negatedTerms": [],
+          "phrases": [],
+          "negatedPhrases": []
+        },
+        "textIndexVersion": 3,
+        "docsRejected": 0,
+        "inputStage": {
+          "stage": "FETCH",
+          "nReturned": 1,
+          "executionTimeMillisEstimate": 0,
+          "works": 2,
+          "advanced": 1,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "docsExamined": 1,
+          "alreadyHasObj": 0,
+          "inputStage": {
+            "stage": "IXSCAN",
+            "nReturned": 1,
+            "executionTimeMillisEstimate": 0,
+            "works": 2,
+            "advanced": 1,
+            "needTime": 0,
+            "needYield": 0,
+            "saveState": 0,
+            "restoreState": 0,
+            "isEOF": 1,
+            "keyPattern": {
+              "_fts": "text",
+              "_ftsx": 1
+            },
+            "indexName": "text_search_index",
+            "isMultiKey": true,
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "backward",
+            "indexBounds": {},
+            "keysExamined": 1,
+            "seeks": 1,
+            "dupsTested": 1,
+            "dupsDropped": 0
+          }
+        }
+      }
+    }
+  },
+  "command": {
+    "find": "movies",
+    "filter": {
+      "$text": {
+        "$search": "spaceship"
+      }
+    },
+    "sort": {
+      "title": 1
+    },
+    "skip": 0,
+    "limit": 20,
+    "$db": "hello_case_validation_6b25e66200d52dc10fdc4683"
+  },
+  "ok": 1
+}

@@ -1,0 +1,16 @@
+[
+    {
+        "sku": "SKU-KB-01",
+        "warehouse": "CN-EAST",
+        "curr_stock": 125,
+        "prev_stock": 100,
+        "updated_at": "2026-10-01T09:30:00+00:00"
+    },
+    {
+        "sku": "SKU-NEW-99",
+        "warehouse": "CN-EAST",
+        "curr_stock": 40,
+        "prev_stock": null,
+        "updated_at": "2026-10-01T09:30:00+00:00"
+    }
+]

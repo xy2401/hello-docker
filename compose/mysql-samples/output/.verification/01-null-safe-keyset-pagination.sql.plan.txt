@@ -1,0 +1,4 @@
+-> Limit: 6 row(s)  (cost=22.1 rows=6) (actual time=0.203..0.268 rows=6 loops=1)
+    -> Filter: ((orders.coupon_code <=> NULL) and ((orders.created_at,orders.id) < ('2026-10-01 08:00:00',850)))  (cost=22.1 rows=93.5) (actual time=0.198..0.264 rows=6 loops=1)
+        -> Index lookup on orders using idx_orders_cursor (status='PAID')  (cost=22.1 rows=935) (actual time=0.0889..0.239 rows=196 loops=1)
+

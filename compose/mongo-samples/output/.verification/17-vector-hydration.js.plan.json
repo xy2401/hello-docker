@@ -1,0 +1,268 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "sample_mflix.movies",
+    "parsedQuery": {
+      "_id": {
+        "$in": [
+          {
+            "$oid": "573a1390f29313caabcd42e8"
+          },
+          {
+            "$oid": "573a1390f29313caabcd446f"
+          },
+          {
+            "$oid": "573a1390f29313caabcd4803"
+          }
+        ]
+      }
+    },
+    "indexFilterSet": false,
+    "queryHash": "06DB84E4",
+    "planCacheShapeHash": "06DB84E4",
+    "planCacheKey": "8B867941",
+    "optimizationTimeMillis": 0,
+    "optimizedPipeline": true,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_DEFAULT",
+      "transformBy": {
+        "_id": true,
+        "title": true,
+        "plot": true,
+        "poster": true,
+        "genres": true,
+        "directors": true,
+        "cast": true,
+        "year": {
+          "$cond": [
+            {
+              "$and": [
+                {
+                  "$ne": [
+                    "$year",
+                    {
+                      "$const": null
+                    }
+                  ]
+                },
+                {
+                  "$eq": [
+                    {
+                      "$type": [
+                        "$year"
+                      ]
+                    },
+                    {
+                      "$const": "int"
+                    }
+                  ]
+                }
+              ]
+            },
+            "$year",
+            {
+              "$const": null
+            }
+          ]
+        }
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+            "_id": 1
+          },
+          "indexName": "_id_",
+          "isMultiKey": false,
+          "isUnique": true,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "_id": [
+              "[ObjectId('573a1390f29313caabcd42e8'), ObjectId('573a1390f29313caabcd42e8')]",
+              "[ObjectId('573a1390f29313caabcd446f'), ObjectId('573a1390f29313caabcd446f')]",
+              "[ObjectId('573a1390f29313caabcd4803'), ObjectId('573a1390f29313caabcd4803')]"
+            ]
+          }
+        }
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 3,
+    "executionTimeMillis": 0,
+    "totalKeysExamined": 4,
+    "totalDocsExamined": 3,
+    "executionStages": {
+      "isCached": false,
+      "stage": "PROJECTION_DEFAULT",
+      "nReturned": 3,
+      "executionTimeMillisEstimate": 0,
+      "works": 4,
+      "advanced": 3,
+      "needTime": 0,
+      "needYield": 0,
+      "saveState": 0,
+      "restoreState": 0,
+      "isEOF": 1,
+      "transformBy": {
+        "_id": true,
+        "title": true,
+        "plot": true,
+        "poster": true,
+        "genres": true,
+        "directors": true,
+        "cast": true,
+        "year": {
+          "$cond": [
+            {
+              "$and": [
+                {
+                  "$ne": [
+                    "$year",
+                    {
+                      "$const": null
+                    }
+                  ]
+                },
+                {
+                  "$eq": [
+                    {
+                      "$type": [
+                        "$year"
+                      ]
+                    },
+                    {
+                      "$const": "int"
+                    }
+                  ]
+                }
+              ]
+            },
+            "$year",
+            {
+              "$const": null
+            }
+          ]
+        }
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "nReturned": 3,
+        "executionTimeMillisEstimate": 0,
+        "works": 4,
+        "advanced": 3,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "docsExamined": 3,
+        "alreadyHasObj": 0,
+        "inputStage": {
+          "stage": "IXSCAN",
+          "nReturned": 3,
+          "executionTimeMillisEstimate": 0,
+          "works": 4,
+          "advanced": 3,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "keyPattern": {
+            "_id": 1
+          },
+          "indexName": "_id_",
+          "isMultiKey": false,
+          "isUnique": true,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "_id": [
+              "[ObjectId('573a1390f29313caabcd42e8'), ObjectId('573a1390f29313caabcd42e8')]",
+              "[ObjectId('573a1390f29313caabcd446f'), ObjectId('573a1390f29313caabcd446f')]",
+              "[ObjectId('573a1390f29313caabcd4803'), ObjectId('573a1390f29313caabcd4803')]"
+            ]
+          },
+          "keysExamined": 4,
+          "seeks": 1,
+          "dupsTested": 0,
+          "dupsDropped": 0
+        }
+      }
+    }
+  },
+  "command": {
+    "aggregate": "movies",
+    "pipeline": [
+      {
+        "$match": {
+          "_id": {
+            "$in": [
+              {
+                "$oid": "573a1390f29313caabcd42e8"
+              },
+              {
+                "$oid": "573a1390f29313caabcd446f"
+              },
+              {
+                "$oid": "573a1390f29313caabcd4803"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "$project": {
+          "_id": 1,
+          "title": 1,
+          "plot": 1,
+          "poster": 1,
+          "genres": 1,
+          "directors": 1,
+          "cast": 1,
+          "year": {
+            "$cond": {
+              "if": {
+                "$and": [
+                  {
+                    "$ne": [
+                      "$year",
+                      null
+                    ]
+                  },
+                  {
+                    "$eq": [
+                      {
+                        "$type": "$year"
+                      },
+                      "int"
+                    ]
+                  }
+                ]
+              },
+              "then": "$year",
+              "else": null
+            }
+          }
+        }
+      }
+    ],
+    "cursor": {},
+    "$db": "sample_mflix"
+  },
+  "ok": 1
+}

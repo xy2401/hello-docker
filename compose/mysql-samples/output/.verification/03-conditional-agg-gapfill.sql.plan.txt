@@ -1,0 +1,15 @@
+-> Nested loop left join  (cost=13.4 rows=0) (actual time=0.556..0.563 rows=8 loops=1)
+    -> Sort: s.bucket  (cost=5.85..5.85 rows=2) (actual time=0.0577..0.0586 rows=8 loops=1)
+        -> Table scan on s  (cost=4.19..5.45 rows=2) (actual time=0.045..0.0461 rows=8 loops=1)
+            -> Materialize recursive CTE spine  (cost=2.93..2.93 rows=2) (actual time=0.0443..0.0443 rows=8 loops=1)
+                -> Rows fetched before execution  (cost=0..0 rows=1) (actual time=568e-6..627e-6 rows=1 loops=1)
+                -> Repeat until convergence
+                    -> Filter: (spine.bucket < <cache>(cast('2026-10-01 01:45:00' as datetime)))  (cost=2.73 rows=1) (actual time=0.00282..0.00371 rows=3.5 loops=2)
+                        -> Scan new records on spine  (cost=2.73 rows=2) (actual time=0.00102..0.00126 rows=4 loops=2)
+    -> Index lookup on a using <auto_key0> (bucket=s.bucket)  (cost=0.283..2.87 rows=10.1) (actual time=0.0624..0.0626 rows=0.875 loops=8)
+        -> Materialize CTE agg  (cost=0..0 rows=0) (actual time=0.495..0.495 rows=7 loops=1)
+            -> Table scan on <temporary>  (actual time=0.475..0.476 rows=7 loops=1)
+                -> Aggregate using temporary table  (actual time=0.474..0.474 rows=7 loops=1)
+                    -> Filter: ((api_logs.created_at >= TIMESTAMP'2026-10-01 00:00:00') and (api_logs.created_at < TIMESTAMP'2026-10-01 02:00:00'))  (cost=44.2 rows=435) (actual time=0.0233..0.167 rows=435 loops=1)
+                        -> Table scan on api_logs  (cost=44.2 rows=435) (actual time=0.0225..0.113 rows=435 loops=1)
+

@@ -1,0 +1,58 @@
+[
+    {
+        "id": 97,
+        "channel": "web",
+        "item_kinds": 2,
+        "customer_id": 39,
+        "total_cents": 4343
+    },
+    {
+        "id": 194,
+        "channel": "app",
+        "item_kinds": 2,
+        "customer_id": 18,
+        "total_cents": 7486
+    },
+    {
+        "id": 291,
+        "channel": "web",
+        "item_kinds": 2,
+        "customer_id": 56,
+        "total_cents": 10629
+    },
+    {
+        "id": 388,
+        "channel": "app",
+        "item_kinds": 2,
+        "customer_id": 35,
+        "total_cents": 13772
+    },
+    {
+        "id": 485,
+        "channel": "web",
+        "item_kinds": 2,
+        "customer_id": 14,
+        "total_cents": 16915
+    },
+    {
+        "id": 582,
+        "channel": "app",
+        "item_kinds": 2,
+        "customer_id": 52,
+        "total_cents": 20058
+    },
+    {
+        "id": 679,
+        "channel": "web",
+        "item_kinds": 2,
+        "customer_id": 31,
+        "total_cents": 23201
+    },
+    {
+        "id": 776,
+        "channel": "app",
+        "item_kinds": 2,
+        "customer_id": 10,
+        "total_cents": 26344
+    }
+]

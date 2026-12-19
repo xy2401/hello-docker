@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "id": "mysql-samples",
+  "title": "MySQL 8.4 常用查询与执行计划示例",
+  "description": "覆盖 <=> 空值安全与行值游标分页、NULLS LAST 模拟排序、递归 CTE 时间轴空桶补零、8.0.14+ LATERAL 横向关联、锚点扩宽递归层级、窗口分组 Top-N、InnoDB 多值索引与中文 ngram 全文检索的实测结果及 EXPLAIN ANALYZE 执行计划。",
+  "runtime": "mysql",
+  "outputFormat": "json",
+  "engineUrl": "https://github.com/xy2401/hello-docker/tree/main/compose/mysql-samples",
+  "compose": "compose.yaml",
+  "importScript": "scripts/seed.sh",
+  "runScript": "scripts/run.sh",
+  "summary": "output/summary.json",
+  "defaultExampleId": "01-null-safe-keyset-pagination",
+  "files": [
+    {
+      "id": "01-null-safe-keyset-pagination",
+      "title": "空值安全比较 <=> 与复合索引游标深分页",
+      "category": "筛选与分页",
+      "operation": "SELECT · Keyset",
+      "namespace": "shop_lab.orders",
+      "input": "input/01-null-safe-keyset-pagination.sql",
+      "output": "output/01-null-safe-keyset-pagination.sql.json",
+      "notes": [
+        "使用 MySQL 专有的空值安全相等操作符 <=> 匹配 coupon_code 为 NULL 的记录。",
+        "配合复合索引最左前缀 (status, created_at DESC, id DESC) 执行行值比较 (created_at, id) < (?, ?) 深翻页。"
+      ]
+    },
+    {
+      "id": "02-nulls-last-ordering",
+      "title": "升序排列模拟 NULLS LAST",
+      "category": "筛选与分页",
+      "operation": "ORDER BY · NULLS LAST",
+      "namespace": "shop_lab.orders",
+      "input": "input/02-nulls-last-ordering.sql",
+      "output": "output/02-nulls-last-ordering.sql.json",
+      "notes": [
+        "MySQL 默认视 NULL 最小（ASC 置顶）且不支持 NULLS LAST 语法；通过 ORDER BY (shipped_at IS NULL) ASC, shipped_at ASC 将未发货的空值记录稳定排在已发货记录之后。"
+      ]
+    },
+    {
+      "id": "03-conditional-agg-gapfill",
+      "title": "SUM(CASE) 条件聚合与递归时间轴补零",
+      "category": "聚合与分桶",
+      "operation": "WITH RECURSIVE · GROUP BY",
+      "namespace": "shop_lab.api_logs",
+      "input": "input/03-conditional-agg-gapfill.sql",
+      "output": "output/03-conditional-agg-gapfill.sql.json",
+      "notes": [
+        "MySQL 不支持 FILTER (WHERE ...)，使用 SUM(CASE WHEN ...) 完成单趟多条件统计。",
+        "通过 UNIX 时间戳 900 秒整除实现 15 分钟分桶，并与递归 CTE 生成的完整时间轴左连接对空白桶补 0。"
+      ]
+    },
+    {
+      "id": "04-lateral-recent-orders",
+      "title": "LATERAL 横向关联每位 VIP 客户高额订单",
+      "category": "关联与窗口",
+      "operation": "LEFT JOIN LATERAL",
+      "namespace": "shop_lab.customers",
+      "input": "input/04-lateral-recent-orders.sql",
+      "output": "output/04-lateral-recent-orders.sql.json",
+      "notes": [
+        "利用 MySQL 8.0.14+ 支持的 LEFT JOIN LATERAL 为每位 VIP 客户走复合索引取金额最高的前 2 笔已支付订单，同时保留尚无订单的 VIP 客户行。"
+      ]
+    },
+    {
+      "id": "05-recursive-cte-hierarchy",
+      "title": "递归 CTE 锚点扩宽与防环路径展开",
+      "category": "关联与窗口",
+      "operation": "WITH RECURSIVE",
+      "namespace": "shop_lab.categories",
+      "input": "input/05-recursive-cte-hierarchy.sql",
+      "output": "output/05-recursive-cte-hierarchy.sql.json",
+      "notes": [
+        "在锚点 SELECT 中显式 CAST(CONCAT(...) AS CHAR(256)) 扩宽路径字符串容量，防止递归迭代报 Data too long 截断错误，并用 LOCATE 检测环路。"
+      ]
+    },
+    {
+      "id": "06-window-topn-ranking",
+      "title": "ROW_NUMBER 窗口函数分组 Top-N",
+      "category": "关联与窗口",
+      "operation": "ROW_NUMBER() OVER",
+      "namespace": "shop_lab.product_sales",
+      "input": "input/06-window-topn-ranking.sql",
+      "output": "output/06-window-topn-ranking.sql.json",
+      "notes": [
+        "通过派生表包裹 ROW_NUMBER() OVER (PARTITION BY category ORDER BY revenue_cents DESC, sku ASC) 求每个品类销售额最高的前 2 款商品。"
+      ]
+    },
+    {
+      "id": "07-json-multivalued-index",
+      "title": "MEMBER OF 命中多值索引与 JSON_TABLE 展开",
+      "category": "JSON 与检索",
+      "operation": "Multi-Valued Index · JSON_TABLE",
+      "namespace": "shop_lab.orders",
+      "input": "input/07-json-multivalued-index.sql",
+      "output": "output/07-json-multivalued-index.sql.json",
+      "notes": [
+        "使用 'flash_sale' MEMBER OF (tags->'$') 命中 InnoDB 多值索引 idx_orders_tags_mv，再通过 LEFT JOIN JSON_TABLE 展开订单明细数组。"
+      ]
+    },
+    {
+      "id": "08-ngram-fulltext-search",
+      "title": "WITH PARSER ngram 中文全文索引检索",
+      "category": "JSON 与检索",
+      "operation": "FULLTEXT · ngram",
+      "namespace": "shop_lab.kb_articles",
+      "input": "input/08-ngram-fulltext-search.sql",
+      "output": "output/08-ngram-fulltext-search.sql.json",
+      "notes": [
+        "针对启用了 WITH PARSER ngram 的 InnoDB 全文索引执行布尔模式与自然语言相关性打分检索，无需外部搜索引擎即可完成基础中文分词匹配。"
+      ]
+    }
+  ]
+}

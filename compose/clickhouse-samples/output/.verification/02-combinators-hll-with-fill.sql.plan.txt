@@ -1,0 +1,18 @@
+Expression (Project names)
+  Filling
+    Sorting (Sorting for ORDER BY)
+      Expression ((Before ORDER BY + Projection))
+        Aggregating
+          Expression (Before GROUP BY)
+            Expression ((WHERE + Change column names to column identifiers))
+              ReadFromMergeTree (analytics_lab.span_logs)
+              Indexes:
+                PrimaryKey
+                  Keys:
+                    service
+                    ts
+                  Condition: and((ts in (-Inf, 1790819999]), and((ts in [1790812800, +Inf)), (service in [\'payment\', \'payment\'])))
+                  Parts: 1/1
+                  Granules: 2/15
+                  Search Algorithm: binary search
+                  Ranges: 1

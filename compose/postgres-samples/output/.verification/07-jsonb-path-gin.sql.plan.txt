@@ -1,0 +1,14 @@
+Limit  (cost=55.02..55.02 rows=1 width=56) (actual time=0.522..0.523 rows=8.00 loops=1)
+  Buffers: shared hit=43
+  ->  Sort  (cost=55.02..55.02 rows=1 width=56) (actual time=0.521..0.521 rows=8.00 loops=1)
+        Sort Key: id
+        Sort Method: quicksort  Memory: 25kB
+        Buffers: shared hit=43
+        ->  Seq Scan on orders  (cost=0.00..55.01 rows=1 width=56) (actual time=0.047..0.495 rows=12.00 loops=1)
+              Filter: (payload @? '$."items"[*]?(@."qty" >= 3 && @."unit_cents" <= 4000)'::jsonpath)
+              Rows Removed by Filter: 1188
+              Buffers: shared hit=40
+Planning:
+  Buffers: shared hit=167
+Planning Time: 0.857 ms
+Execution Time: 0.547 ms

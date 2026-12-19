@@ -1,0 +1,423 @@
+{
+  "explainVersion": "1",
+  "stages": [
+    {
+      "$cursor": {
+        "queryPlanner": {
+          "namespace": "sample_mflix.movies",
+          "parsedQuery": {
+            "year": {
+              "$type": [
+                "number"
+              ]
+            }
+          },
+          "indexFilterSet": false,
+          "queryHash": "873F02C7",
+          "planCacheShapeHash": "873F02C7",
+          "planCacheKey": "02DA698B",
+          "optimizationTimeMillis": 0,
+          "maxIndexedOrSolutionsReached": false,
+          "maxIndexedAndSolutionsReached": false,
+          "maxScansToExplodeReached": false,
+          "prunedSimilarIndexes": false,
+          "winningPlan": {
+            "isCached": false,
+            "stage": "PROJECTION_DEFAULT",
+            "transformBy": {
+              "imdb.rating": 1,
+              "imdb.votes": 1,
+              "year": 1,
+              "_id": 0
+            },
+            "inputStage": {
+              "stage": "COLLSCAN",
+              "filter": {
+                "year": {
+                  "$type": [
+                    "number"
+                  ]
+                }
+              },
+              "direction": "forward"
+            }
+          },
+          "rejectedPlans": []
+        },
+        "executionStats": {
+          "executionSuccess": true,
+          "nReturned": 21314,
+          "executionTimeMillis": 54,
+          "totalKeysExamined": 0,
+          "totalDocsExamined": 21349,
+          "executionStages": {
+            "isCached": false,
+            "stage": "PROJECTION_DEFAULT",
+            "nReturned": 21314,
+            "executionTimeMillisEstimate": 2,
+            "works": 21350,
+            "advanced": 21314,
+            "needTime": 35,
+            "needYield": 0,
+            "saveState": 11,
+            "restoreState": 11,
+            "isEOF": 1,
+            "transformBy": {
+              "imdb.rating": 1,
+              "imdb.votes": 1,
+              "year": 1,
+              "_id": 0
+            },
+            "inputStage": {
+              "stage": "COLLSCAN",
+              "filter": {
+                "year": {
+                  "$type": [
+                    "number"
+                  ]
+                }
+              },
+              "nReturned": 21314,
+              "executionTimeMillisEstimate": 2,
+              "works": 21350,
+              "advanced": 21314,
+              "needTime": 35,
+              "needYield": 0,
+              "saveState": 11,
+              "restoreState": 11,
+              "isEOF": 1,
+              "direction": "forward",
+              "docsExamined": 21349
+            }
+          }
+        }
+      },
+      "nReturned": 21314,
+      "executionTimeMillisEstimate": 9
+    },
+    {
+      "$group": {
+        "_id": "$year",
+        "movieCount": {
+          "$sum": {
+            "$const": 1
+          }
+        },
+        "averageRating": {
+          "$avg": {
+            "$cond": [
+              {
+                "$and": [
+                  {
+                    "$ne": [
+                      "$imdb.rating",
+                      {
+                        "$const": null
+                      }
+                    ]
+                  },
+                  {
+                    "$ne": [
+                      "$imdb.rating",
+                      {
+                        "$const": ""
+                      }
+                    ]
+                  },
+                  {
+                    "$eq": [
+                      {
+                        "$type": [
+                          "$imdb.rating"
+                        ]
+                      },
+                      {
+                        "$const": "double"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "$imdb.rating",
+              "$$REMOVE"
+            ]
+          }
+        },
+        "highestRating": {
+          "$max": {
+            "$cond": [
+              {
+                "$and": [
+                  {
+                    "$ne": [
+                      "$imdb.rating",
+                      {
+                        "$const": null
+                      }
+                    ]
+                  },
+                  {
+                    "$ne": [
+                      "$imdb.rating",
+                      {
+                        "$const": ""
+                      }
+                    ]
+                  },
+                  {
+                    "$eq": [
+                      {
+                        "$type": [
+                          "$imdb.rating"
+                        ]
+                      },
+                      {
+                        "$const": "double"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "$imdb.rating",
+              "$$REMOVE"
+            ]
+          }
+        },
+        "lowestRating": {
+          "$min": {
+            "$cond": [
+              {
+                "$and": [
+                  {
+                    "$ne": [
+                      "$imdb.rating",
+                      {
+                        "$const": null
+                      }
+                    ]
+                  },
+                  {
+                    "$ne": [
+                      "$imdb.rating",
+                      {
+                        "$const": ""
+                      }
+                    ]
+                  },
+                  {
+                    "$eq": [
+                      {
+                        "$type": [
+                          "$imdb.rating"
+                        ]
+                      },
+                      {
+                        "$const": "double"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "$imdb.rating",
+              "$$REMOVE"
+            ]
+          }
+        },
+        "totalVotes": {
+          "$sum": "$imdb.votes"
+        }
+      },
+      "maxAccumulatorMemoryUsageBytes": {
+        "movieCount": 13824,
+        "averageRating": 11232,
+        "highestRating": 7776,
+        "lowestRating": 7776,
+        "totalVotes": 13824
+      },
+      "totalOutputDataSizeBytes": 67932,
+      "usedDisk": false,
+      "spills": 0,
+      "spilledDataStorageSize": 0,
+      "numBytesSpilledEstimate": 0,
+      "spilledRecords": 0,
+      "nReturned": 108,
+      "executionTimeMillisEstimate": 51
+    },
+    {
+      "$project": {
+        "movieCount": true,
+        "highestRating": true,
+        "lowestRating": true,
+        "totalVotes": true,
+        "year": "$_id",
+        "averageRating": {
+          "$round": [
+            "$averageRating",
+            {
+              "$const": 2
+            }
+          ]
+        },
+        "_id": false
+      },
+      "nReturned": 108,
+      "executionTimeMillisEstimate": 51
+    },
+    {
+      "$sort": {
+        "sortKey": {
+          "year": -1
+        }
+      },
+      "totalDataSizeSortedBytesEstimate": 68796,
+      "usedDisk": false,
+      "spills": 0,
+      "spilledDataStorageSize": 0,
+      "nReturned": 108,
+      "executionTimeMillisEstimate": 51
+    }
+  ],
+  "command": {
+    "aggregate": "movies",
+    "pipeline": [
+      {
+        "$match": {
+          "year": {
+            "$type": "number"
+          }
+        }
+      },
+      {
+        "$group": {
+          "_id": "$year",
+          "movieCount": {
+            "$sum": 1
+          },
+          "averageRating": {
+            "$avg": {
+              "$cond": [
+                {
+                  "$and": [
+                    {
+                      "$ne": [
+                        "$imdb.rating",
+                        null
+                      ]
+                    },
+                    {
+                      "$ne": [
+                        "$imdb.rating",
+                        ""
+                      ]
+                    },
+                    {
+                      "$eq": [
+                        {
+                          "$type": "$imdb.rating"
+                        },
+                        "double"
+                      ]
+                    }
+                  ]
+                },
+                "$imdb.rating",
+                "$$REMOVE"
+              ]
+            }
+          },
+          "highestRating": {
+            "$max": {
+              "$cond": [
+                {
+                  "$and": [
+                    {
+                      "$ne": [
+                        "$imdb.rating",
+                        null
+                      ]
+                    },
+                    {
+                      "$ne": [
+                        "$imdb.rating",
+                        ""
+                      ]
+                    },
+                    {
+                      "$eq": [
+                        {
+                          "$type": "$imdb.rating"
+                        },
+                        "double"
+                      ]
+                    }
+                  ]
+                },
+                "$imdb.rating",
+                "$$REMOVE"
+              ]
+            }
+          },
+          "lowestRating": {
+            "$min": {
+              "$cond": [
+                {
+                  "$and": [
+                    {
+                      "$ne": [
+                        "$imdb.rating",
+                        null
+                      ]
+                    },
+                    {
+                      "$ne": [
+                        "$imdb.rating",
+                        ""
+                      ]
+                    },
+                    {
+                      "$eq": [
+                        {
+                          "$type": "$imdb.rating"
+                        },
+                        "double"
+                      ]
+                    }
+                  ]
+                },
+                "$imdb.rating",
+                "$$REMOVE"
+              ]
+            }
+          },
+          "totalVotes": {
+            "$sum": "$imdb.votes"
+          }
+        }
+      },
+      {
+        "$project": {
+          "year": "$_id",
+          "movieCount": 1,
+          "averageRating": {
+            "$round": [
+              "$averageRating",
+              2
+            ]
+          },
+          "highestRating": 1,
+          "lowestRating": 1,
+          "totalVotes": 1,
+          "_id": 0
+        }
+      },
+      {
+        "$sort": {
+          "year": -1
+        }
+      }
+    ],
+    "cursor": {},
+    "$db": "sample_mflix"
+  },
+  "ok": 1
+}

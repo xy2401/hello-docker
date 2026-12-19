@@ -1,0 +1,15 @@
+name: hello-docker-clickhouse
+
+services:
+  clickhouse:
+    image: clickhouse/clickhouse-server:25.8@sha256:7c39abeb161d627fa3ca6a1e5f6241ecdc24501e8463486e61b80be3ab4471b0
+    container_name: hello-docker-clickhouse
+    ports:
+      - "127.0.0.1:8123:8123"
+      - "127.0.0.1:9000:9000"
+    volumes:
+      - clickhouse-data:/var/lib/clickhouse
+      - .:/workspace
+
+volumes:
+  clickhouse-data:
