@@ -1,0 +1,11 @@
+WindowAgg  (cost=1.77..5.23 rows=6 width=84) (actual time=0.028..0.041 rows=6 loops=1)
+  Buffers: shared hit=4
+  ->  WindowAgg  (cost=1.09..5.11 rows=6 width=52) (actual time=0.022..0.028 rows=6 loops=1)
+        Buffers: shared hit=4
+        ->  Index Scan Backward using _hyper_1_3_chunk_idx_metrics_device_ts_desc on _hyper_1_3_chunk  (cost=0.28..5.02 rows=6 width=20) (actual time=0.012..0.013 rows=6 loops=1)
+              Index Cond: ((device_id = 'dev-02'::text) AND (ts >= '2026-10-03 06:00:00+00'::timestamp with time zone) AND (ts < '2026-10-03 06:30:00+00'::timestamp with time zone))
+              Buffers: shared hit=4
+Planning:
+  Buffers: shared hit=794
+Planning Time: 3.209 ms
+Execution Time: 0.097 ms

@@ -1,0 +1,50 @@
+[
+    {
+        "ts": "2026-10-04T10:55:00+00:00",
+        "zone": "cold-aisle",
+        "power_w": 377.50,
+        "firmware": "v2.4.1",
+        "device_id": "dev-01",
+        "temperature_c": 24.65
+    },
+    {
+        "ts": "2026-10-04T10:55:00+00:00",
+        "zone": "cold-aisle",
+        "power_w": 467.50,
+        "firmware": "v2.4.1",
+        "device_id": "dev-07",
+        "temperature_c": 27.05
+    },
+    {
+        "ts": "2026-10-04T10:50:00+00:00",
+        "zone": "cold-aisle",
+        "power_w": 369.00,
+        "firmware": "v2.4.1",
+        "device_id": "dev-01",
+        "temperature_c": 24.40
+    },
+    {
+        "ts": "2026-10-04T10:50:00+00:00",
+        "zone": "cold-aisle",
+        "power_w": 459.00,
+        "firmware": "v2.4.1",
+        "device_id": "dev-07",
+        "temperature_c": 26.80
+    },
+    {
+        "ts": "2026-10-04T10:45:00+00:00",
+        "zone": "cold-aisle",
+        "power_w": 360.50,
+        "firmware": "v2.4.1",
+        "device_id": "dev-01",
+        "temperature_c": 24.15
+    },
+    {
+        "ts": "2026-10-04T10:45:00+00:00",
+        "zone": "cold-aisle",
+        "power_w": 450.50,
+        "firmware": "v2.4.1",
+        "device_id": "dev-07",
+        "temperature_c": 26.55
+    }
+]

@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "id": "duckdb-samples",
+  "title": "DuckDB 向量化分析查询与 EXPLAIN ANALYZE 示例",
+  "description": "覆盖升降序默认 NULLS LAST 与 IN (...) vs IN [...] 逻辑对照、GROUP BY ALL + time_bucket + approx_count_distinct 空桶补零、ASOF LEFT JOIN 时序报价对齐、QUALIFY 一步分组 Top-N、IGNORE NULLS 窗口前向填充、STRUCT[] 列表高阶 Lambda 过滤、LATERAL UNNEST 保留空列表展开以及 MERGE ... RETURNING merge_action 的实测结果与 EXPLAIN ANALYZE 向量化算子树。",
+  "runtime": "duckdb",
+  "outputFormat": "json",
+  "engineUrl": "https://github.com/xy2401/hello-docker/tree/main/compose/duckdb-samples",
+  "compose": "compose.yaml",
+  "importScript": "scripts/seed.sh",
+  "runScript": "scripts/run.sh",
+  "summary": "output/summary.json",
+  "defaultExampleId": "01-nulls-last-in-list",
+  "files": [
+    {
+      "id": "01-nulls-last-in-list",
+      "title": "升降序默认 NULLS LAST、行值游标与 IN () vs IN [] 对照",
+      "category": "筛选与分页",
+      "operation": "NULLS LAST · IN []",
+      "namespace": "analytics_lab.orders",
+      "input": "input/01-nulls-last-in-list.sql",
+      "output": "output/01-nulls-last-in-list.sql.json",
+      "notes": [
+        "DuckDB 无论 ASC 或 DESC 默认均将 NULL 置于末尾（NULLS LAST）。",
+        "同时对比 SQL 表达式列表 1 IN (0, NULL) 返回 NULL 与 DuckDB 原生 LIST 字面量 1 IN [0, NULL] 返回 false 的差异。"
+      ]
+    },
+    {
+      "id": "02-group-by-all-hll-gapfill",
+      "title": "GROUP BY ALL、time_bucket、HLL 近似去重与空桶补零",
+      "category": "聚合与分桶",
+      "operation": "GROUP BY ALL · approx_count_distinct",
+      "namespace": "analytics_lab.api_events",
+      "input": "input/02-group-by-all-hll-gapfill.sql",
+      "output": "output/02-group-by-all-hll-gapfill.sql.json",
+      "notes": [
+        "结合 generate_series 连续时间轴、time_bucket 15 分钟分桶、FILTER 条件计数、approx_count_distinct (HyperLogLog) 与 GROUP BY ALL 精简分析型聚合代码。"
+      ]
+    },
+    {
+      "id": "03-asof-join-quotes",
+      "title": "ASOF LEFT JOIN 时序成交匹配最近一笔行情报价",
+      "category": "关联与窗口",
+      "operation": "ASOF LEFT JOIN",
+      "namespace": "analytics_lab.trades ⋈ quotes",
+      "input": "input/03-asof-join-quotes.sql",
+      "output": "output/03-asof-join-quotes.sql.json",
+      "notes": [
+        "原生 ASOF LEFT JOIN 按 t.symbol = q.symbol AND t.trade_ts >= q.quote_ts 自动对齐每笔成交时刻之前最新的一档买卖盘报价，无需自连接或窗口不等式展开。"
+      ]
+    },
+    {
+      "id": "04-qualify-topn",
+      "title": "QUALIFY 子句单层查询直接过滤分组 Top-N",
+      "category": "关联与窗口",
+      "operation": "QUALIFY ROW_NUMBER()",
+      "namespace": "analytics_lab.product_sales",
+      "input": "input/04-qualify-topn.sql",
+      "output": "output/04-qualify-topn.sql.json",
+      "notes": [
+        "使用 QUALIFY ROW_NUMBER() OVER (...) <= 2 一步筛选各品类营收前 2 名，省去外层子查询或 CTE 包装。"
+      ]
+    },
+    {
+      "id": "05-window-ignore-nulls-locf",
+      "title": "LAST_VALUE (... IGNORE NULLS) 传感器缺失读数前向填充",
+      "category": "关联与窗口",
+      "operation": "LAST_VALUE · IGNORE NULLS",
+      "namespace": "analytics_lab.sensor_readings",
+      "input": "input/05-window-ignore-nulls-locf.sql",
+      "output": "output/05-window-ignore-nulls-locf.sql.json",
+      "notes": [
+        "DuckDB 原生支持窗口函数 IGNORE NULLS 修饰符，一行表达式即可完成缺失采样点前向保持（LOCF）。"
+      ]
+    },
+    {
+      "id": "06-list-lambda-same-element",
+      "title": "STRUCT[] 列表高阶 Lambda list_filter 同元素多条件过滤",
+      "category": "JSON 与检索",
+      "operation": "STRUCT[] · list_filter",
+      "namespace": "analytics_lab.orders",
+      "input": "input/06-list-lambda-same-element.sql",
+      "output": "output/06-list-lambda-same-element.sql.json",
+      "notes": [
+        "DuckDB 2.0 默认禁用旧版 x -> ... 箭头以避免与 JSON 提取符 -> 冲突，改用 lambda x: x.qty >= 4 AND x.unit_cents < 3500 在向量化列上完成同元素复合筛选。"
+      ]
+    },
+    {
+      "id": "07-unnest-preserve-empty",
+      "title": "LEFT JOIN LATERAL UNNEST 展开列表并保留空数组父行",
+      "category": "JSON 与检索",
+      "operation": "LATERAL UNNEST",
+      "namespace": "analytics_lab.orders",
+      "input": "input/07-unnest-preserve-empty.sql",
+      "output": "output/07-unnest-preserve-empty.sql.json",
+      "notes": [
+        "SELECT 列表中直接写 UNNEST(items) 会丢弃空数组行；改用 LEFT JOIN LATERAL UNNEST(o.items) AS u(item) ON TRUE 可完整保留空明细订单。"
+      ]
+    },
+    {
+      "id": "08-merge-returning-action",
+      "title": "MERGE INTO 同步库存并 RETURNING merge_action 审计动作",
+      "category": "幂等写入",
+      "operation": "MERGE · RETURNING merge_action",
+      "namespace": "analytics_lab.inventory（副本隔离）",
+      "mode": "rollback-dml",
+      "input": "input/08-merge-returning-action.sql",
+      "output": "output/08-merge-returning-action.sql.json",
+      "notes": [
+        "DuckDB 1.4+ 的 MERGE INTO 不强制要求目标表声明主键约束，且支持 RETURNING merge_action 区分每行实际发生了 UPDATE 还是 INSERT。"
+      ]
+    }
+  ]
+}

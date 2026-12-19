@@ -1,0 +1,26 @@
+[
+  {
+    "order_ref": "ORD-2026-001",
+    "local_cents": 12800,
+    "gateway_cents": 12800,
+    "reconcile_status": "MATCHED"
+  },
+  {
+    "order_ref": "ORD-2026-002",
+    "local_cents": 25600,
+    "gateway_cents": 25000,
+    "reconcile_status": "AMOUNT_MISMATCH"
+  },
+  {
+    "order_ref": "ORD-2026-003",
+    "local_cents": 9900,
+    "gateway_cents": null,
+    "reconcile_status": "LOCAL_ONLY"
+  },
+  {
+    "order_ref": "ORD-2026-004",
+    "local_cents": null,
+    "gateway_cents": 18800,
+    "reconcile_status": "GATEWAY_ONLY"
+  }
+]

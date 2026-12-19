@@ -1,0 +1,9 @@
+QUERY PLAN
+|--CO-ROUTINE walk
+|  |--SETUP
+|  |  `--SCAN CONSTANT ROW
+|  `--RECURSIVE STEP
+|     |--SCAN w
+|     `--SEARCH e USING INDEX sqlite_autoindex_category_edges_1 (parent_id=?)
+|--SCAN walk
+`--USE TEMP B-TREE FOR ORDER BY

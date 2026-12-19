@@ -1,0 +1,12 @@
+QUERY PLAN
+|--CO-ROUTINE buckets
+|  |--SETUP
+|  |  `--SCAN CONSTANT ROW
+|  `--RECURSIVE STEP
+|     `--SCAN buckets
+|--MATERIALIZE agg
+|  |--SEARCH api_logs USING INDEX idx_api_logs_ts (ts_epoch>? AND ts_epoch<?)
+|  `--USE TEMP B-TREE FOR GROUP BY
+|--SCAN b
+|--SEARCH a USING AUTOMATIC COVERING INDEX (bucket_epoch=?) LEFT-JOIN
+`--USE TEMP B-TREE FOR ORDER BY

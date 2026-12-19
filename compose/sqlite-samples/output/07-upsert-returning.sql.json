@@ -1,0 +1,16 @@
+[
+  {
+    "sqlite_rowid": 1,
+    "flag_key": "checkout_v2",
+    "enabled": 1,
+    "rollout_pct": 80,
+    "updated_at": "2026-10-01 10:00:00"
+  },
+  {
+    "sqlite_rowid": 3,
+    "flag_key": "smart_retry",
+    "enabled": 1,
+    "rollout_pct": 25,
+    "updated_at": "2026-10-01 10:00:00"
+  }
+]

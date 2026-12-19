@@ -1,0 +1,14 @@
+ACTUAL EXECUTION PLAN (SET STATISTICS XML, IO, TIME ON)
+|-- Compute Scalar  (actual=0, est=5, execs=1)
+  |-- Stream Aggregate (Aggregate)  (actual=5, est=5, execs=1)
+    |-- Window Spool  (actual=10, est=10, execs=1)
+      |-- Segment  (actual=5, est=5, execs=1)
+        |-- Sequence Project (Compute Scalar)  (actual=5, est=5, execs=1)
+          |-- Segment  (actual=5, est=5, execs=1)
+            |-- Clustered Index Scan  (actual=5, est=5, execs=1)
+
+--- STATISTICS IO & TIME ---
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'sensor_readings'. Scan count 1, logical reads 2, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+SQL Server Execution Times:
+CPU time = 0 ms,  elapsed time = 0 ms.

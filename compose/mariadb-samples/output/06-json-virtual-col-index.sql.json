@@ -1,0 +1,44 @@
+[
+  {
+    "id": 15,
+    "customer_id": 15,
+    "channel": "enterprise_api",
+    "region": "cn-east",
+    "total_cents": 35285
+  },
+  {
+    "id": 30,
+    "customer_id": 30,
+    "channel": "enterprise_api",
+    "region": "cn-east",
+    "total_cents": 69070
+  },
+  {
+    "id": 45,
+    "customer_id": 45,
+    "channel": "enterprise_api",
+    "region": "cn-east",
+    "total_cents": 17855
+  },
+  {
+    "id": 60,
+    "customer_id": 60,
+    "channel": "enterprise_api",
+    "region": "cn-east",
+    "total_cents": 51640
+  },
+  {
+    "id": 75,
+    "customer_id": 15,
+    "channel": "enterprise_api",
+    "region": "cn-east",
+    "total_cents": 85425
+  },
+  {
+    "id": 90,
+    "customer_id": 30,
+    "channel": "enterprise_api",
+    "region": "cn-east",
+    "total_cents": 34210
+  }
+]

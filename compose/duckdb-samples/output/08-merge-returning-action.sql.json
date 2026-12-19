@@ -1,0 +1,14 @@
+[
+  {
+    "merge_action": "UPDATE",
+    "sku": "SKU-OLAP-01",
+    "stock": 160,
+    "updated_at": "2026-10-01 10:30:00"
+  },
+  {
+    "merge_action": "INSERT",
+    "sku": "SKU-OLAP-09",
+    "stock": 25,
+    "updated_at": "2026-10-01 10:30:00"
+  }
+]

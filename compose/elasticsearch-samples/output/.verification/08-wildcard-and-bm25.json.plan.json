@@ -1,0 +1,85 @@
+{
+  "took_ms": 7,
+  "lucene_shard_time_ms": 3.099,
+  "total_hits": 3,
+  "shards": [
+    {
+      "id": "[kAgF532kSgW0YFOxZ4hq8w][catalog_orders][0]",
+      "searches": [
+        {
+          "query": [
+            {
+              "type": "BooleanQuery",
+              "description": "(#status:PAID #:*checkout/retry* summary:distributed summary:transaction summary:retry)~1",
+              "time_in_nanos": 3098940,
+              "breakdown": {
+                "set_min_competitive_score_count": 0,
+                "match_count": 3,
+                "shallow_advance_count": 0,
+                "set_min_competitive_score": 0,
+                "next_doc": 96253,
+                "match": 31776,
+                "next_doc_count": 4,
+                "score_count": 3,
+                "compute_max_score_count": 0,
+                "compute_max_score": 0,
+                "advance": 0,
+                "advance_count": 0,
+                "score": 19776,
+                "count_weight_count": 0,
+                "build_scorer_count": 2,
+                "create_weight": 489940,
+                "shallow_advance": 0,
+                "count_weight": 0,
+                "create_weight_count": 1,
+                "build_scorer": 2461195
+              },
+              "children": [
+                {
+                  "type": "TermQuery",
+                  "description": "status:PAID",
+                  "time_in_nanos": 317256
+                },
+                {
+                  "type": "BinaryDvConfirmedAutomatonQuery",
+                  "description": ":*checkout/retry*",
+                  "time_in_nanos": 627117
+                },
+                {
+                  "type": "TermQuery",
+                  "description": "summary:distributed",
+                  "time_in_nanos": 283385
+                },
+                {
+                  "type": "TermQuery",
+                  "description": "summary:transaction",
+                  "time_in_nanos": 81178
+                },
+                {
+                  "type": "TermQuery",
+                  "description": "summary:retry",
+                  "time_in_nanos": 98283
+                }
+              ]
+            }
+          ],
+          "collector": [
+            {
+              "name": "QueryPhaseCollector",
+              "reason": "search_query_phase",
+              "time_in_nanos": 38574,
+              "children": [
+                {
+                  "name": "TopScoreDocCollector",
+                  "reason": "search_top_hits",
+                  "time_in_nanos": 32945
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "aggregations": []
+    }
+  ]
+}

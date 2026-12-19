@@ -1,0 +1,16 @@
+[
+  {
+    "merge_action": "UPDATE",
+    "sku": "SKU-ENT-01",
+    "prev_stock": 150,
+    "new_stock": 185,
+    "updated_at": "2026-10-01 10:30:00"
+  },
+  {
+    "merge_action": "INSERT",
+    "sku": "SKU-ENT-09",
+    "prev_stock": null,
+    "new_stock": 20,
+    "updated_at": "2026-10-01 10:30:00"
+  }
+]

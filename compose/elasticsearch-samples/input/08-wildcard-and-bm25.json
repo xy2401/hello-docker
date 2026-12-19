@@ -1,0 +1,21 @@
+{
+  "size": 5,
+  "_source": ["order_id", "title", "trace_path", "summary", "price"],
+  "query": {
+    "bool": {
+      "must": [
+        {
+          "match": {
+            "summary": {
+              "query": "distributed transaction retry"
+            }
+          }
+        }
+      ],
+      "filter": [
+        { "term": { "status": "PAID" } },
+        { "wildcard": { "trace_path": "*checkout/retry*" } }
+      ]
+    }
+  }
+}

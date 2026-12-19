@@ -1,0 +1,18 @@
+ACTUAL EXECUTION PLAN (SET STATISTICS XML, IO, TIME ON)
+|-- Sort  (actual=8, est=8, execs=1)
+  |-- Compute Scalar  (actual=8, est=8, execs=1)
+    |-- Hash Match (Left Outer Join)  (actual=8, est=8, execs=1)
+      |-- Compute Scalar  (actual=8, est=8, execs=1)
+        |-- Table-valued function  (actual=8, est=8, execs=1)
+      |-- Compute Scalar  (actual=7, est=4.3, execs=1)
+        |-- Compute Scalar  (actual=7, est=4.3, execs=1)
+          |-- Hash Match (Aggregate)  (actual=7, est=4.3, execs=1)
+            |-- Filter  (actual=435, est=4.3, execs=1)
+              |-- Compute Scalar  (actual=435, est=4.3, execs=1)
+                |-- Clustered Index Scan  (actual=435, est=4.3, execs=1)
+
+--- STATISTICS IO & TIME ---
+Table 'api_logs'. Scan count 1, logical reads 5, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'Worktable'. Scan count 0, logical reads 0, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+SQL Server Execution Times:
+CPU time = 0 ms,  elapsed time = 2 ms.

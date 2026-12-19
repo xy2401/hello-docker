@@ -1,0 +1,12 @@
+ACTUAL EXECUTION PLAN (SET STATISTICS XML, IO, TIME ON)
+|-- Top  (actual=6, est=6, execs=1)
+  |-- Nested Loops (Left Semi Join)  (actual=6, est=6, execs=1)
+    |-- Compute Scalar  (actual=0, est=6, execs=1)
+      |-- Clustered Index Scan  (actual=180, est=6, execs=1)
+    |-- Filter  (actual=6, est=1, execs=180)
+      |-- Table-valued function  (actual=354, est=6.1, execs=180)
+
+--- STATISTICS IO & TIME ---
+Table 'orders'. Scan count 1, logical reads 9, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+SQL Server Execution Times:
+CPU time = 1 ms,  elapsed time = 3 ms.

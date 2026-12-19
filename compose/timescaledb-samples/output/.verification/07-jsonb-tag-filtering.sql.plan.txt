@@ -1,0 +1,18 @@
+Limit  (cost=2.79..17.46 rows=6 width=90) (actual time=0.111..0.113 rows=6 loops=1)
+  Buffers: shared hit=45
+  ->  Incremental Sort  (cost=2.79..61.46 rows=24 width=90) (actual time=0.111..0.111 rows=6 loops=1)
+        Sort Key: _hyper_1_4_chunk.ts DESC, _hyper_1_4_chunk.device_id
+        Presorted Key: _hyper_1_4_chunk.ts
+        Full-sort Groups: 1  Sort Method: quicksort  Average Memory: 25kB  Peak Memory: 25kB
+        Buffers: shared hit=45
+        ->  Result  (cost=0.28..60.38 rows=24 width=90) (actual time=0.021..0.065 rows=7 loops=1)
+              Buffers: shared hit=36
+              ->  Index Scan using _hyper_1_4_chunk_sensor_metrics_ts_idx on _hyper_1_4_chunk  (cost=0.28..60.02 rows=24 width=90) (actual time=0.019..0.061 rows=7 loops=1)
+                    Index Cond: ((ts >= '2026-10-04 10:00:00+00'::timestamp with time zone) AND (ts < '2026-10-04 11:00:00+00'::timestamp with time zone))
+                    Filter: (tags @> '{"zone": "cold-aisle", "firmware": "v2.4.1"}'::jsonb)
+                    Rows Removed by Filter: 27
+                    Buffers: shared hit=36
+Planning:
+  Buffers: shared hit=824
+Planning Time: 4.099 ms
+Execution Time: 0.150 ms

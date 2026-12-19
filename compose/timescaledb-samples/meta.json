@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "id": "timescaledb-samples",
+  "title": "TimescaleDB 2.21 时序超表查询与执行计划示例",
+  "description": "覆盖超表左闭右开时间窗 Chunk 分块裁剪、time_bucket + FILTER 条件聚合、原生 time_bucket_gapfill 配合 locf/interpolate 空桶插值、DISTINCT ON 触发 SkipScan 跳跃扫描、窗口移动平均与差值、LEFT JOIN LATERAL 最近告警、JSONB GIN 标签过滤及超表幂等 Upsert 的实测结果与 EXPLAIN (ANALYZE, BUFFERS) 执行计划。",
+  "runtime": "timescaledb",
+  "outputFormat": "json",
+  "engineUrl": "https://github.com/xy2401/hello-docker/tree/main/compose/timescaledb-samples",
+  "compose": "compose.yaml",
+  "importScript": "scripts/seed.sh",
+  "runScript": "scripts/run.sh",
+  "summary": "output/summary.json",
+  "defaultExampleId": "01-hypertable-chunk-pruning",
+  "files": [
+    {
+      "id": "01-hypertable-chunk-pruning",
+      "title": "超表左闭右开时间窗查询与 Chunk 分块裁剪",
+      "category": "筛选与分页",
+      "operation": "Hypertable · Chunk Pruning",
+      "namespace": "telemetry_lab.sensor_metrics",
+      "input": "input/01-hypertable-chunk-pruning.sql",
+      "output": "output/01-hypertable-chunk-pruning.sql.json",
+      "notes": [
+        "按天分块（chunk_time_interval = 1 day）的 4 天超表在查询 2026-10-03 单小时窗口时，优化器自动裁剪其余 3 天的历史 Chunk。",
+        "在执行计划标签页可观察到仅单个 _hyper_*_chunk 被命中扫描，配合 (ts, device_id) 游标实现稳定深分页。"
+      ]
+    },
+    {
+      "id": "02-time-bucket-filter",
+      "title": "time_bucket 15 分钟对齐聚合与 FILTER 条件计数",
+      "category": "聚合与分桶",
+      "operation": "time_bucket · FILTER",
+      "namespace": "telemetry_lab.sensor_metrics",
+      "input": "input/02-time-bucket-filter.sql",
+      "output": "output/02-time-bucket-filter.sql.json",
+      "notes": [
+        "使用 TimescaleDB 核心函数 time_bucket('15 minutes', ts) 规整任意时间跨度，并通过 FILTER (WHERE status_code >= 500) 单趟统计异常采样点。"
+      ]
+    },
+    {
+      "id": "03-time-bucket-gapfill-locf",
+      "title": "原生 time_bucket_gapfill 配合补零、locf 与线性插值",
+      "category": "聚合与分桶",
+      "operation": "time_bucket_gapfill · locf · interpolate",
+      "namespace": "telemetry_lab.sensor_metrics",
+      "input": "input/03-time-bucket-gapfill-locf.sql",
+      "output": "output/03-time-bucket-gapfill-locf.sql.json",
+      "notes": [
+        "种子数据在 01:15 与 01:30 两个 15 分钟区间模拟断网缺口；time_bucket_gapfill 自动补齐空桶，同时用 COALESCE 补 0、locf 前向保持温度、interpolate 线性插值功率。",
+        "注意：time_bucket_gapfill 必须在 WHERE 子句显式提供 ts 的上下界。"
+      ]
+    },
+    {
+      "id": "04-skipscan-distinct-on",
+      "title": "DISTINCT ON 最新设备状态触发 SkipScan 跳跃扫描",
+      "category": "关联与窗口",
+      "operation": "DISTINCT ON · SkipScan",
+      "namespace": "telemetry_lab.sensor_metrics",
+      "input": "input/04-skipscan-distinct-on.sql",
+      "output": "output/04-skipscan-distinct-on.sql.json",
+      "notes": [
+        "对复合索引 (device_id, ts DESC) 执行 SELECT DISTINCT ON (device_id) 时，TimescaleDB 注入 Custom Scan (SkipScan) 算子直接跳至下一台设备最新点位，避免逐行扫描上万条历史记录。"
+      ]
+    },
+    {
+      "id": "05-window-moving-average",
+      "title": "时序窗口移动平均与 LAG 相邻采样差值",
+      "category": "关联与窗口",
+      "operation": "AVG OVER · LAG",
+      "namespace": "telemetry_lab.sensor_metrics",
+      "input": "input/05-window-moving-average.sql",
+      "output": "output/05-window-moving-average.sql.json",
+      "notes": [
+        "使用 ROWS BETWEEN 2 PRECEDING AND CURRENT ROW 计算近 3 个采样点滚动均值，并结合 LAG 捕捉瞬时功率突增。"
+      ]
+    },
+    {
+      "id": "06-lateral-device-alerts",
+      "title": "设备维表 LEFT JOIN LATERAL 取最近 2 条告警",
+      "category": "关联与窗口",
+      "operation": "LEFT JOIN LATERAL",
+      "namespace": "telemetry_lab.devices ⋈ device_alerts",
+      "input": "input/06-lateral-device-alerts.sql",
+      "output": "output/06-lateral-device-alerts.sql.json",
+      "notes": [
+        "主表筛选核心机柜设备后，横向驱动告警超表按 (device_id, ts DESC) 仅取最近 2 条告警；无告警记录的 dev-12 仍保留在结果集中。"
+      ]
+    },
+    {
+      "id": "07-jsonb-tag-filtering",
+      "title": "超表 JSONB GIN 标签索引组合时间窗裁剪",
+      "category": "JSON 与检索",
+      "operation": "JSONB @> · GIN",
+      "namespace": "telemetry_lab.sensor_metrics",
+      "input": "input/07-jsonb-tag-filtering.sql",
+      "output": "output/07-jsonb-tag-filtering.sql.json",
+      "notes": [
+        "结合时间范围 Chunk 裁剪与 jsonb_path_ops GIN 索引过滤冷通道固件标签，兼顾半结构化设备属性扩展与时序检索效率。"
+      ]
+    },
+    {
+      "id": "08-hypertable-upsert-returning",
+      "title": "迟到补报数据 ON CONFLICT 幂等覆盖并 RETURNING",
+      "category": "幂等写入",
+      "operation": "ON CONFLICT · RETURNING",
+      "namespace": "telemetry_lab.sensor_metrics（事务回滚隔离）",
+      "mode": "rollback-dml",
+      "input": "input/08-hypertable-upsert-returning.sql",
+      "output": "output/08-hypertable-upsert-returning.sql.json",
+      "notes": [
+        "超表唯一索引必须包含时间分区键 (device_id, ts)；边缘网关补报与重传点位通过 ON CONFLICT DO UPDATE 幂等修正并原子返回最新行。",
+        "采集脚本在 BEGIN ... ROLLBACK 事务中隔离执行，超表总行数保持不变。"
+      ]
+    }
+  ]
+}

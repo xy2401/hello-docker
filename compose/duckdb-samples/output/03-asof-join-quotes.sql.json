@@ -1,0 +1,47 @@
+[
+  {
+    "trade_id": 1,
+    "symbol": "NVDA",
+    "trade_time": "09:30:03",
+    "trade_price": "138.30",
+    "matched_quote_time": "09:30:00",
+    "bid_price": "138.20",
+    "spread_vs_bid": "0.10"
+  },
+  {
+    "trade_id": 2,
+    "symbol": "NVDA",
+    "trade_time": "09:30:09",
+    "trade_price": "138.60",
+    "matched_quote_time": "09:30:05",
+    "bid_price": "138.45",
+    "spread_vs_bid": "0.15"
+  },
+  {
+    "trade_id": 3,
+    "symbol": "NVDA",
+    "trade_time": "09:30:15",
+    "trade_price": "139.05",
+    "matched_quote_time": "09:30:12",
+    "bid_price": "138.90",
+    "spread_vs_bid": "0.15"
+  },
+  {
+    "trade_id": 4,
+    "symbol": "MSFT",
+    "trade_time": "09:30:06",
+    "trade_price": "442.25",
+    "matched_quote_time": "09:30:00",
+    "bid_price": "442.10",
+    "spread_vs_bid": "0.15"
+  },
+  {
+    "trade_id": 5,
+    "symbol": "MSFT",
+    "trade_time": "09:30:11",
+    "trade_price": "442.80",
+    "matched_quote_time": "09:30:08",
+    "bid_price": "442.60",
+    "spread_vs_bid": "0.20"
+  }
+]

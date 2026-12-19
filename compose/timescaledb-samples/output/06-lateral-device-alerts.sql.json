@@ -1,0 +1,42 @@
+[
+    {
+        "site": "beijing-dc2",
+        "model": "RackSensor-X2",
+        "alert_ts": "2026-10-04T18:05:00+00:00",
+        "severity": "WARN",
+        "device_id": "dev-01",
+        "alert_code": "FAN_JITTER"
+    },
+    {
+        "site": "beijing-dc2",
+        "model": "RackSensor-X2",
+        "alert_ts": "2026-10-03T09:20:00+00:00",
+        "severity": "HIGH",
+        "device_id": "dev-01",
+        "alert_code": "POWER_SPIKE"
+    },
+    {
+        "site": "shanghai-dc1",
+        "model": "RackSensor-X2",
+        "alert_ts": "2026-10-04T16:30:00+00:00",
+        "severity": "INFO",
+        "device_id": "dev-02",
+        "alert_code": "PSU_RECOVERED"
+    },
+    {
+        "site": "shanghai-dc1",
+        "model": "RackSensor-X2",
+        "alert_ts": "2026-10-03T11:40:00+00:00",
+        "severity": "HIGH",
+        "device_id": "dev-02",
+        "alert_code": "PSU_REDUNDANCY"
+    },
+    {
+        "site": "shanghai-dc1",
+        "model": "EdgeProbe-M1",
+        "alert_ts": null,
+        "severity": null,
+        "device_id": "dev-12",
+        "alert_code": null
+    }
+]

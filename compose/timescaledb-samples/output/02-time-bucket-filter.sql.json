@@ -1,0 +1,44 @@
+[
+    {
+        "bucket": "2026-10-03T00:00:00+00:00",
+        "samples": 33,
+        "avg_temp_c": 24.15,
+        "peak_power_w": 502.00,
+        "fault_samples": 0
+    },
+    {
+        "bucket": "2026-10-03T00:15:00+00:00",
+        "samples": 33,
+        "avg_temp_c": 24.90,
+        "peak_power_w": 527.50,
+        "fault_samples": 0
+    },
+    {
+        "bucket": "2026-10-03T00:30:00+00:00",
+        "samples": 33,
+        "avg_temp_c": 25.65,
+        "peak_power_w": 553.00,
+        "fault_samples": 0
+    },
+    {
+        "bucket": "2026-10-03T00:45:00+00:00",
+        "samples": 33,
+        "avg_temp_c": 26.40,
+        "peak_power_w": 502.00,
+        "fault_samples": 2
+    },
+    {
+        "bucket": "2026-10-03T01:00:00+00:00",
+        "samples": 33,
+        "avg_temp_c": 24.15,
+        "peak_power_w": 527.50,
+        "fault_samples": 3
+    },
+    {
+        "bucket": "2026-10-03T01:15:00+00:00",
+        "samples": 30,
+        "avg_temp_c": 25.10,
+        "peak_power_w": 553.00,
+        "fault_samples": 3
+    }
+]

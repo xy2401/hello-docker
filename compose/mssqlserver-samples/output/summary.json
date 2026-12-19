@@ -1,0 +1,299 @@
+{
+  "schemaVersion": 1,
+  "runId": "20261219T040304Z-236",
+  "generatedAt": "2026-12-19T04:03:05.052Z",
+  "status": "completed",
+  "metaSha256": "264c2438859def8c215d44483a933fee54d934d98cd3784aabd9874867d9c443",
+  "runnerSha256": "1f81a9c90c6d504f3bb807e096fdc0c0cfc365cc3fe053ab2e0a82b07c7b5d83",
+  "seedSha256": "715c77d08a3e6bb8e316a2f1b39c6b59b7f1480fc96a36be25232a7006cb876e",
+  "database": {
+    "engine": "SQL Server 2022 16.0.4135.4 (Developer Edition (64-bit)) · sqlcmd (mssql-tools18)",
+    "version": "16.0.4135.4 (Developer Edition (64-bit))",
+    "clientVersion": "sqlcmd (mssql-tools18)",
+    "before": {
+      "customers": 60,
+      "orders": 1200,
+      "api_logs": 435,
+      "category_edges": 5,
+      "sensor_readings": 5,
+      "product_sales": 6,
+      "inventory": 2,
+      "inventory_sum": 240
+    },
+    "after": {
+      "customers": 60,
+      "orders": 1200,
+      "api_logs": 435,
+      "category_edges": 5,
+      "sensor_readings": 5,
+      "product_sales": 6,
+      "inventory": 2,
+      "inventory_sum": 240
+    },
+    "sampleCountsUnchanged": true
+  },
+  "counts": {
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "not-run": 0
+  },
+  "cases": [
+    {
+      "id": "01-or-keyset-pagination",
+      "input": "01-or-keyset-pagination.sql",
+      "status": "passed",
+      "inputSha256": "633096ae28f1ba75304e63e8d9a51aa796a8821c8a28b25ee21556a05bd184a3",
+      "output": "01-or-keyset-pagination.sql.json",
+      "outputSha256": "d505e04ad90d9e9266d5437819052cb200ed0fc45be2a3ff48f1c88c1e4dcec0",
+      "planOutput": ".verification/01-or-keyset-pagination.sql.plan.txt",
+      "planFormat": "text",
+      "planSha256": "ff06710e5f86f1893b6dc1a4f10a959834a592781e1332c4b311af33534cdaa6",
+      "execution": {
+        "durationMs": 1,
+        "summary": "Sort ← Compute Scalar ← Index Seek · logical reads 10",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 6,
+            "unit": "rows"
+          },
+          {
+            "label": "Logical Reads",
+            "value": 10,
+            "unit": "pages"
+          },
+          {
+            "label": "计划算子数",
+            "value": 3,
+            "unit": "ops"
+          }
+        ]
+      }
+    },
+    {
+      "id": "02-date-bucket-hll-gapfill",
+      "input": "02-date-bucket-hll-gapfill.sql",
+      "status": "passed",
+      "inputSha256": "ff6ff97fc719f421356f6075553d1a81f66a0dadff543a898754d95aa83ce598",
+      "output": "02-date-bucket-hll-gapfill.sql.json",
+      "outputSha256": "4b550fbaf391f6998b4fc3ca9df82e11d00e51647a3ce89b27b8a411f9edcb30",
+      "planOutput": ".verification/02-date-bucket-hll-gapfill.sql.plan.txt",
+      "planFormat": "text",
+      "planSha256": "ce1ea10dde8705fa9478537fd43ebcbe802544889e3bd147b74d7f7492d06b0b",
+      "execution": {
+        "durationMs": 1,
+        "summary": "Sort ← Compute Scalar ← Hash Match · logical reads 5",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 8,
+            "unit": "rows"
+          },
+          {
+            "label": "Logical Reads",
+            "value": 5,
+            "unit": "pages"
+          },
+          {
+            "label": "计划算子数",
+            "value": 11,
+            "unit": "ops"
+          }
+        ]
+      }
+    },
+    {
+      "id": "03-outer-apply-top-orders",
+      "input": "03-outer-apply-top-orders.sql",
+      "status": "passed",
+      "inputSha256": "1c537ca20f64a5cb26a28879bcd19c9de251a8a8a16eeae51cbe926d748ba064",
+      "output": "03-outer-apply-top-orders.sql.json",
+      "outputSha256": "181baa164a1db50fef5c1e9866d7da5f955c84abca86393a5a6ac813438c258f",
+      "planOutput": ".verification/03-outer-apply-top-orders.sql.plan.txt",
+      "planFormat": "text",
+      "planSha256": "d3618f19324f036fd0b67702fdc3d1a9c18629a7bb6ce4214f6fdadc5db2c943",
+      "execution": {
+        "durationMs": 1,
+        "summary": "Compute Scalar ← Nested Loops ← Clustered Index Scan · logical reads 22",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 7,
+            "unit": "rows"
+          },
+          {
+            "label": "Logical Reads",
+            "value": 22,
+            "unit": "pages"
+          },
+          {
+            "label": "计划算子数",
+            "value": 8,
+            "unit": "ops"
+          }
+        ]
+      }
+    },
+    {
+      "id": "04-recursive-cte-maxrecursion",
+      "input": "04-recursive-cte-maxrecursion.sql",
+      "status": "passed",
+      "inputSha256": "0c577ca3f6c8768027019c08a7197054c70455c44295d750c259589e54a7a5e3",
+      "output": "04-recursive-cte-maxrecursion.sql.json",
+      "outputSha256": "b9a5ca686b40600610b495417aa3ef10ee3c1e607f1cc49bf7e4c55760d0a578",
+      "planOutput": ".verification/04-recursive-cte-maxrecursion.sql.plan.txt",
+      "planFormat": "text",
+      "planSha256": "ce141d7aba6d78e4eb5b1d8e2b8e3e90cd23adc3b5e3ff631f65393da56ed2fc",
+      "execution": {
+        "durationMs": 1,
+        "summary": "Sort ← Index Spool ← Concatenation · logical reads 42",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 5,
+            "unit": "rows"
+          },
+          {
+            "label": "Logical Reads",
+            "value": 42,
+            "unit": "pages"
+          },
+          {
+            "label": "计划算子数",
+            "value": 15,
+            "unit": "ops"
+          }
+        ]
+      }
+    },
+    {
+      "id": "05-window-ignore-nulls",
+      "input": "05-window-ignore-nulls.sql",
+      "status": "passed",
+      "inputSha256": "d24e457019795a3692d427c00231560cd589dd40e9f6b007244fea5e15db3172",
+      "output": "05-window-ignore-nulls.sql.json",
+      "outputSha256": "bc90994bfb0d3563d102261161914e4100db4c14edde7d50034cbf1559660df4",
+      "planOutput": ".verification/05-window-ignore-nulls.sql.plan.txt",
+      "planFormat": "text",
+      "planSha256": "2cb850f833040f215baf64729c3dd37167e36b6018a85272daad6c4418e5f03b",
+      "execution": {
+        "durationMs": 1,
+        "summary": "Compute Scalar ← Stream Aggregate ← Window Spool · logical reads 2",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 5,
+            "unit": "rows"
+          },
+          {
+            "label": "Logical Reads",
+            "value": 2,
+            "unit": "pages"
+          },
+          {
+            "label": "计划算子数",
+            "value": 7,
+            "unit": "ops"
+          }
+        ]
+      }
+    },
+    {
+      "id": "06-openjson-same-element",
+      "input": "06-openjson-same-element.sql",
+      "status": "passed",
+      "inputSha256": "3ec78500d9d77723359858ce336bcdc6155dc3dc89ff9b82269f0a2fc319bad0",
+      "output": "06-openjson-same-element.sql.json",
+      "outputSha256": "73ab7568d19b3496222e2054968d1415f0e3a5a6f0072a68ff7b726e048a9fbf",
+      "planOutput": ".verification/06-openjson-same-element.sql.plan.txt",
+      "planFormat": "text",
+      "planSha256": "31f43f01451d132159be96bc805f028711de91c8a7c77ab156b7f50cc7d7a789",
+      "execution": {
+        "durationMs": 1,
+        "summary": "Top ← Nested Loops ← Compute Scalar · logical reads 9",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 6,
+            "unit": "rows"
+          },
+          {
+            "label": "Logical Reads",
+            "value": 9,
+            "unit": "pages"
+          },
+          {
+            "label": "计划算子数",
+            "value": 6,
+            "unit": "ops"
+          }
+        ]
+      }
+    },
+    {
+      "id": "07-window-group-topn",
+      "input": "07-window-group-topn.sql",
+      "status": "passed",
+      "inputSha256": "4f9269d85b184159071ea7a0edc47c4337156423847b5086333fbc4968da729c",
+      "output": "07-window-group-topn.sql.json",
+      "outputSha256": "e4c6e72d4b307d5560ceca12f634b852e8a55408497040dc1e4e5da8646b3970",
+      "planOutput": ".verification/07-window-group-topn.sql.plan.txt",
+      "planFormat": "text",
+      "planSha256": "80a84f34034ae501065f725150df625cd1fbbfd2fb335e9f7ad739a974d3e817",
+      "execution": {
+        "durationMs": 1,
+        "summary": "Filter ← Sequence Project ← Segment · logical reads 14",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 4,
+            "unit": "rows"
+          },
+          {
+            "label": "Logical Reads",
+            "value": 14,
+            "unit": "pages"
+          },
+          {
+            "label": "计划算子数",
+            "value": 6,
+            "unit": "ops"
+          }
+        ]
+      }
+    },
+    {
+      "id": "08-merge-holdlock-output",
+      "input": "08-merge-holdlock-output.sql",
+      "status": "passed",
+      "inputSha256": "8b3c417dfc166712008738b5dee16edb98e7ef6da21139ceda8c35938b4170e8",
+      "output": "08-merge-holdlock-output.sql.json",
+      "outputSha256": "c25014e0538032ed171ffc295882b245e88700c1cfe91fd9b89334e64d8397f6",
+      "planOutput": ".verification/08-merge-holdlock-output.sql.plan.txt",
+      "planFormat": "text",
+      "planSha256": "1a85377e33ed1f5e1e5da27871d88366ea4f7d0531ee51adf246e9f3f9cb296d",
+      "execution": {
+        "durationMs": 1,
+        "summary": "Compute Scalar ← Clustered Index Merge ← Compute Scalar · logical reads 6",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 2,
+            "unit": "rows"
+          },
+          {
+            "label": "Logical Reads",
+            "value": 6,
+            "unit": "pages"
+          },
+          {
+            "label": "计划算子数",
+            "value": 10,
+            "unit": "ops"
+          }
+        ]
+      }
+    }
+  ]
+}

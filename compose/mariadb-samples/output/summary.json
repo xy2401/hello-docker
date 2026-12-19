@@ -1,0 +1,257 @@
+{
+  "schemaVersion": 1,
+  "runId": "20261219T034700Z-157",
+  "generatedAt": "2026-12-19T03:47:00.936Z",
+  "status": "completed",
+  "metaSha256": "37baea51269b5268126e89fca321086c6fa7bc4d1369c386d2c87b08e787d48c",
+  "runnerSha256": "49eca413d136e0a67bd5b3d7c1985bf3cc61b1752e484e25fd16c222f458019a",
+  "seedSha256": "bd82f7d89ad1d8407516647c7165e3779644f1feaf4d2984e63da68aea4e3989",
+  "database": {
+    "engine": "MariaDB 11.8.8-MariaDB-ubu2404 · mariadb 11.8.8-MariaDB",
+    "version": "11.8.8-MariaDB-ubu2404",
+    "clientVersion": "11.8.8-MariaDB",
+    "before": {
+      "customers": 60,
+      "orders": 1200,
+      "leaderboard": 7,
+      "api_logs": 435,
+      "categories": 6,
+      "product_sales": 6,
+      "api_quotas": 2
+    },
+    "after": {
+      "customers": 60,
+      "orders": 1200,
+      "leaderboard": 7,
+      "api_logs": 435,
+      "categories": 6,
+      "product_sales": 6,
+      "api_quotas": 2
+    },
+    "sampleCountsUnchanged": true
+  },
+  "counts": {
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "not-run": 0
+  },
+  "cases": [
+    {
+      "id": "01-null-safe-keyset",
+      "input": "01-null-safe-keyset.sql",
+      "status": "passed",
+      "inputSha256": "d222ef09241ce6608704ef01ef9840b9c6fffd3345fbb12b9946cec528573c48",
+      "output": "01-null-safe-keyset.sql.json",
+      "outputSha256": "984ac918d94395cea45588c270b50335c903c7c8e65f99836b9a140460039220",
+      "planOutput": ".verification/01-null-safe-keyset.sql.plan.json",
+      "planFormat": "json",
+      "planSha256": "abf25eb7a17744fd8e2440f9771461142bea4bcb29a1986a724ba2bac13bbe28",
+      "execution": {
+        "durationMs": 0.126,
+        "summary": "orders (range · idx_orders_cursor)",
+        "metrics": [
+          {
+            "label": "产出行数",
+            "value": 6,
+            "unit": "rows"
+          },
+          {
+            "label": "实测扫描行 (r_rows)",
+            "value": 196,
+            "unit": "rows"
+          }
+        ]
+      }
+    },
+    {
+      "id": "02-fetch-with-ties",
+      "input": "02-fetch-with-ties.sql",
+      "status": "passed",
+      "inputSha256": "ccc597bb809d0362c355af446a751341998a1b09216cb1ddf4e60e1f3c0165c0",
+      "output": "02-fetch-with-ties.sql.json",
+      "outputSha256": "863dbed8ea234c42b3a14b67c228f6a9e453bc2f637a25bc8db0ece6f0af905a",
+      "planOutput": ".verification/02-fetch-with-ties.sql.plan.json",
+      "planFormat": "json",
+      "planSha256": "0080cf79b0cf5aaa05b45775bdbcccb3368f6ce6f8a4cd5f4a5279c4877d2945",
+      "execution": {
+        "durationMs": 0.029,
+        "summary": "leaderboard (index · idx_leaderboard_score)",
+        "metrics": [
+          {
+            "label": "产出行数",
+            "value": 6,
+            "unit": "rows"
+          },
+          {
+            "label": "实测扫描行 (r_rows)",
+            "value": 7,
+            "unit": "rows"
+          }
+        ]
+      }
+    },
+    {
+      "id": "03-seq-engine-gapfill",
+      "input": "03-seq-engine-gapfill.sql",
+      "status": "passed",
+      "inputSha256": "73a3ace0b95fe325c062f1b58d97867fb79b965f2c580f3ba03320724d490065",
+      "output": "03-seq-engine-gapfill.sql.json",
+      "outputSha256": "e672030c7ba9532dcf37d9ed6047cbef5b0742454818b229b550ed13d6129896",
+      "planOutput": ".verification/03-seq-engine-gapfill.sql.plan.json",
+      "planFormat": "json",
+      "planSha256": "b08fc9f93cbde5a6b5a9e7ef9997c1882c1568dc75f3eb51ddc624fbfdd0c36a",
+      "execution": {
+        "durationMs": 0.172,
+        "summary": "s (index · PRIMARY) → <derived2> (ref · key0) → api_logs (ALL)",
+        "metrics": [
+          {
+            "label": "产出行数",
+            "value": 8,
+            "unit": "rows"
+          },
+          {
+            "label": "实测扫描行 (r_rows)",
+            "value": 450,
+            "unit": "rows"
+          }
+        ]
+      }
+    },
+    {
+      "id": "04-window-topn",
+      "input": "04-window-topn.sql",
+      "status": "passed",
+      "inputSha256": "677715a8c24537b09995e540d79906084c5e2cc0273ae6239dd41073cd9a45c7",
+      "output": "04-window-topn.sql.json",
+      "outputSha256": "013686a4a2716e6c95c9b41a39ae4e9c3c45f625269d14ef7df6f6ce2fe98257",
+      "planOutput": ".verification/04-window-topn.sql.plan.json",
+      "planFormat": "json",
+      "planSha256": "e2f86ff45d801902b5d6a03c1340d2c7af2fc9c9e6431fe8b1cc6b797a2e420c",
+      "execution": {
+        "durationMs": 0.073,
+        "summary": "<derived2> (ALL) → product_sales (ALL)",
+        "metrics": [
+          {
+            "label": "产出行数",
+            "value": 4,
+            "unit": "rows"
+          },
+          {
+            "label": "实测扫描行 (r_rows)",
+            "value": 12,
+            "unit": "rows"
+          }
+        ]
+      }
+    },
+    {
+      "id": "05-recursive-cte-cast",
+      "input": "05-recursive-cte-cast.sql",
+      "status": "passed",
+      "inputSha256": "f09f939df7d04a6a94952a9a5c1ef5991d603e44f41fa1325006ffe6cb1d8d6a",
+      "output": "05-recursive-cte-cast.sql.json",
+      "outputSha256": "162a9ec91ff8d378a38ee74c449ab83ab900cf73267c06e189c537e8b524e7a2",
+      "planOutput": ".verification/05-recursive-cte-cast.sql.plan.json",
+      "planFormat": "json",
+      "planSha256": "e68cac10be0fb75f51a829be584eb273c3ecb2b042cccbdb052a68a2d8aba7d4",
+      "execution": {
+        "durationMs": 0.124,
+        "summary": "<derived2> (ALL) → <union2,3> (ALL) → categories (ALL)",
+        "metrics": [
+          {
+            "label": "产出行数",
+            "value": 4,
+            "unit": "rows"
+          },
+          {
+            "label": "实测扫描行 (r_rows)",
+            "value": 31,
+            "unit": "rows"
+          }
+        ]
+      }
+    },
+    {
+      "id": "06-json-virtual-col-index",
+      "input": "06-json-virtual-col-index.sql",
+      "status": "passed",
+      "inputSha256": "ba367d10521ead4f070f6cf4d69b73686548bc0af45a1184a6d381fa0a3b27c7",
+      "output": "06-json-virtual-col-index.sql.json",
+      "outputSha256": "e6d551542d582e30cc4fe600e3027902f93c496490314be331b10e61971f1f9a",
+      "planOutput": ".verification/06-json-virtual-col-index.sql.plan.json",
+      "planFormat": "json",
+      "planSha256": "b24e01a3fb38bb7bbc5ece36682000f8c574d2d73679698b87f39f905d62308b",
+      "execution": {
+        "durationMs": 0.08,
+        "summary": "orders (ref · idx_orders_channel)",
+        "metrics": [
+          {
+            "label": "产出行数",
+            "value": 6,
+            "unit": "rows"
+          },
+          {
+            "label": "实测扫描行 (r_rows)",
+            "value": 6,
+            "unit": "rows"
+          }
+        ]
+      }
+    },
+    {
+      "id": "07-json-table-unnest",
+      "input": "07-json-table-unnest.sql",
+      "status": "passed",
+      "inputSha256": "2f19b12b5608d420212c755cb6020d18ff273d6c142fad9b0f8816b2de3ba09a",
+      "output": "07-json-table-unnest.sql.json",
+      "outputSha256": "72624649f980f11c8833ff3ac1b24539730b76aa39706c8a72bd1fd73048737f",
+      "planOutput": ".verification/07-json-table-unnest.sql.plan.json",
+      "planFormat": "json",
+      "planSha256": "cc1a7f79084399eafdb3fb2612d0ea9a203506b75b773a4948919c144d9550c6",
+      "execution": {
+        "durationMs": 0.075,
+        "summary": "o (range · PRIMARY) → jt (ALL)",
+        "metrics": [
+          {
+            "label": "产出行数",
+            "value": 5,
+            "unit": "rows"
+          },
+          {
+            "label": "实测扫描行 (r_rows)",
+            "value": 7,
+            "unit": "rows"
+          }
+        ]
+      }
+    },
+    {
+      "id": "08-upsert-returning",
+      "input": "08-upsert-returning.sql",
+      "status": "passed",
+      "inputSha256": "75212279dd175ae3538a5234b09c30210a11206bfa844c97e5d262269fb5acd0",
+      "output": "08-upsert-returning.sql.json",
+      "outputSha256": "ac44534bd6b4a67c4fe8b500eb4dcf907a7564d025d08c07ff8019f503d5f16d",
+      "planOutput": ".verification/08-upsert-returning.sql.plan.json",
+      "planFormat": "json",
+      "planSha256": "ac78ac65981b0995c2c1d3b7faa310bbf3018e6e8c298d850649546b3ddec02c",
+      "execution": {
+        "durationMs": 0.034,
+        "summary": "api_quotas (ALL)",
+        "metrics": [
+          {
+            "label": "产出行数",
+            "value": 2,
+            "unit": "rows"
+          },
+          {
+            "label": "实测扫描行 (r_rows)",
+            "value": 0,
+            "unit": "rows"
+          }
+        ]
+      }
+    }
+  ]
+}

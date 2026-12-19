@@ -1,0 +1,37 @@
+[
+  {
+    "order_id": 1,
+    "total_cents": 9419,
+    "sku": "SKU-02",
+    "qty": 2,
+    "unit_cents": 2631
+  },
+  {
+    "order_id": 1,
+    "total_cents": 9419,
+    "sku": "SKU-ACC-02",
+    "qty": 1,
+    "unit_cents": 1500
+  },
+  {
+    "order_id": 15,
+    "total_cents": 35285,
+    "sku": null,
+    "qty": null,
+    "unit_cents": null
+  },
+  {
+    "order_id": 30,
+    "total_cents": 69070,
+    "sku": "SKU-06",
+    "qty": 1,
+    "unit_cents": 6430
+  },
+  {
+    "order_id": 30,
+    "total_cents": 69070,
+    "sku": "SKU-ACC-01",
+    "qty": 1,
+    "unit_cents": 1500
+  }
+]

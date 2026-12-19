@@ -1,0 +1,3 @@
+QUERY PLAN
+|--SCAN 2 CONSTANT ROWS
+`--SCAN flag_audit_refs

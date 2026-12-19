@@ -1,0 +1,2 @@
+QUERY PLAN
+`--SEARCH orders USING INDEX idx_orders_cursor (status=? AND updated_at<?)

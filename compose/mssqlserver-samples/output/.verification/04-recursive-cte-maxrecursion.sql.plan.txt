@@ -1,0 +1,22 @@
+ACTUAL EXECUTION PLAN (SET STATISTICS XML, IO, TIME ON)
+|-- Sort  (actual=5, est=4, execs=1)
+  |-- Index Spool (Lazy Spool)  (actual=5, est=4, execs=1)
+    |-- Concatenation  (actual=5, est=4, execs=1)
+      |-- Compute Scalar  (actual=0, est=1, execs=1)
+        |-- Constant Scan  (actual=1, est=1, execs=1)
+      |-- Assert  (actual=4, est=4, execs=1)
+        |-- Nested Loops (Inner Join)  (actual=4, est=4, execs=1)
+          |-- Compute Scalar  (actual=0, est=1, execs=1)
+            |-- Table Spool (Lazy Spool)  (actual=5, est=1, execs=1)
+          |-- Compute Scalar  (actual=0, est=1, execs=1)
+            |-- Nested Loops (Inner Join)  (actual=4, est=1, execs=5)
+              |-- Filter  (actual=5, est=1, execs=5)
+                |-- Constant Scan  (actual=5, est=1, execs=5)
+              |-- Compute Scalar  (actual=0, est=1, execs=1)
+                |-- Clustered Index Scan  (actual=4, est=1, execs=5)
+
+--- STATISTICS IO & TIME ---
+Table 'Worktable'. Scan count 2, logical reads 31, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+Table 'category_edges'. Scan count 1, logical reads 11, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+SQL Server Execution Times:
+CPU time = 0 ms,  elapsed time = 0 ms.

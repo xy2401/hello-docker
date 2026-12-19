@@ -1,0 +1,72 @@
+[
+  {
+    "_id": "ORD-0002",
+    "order_id": "ORD-0002",
+    "title": "Transactional Outbox Engine",
+    "price": 620,
+    "labels": {
+      "env": "prod",
+      "tenant_tier": "enterprise",
+      "region": "cn-east"
+    },
+    "_sort": [
+      "ORD-0002"
+    ]
+  },
+  {
+    "_id": "ORD-0005",
+    "order_id": "ORD-0005",
+    "title": "Zero Trust KMS Proxy",
+    "price": 780,
+    "labels": {
+      "env": "prod",
+      "tenant_tier": "enterprise",
+      "region": "cn-north"
+    },
+    "_sort": [
+      "ORD-0005"
+    ]
+  },
+  {
+    "_id": "ORD-0006",
+    "order_id": "ORD-0006",
+    "title": "OpenTelemetry Trace Sampler",
+    "price": 340,
+    "labels": {
+      "env": "prod",
+      "tenant_tier": "enterprise",
+      "region": "ap-sg"
+    },
+    "_sort": [
+      "ORD-0006"
+    ]
+  },
+  {
+    "_id": "ORD-0008",
+    "order_id": "ORD-0008",
+    "title": "Columnar Vector Executor",
+    "price": 890,
+    "labels": {
+      "env": "prod",
+      "tenant_tier": "enterprise",
+      "region": "cn-east"
+    },
+    "_sort": [
+      "ORD-0008"
+    ]
+  },
+  {
+    "_id": "ORD-0012",
+    "order_id": "ORD-0012",
+    "title": "Saga Compensation Coordinator",
+    "price": 510,
+    "labels": {
+      "env": "prod",
+      "tenant_tier": "enterprise",
+      "region": "cn-north"
+    },
+    "_sort": [
+      "ORD-0012"
+    ]
+  }
+]

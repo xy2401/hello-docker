@@ -1,0 +1,30 @@
+[
+  {
+    "category": "列式引擎组件",
+    "sku": "SKU-OLAP-01",
+    "product_name": "Parquet 向量化扫描器",
+    "revenue_cents": 1280000,
+    "rn": 1
+  },
+  {
+    "category": "列式引擎组件",
+    "sku": "SKU-OLAP-02",
+    "product_name": "Arrow 零拷贝桥接层",
+    "revenue_cents": 960000,
+    "rn": 2
+  },
+  {
+    "category": "湖仓一体扩展",
+    "sku": "SKU-LAKE-01",
+    "product_name": "Iceberg 元数据目录",
+    "revenue_cents": 1150000,
+    "rn": 1
+  },
+  {
+    "category": "湖仓一体扩展",
+    "sku": "SKU-LAKE-02",
+    "product_name": "S3 分块预取缓存",
+    "revenue_cents": 890000,
+    "rn": 2
+  }
+]

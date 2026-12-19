@@ -1,0 +1,65 @@
+{
+  "took_ms": 4,
+  "lucene_shard_time_ms": 0.158,
+  "total_hits": 13,
+  "shards": [
+    {
+      "id": "[kAgF532kSgW0YFOxZ4hq8w][catalog_orders][0]",
+      "searches": [
+        {
+          "query": [
+            {
+              "type": "ConstantScoreQuery",
+              "description": "ConstantScore(status:PAID)",
+              "time_in_nanos": 157906,
+              "breakdown": {
+                "set_min_competitive_score_count": 0,
+                "match_count": 0,
+                "shallow_advance_count": 0,
+                "set_min_competitive_score": 0,
+                "next_doc": 21795,
+                "match": 0,
+                "next_doc_count": 14,
+                "score_count": 0,
+                "compute_max_score_count": 0,
+                "compute_max_score": 0,
+                "advance": 0,
+                "advance_count": 0,
+                "score": 0,
+                "count_weight_count": 0,
+                "build_scorer_count": 2,
+                "create_weight": 9899,
+                "shallow_advance": 0,
+                "count_weight": 0,
+                "create_weight_count": 1,
+                "build_scorer": 126212
+              },
+              "children": [
+                {
+                  "type": "TermQuery",
+                  "description": "status:PAID",
+                  "time_in_nanos": 148664
+                }
+              ]
+            }
+          ],
+          "collector": [
+            {
+              "name": "QueryPhaseCollector",
+              "reason": "search_query_phase",
+              "time_in_nanos": 290568,
+              "children": [
+                {
+                  "name": "SinglePassGroupingCollector",
+                  "reason": "search_top_hits",
+                  "time_in_nanos": 284544
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "aggregations": []
+    }
+  ]
+}

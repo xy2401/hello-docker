@@ -1,0 +1,55 @@
+╭─ Summary ───────────╮
+│ Total Time: 0.0054s │
+│ Data Read: 262.1 kB │
+╰─────────────────────╯
+╭─ Order By ────────────────────────────────────╮
+│ Order By: #5 ASC                              │
+│ 8 rows                                    0µs │
+╰───────────────────────┬───────────────────────╯
+╭─ Projection ──────────┴───────────────────────╮
+│ Projections: bucket_utc, total_events,        │
+│              error_5xx, approx_uv,            │
+│              avg_latency_ms, bucket           │
+│ 8 rows                                    0µs │
+╰───────────────────────┬───────────────────────╯
+╭─ Hash Join ───────────┴───────────────────────╮
+│ Join Type: RIGHT                              │
+│ Conditions: bucket = bucket                   │
+│ 8 rows                                    0µs │
+╰───────────────────────┬───────────────────────╯
+                        ├─────────────────────────────────────╮
+╭─ Projection ──────────┴───────────────────────╮  ╭─ Projection ────────╮
+│ Projections: #0, total_events, error_5xx,     │  │ Projections: bucket │
+│              approx_uv, avg_latency_ms        │  │ 8 rows          0µs │
+│ 7 rows                                    0µs │  ╰──────────┬──────────╯
+╰───────────────────────┬───────────────────────╯  ╭─ Unnest ─┴──────────╮
+╭─ Projection ──────────┴───────────────────────╮  │ 8 rows          0µs │
+│ Projections:                                  │  ╰──────────┬──────────╯
+│ #0, #1, #2, #3,                               │  ╭─ Dummy Scan ────────╮
+│ "/"(CAST(#4 AS DOUBLE), CAST(#1 AS DOUBLE))   │  │ 1 row           0µs │
+│ 7 rows                                    0µs │  ╰─────────────────────╯
+╰───────────────────────┬───────────────────────╯
+╭─ Hash Group By ───────┴───────────────────────╮
+│ Groups: #0                                    │
+│ Aggregates:                                   │
+│ count_star(),                                 │
+│ count_star() FILTER (WHERE #2) Filter: #2,    │
+│ approx_count_distinct(#2),                    │
+│ sum_no_overflow(#3)                           │
+│ 7 rows                                    0µs │
+╰───────────────────────┒┎──────────────────────╯
+╭─ Projection ──────────┚┖──────────────────────╮
+│ Projections: bucket, http_status >= 500,      │
+│              user_id, latency_ms              │
+│ 524 rows                                  0µs │
+╰───────────────────────┒┎──────────────────────╯
+╭─ Table Scan ──────────┚┖──────────────────────╮
+│ Table: analytics_lab.main.api_events          │
+│ Type: Sequential Scan                         │
+│ Projections: created_at, http_status,         │
+│              user_id, latency_ms              │
+│ Filters:                                      │
+│ created_at < '2026-10-01 02:00:00'::TIMESTAMP │
+│ Row Groups Scanned: 1 / 1                     │
+│ 524 rows                                  0µs │
+╰───────────────────────────────────────────────╯

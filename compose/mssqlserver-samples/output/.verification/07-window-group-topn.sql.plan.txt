@@ -1,0 +1,12 @@
+ACTUAL EXECUTION PLAN (SET STATISTICS XML, IO, TIME ON)
+|-- Filter  (actual=4, est=1.8, execs=1)
+  |-- Sequence Project (Compute Scalar)  (actual=6, est=6, execs=1)
+    |-- Segment  (actual=6, est=6, execs=1)
+      |-- Nested Loops (Inner Join)  (actual=6, est=6, execs=1)
+        |-- Index Scan  (actual=6, est=6, execs=1)
+        |-- Clustered Index Seek  (actual=6, est=1, execs=6)
+
+--- STATISTICS IO & TIME ---
+Table 'product_sales'. Scan count 1, logical reads 14, physical reads 0, page server reads 0, read-ahead reads 0, page server read-ahead reads 0, lob logical reads 0, lob physical reads 0, lob page server reads 0, lob read-ahead reads 0, lob page server read-ahead reads 0.
+SQL Server Execution Times:
+CPU time = 0 ms,  elapsed time = 0 ms.

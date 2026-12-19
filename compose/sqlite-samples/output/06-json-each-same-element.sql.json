@@ -1,0 +1,38 @@
+[
+  {
+    "order_id": 35,
+    "channel": "web",
+    "total_cents": 1855,
+    "items_json": "[{\"sku\":\"SKU-16\",\"qty\":5,\"unit_cents\":2400},{\"sku\":\"SKU-ACC-04\",\"qty\":1,\"unit_cents\":9900}]"
+  },
+  {
+    "order_id": 70,
+    "channel": "web",
+    "total_cents": 1910,
+    "items_json": "[{\"sku\":\"SKU-11\",\"qty\":5,\"unit_cents\":2400},{\"sku\":\"SKU-ACC-07\",\"qty\":1,\"unit_cents\":9900}]"
+  },
+  {
+    "order_id": 105,
+    "channel": "web",
+    "total_cents": 1965,
+    "items_json": "[{\"sku\":\"SKU-06\",\"qty\":5,\"unit_cents\":2400},{\"sku\":\"SKU-ACC-02\",\"qty\":1,\"unit_cents\":9900}]"
+  },
+  {
+    "order_id": 140,
+    "channel": "miniapp",
+    "total_cents": 2020,
+    "items_json": "[{\"sku\":\"SKU-01\",\"qty\":5,\"unit_cents\":2400},{\"sku\":\"SKU-ACC-05\",\"qty\":1,\"unit_cents\":9900}]"
+  },
+  {
+    "order_id": 175,
+    "channel": "web",
+    "total_cents": 2075,
+    "items_json": "[{\"sku\":\"SKU-16\",\"qty\":5,\"unit_cents\":2400},{\"sku\":\"SKU-ACC-08\",\"qty\":1,\"unit_cents\":9900}]"
+  },
+  {
+    "order_id": 210,
+    "channel": "web",
+    "total_cents": 2130,
+    "items_json": "[{\"sku\":\"SKU-11\",\"qty\":5,\"unit_cents\":2400},{\"sku\":\"SKU-ACC-03\",\"qty\":1,\"unit_cents\":9900}]"
+  }
+]

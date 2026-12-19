@@ -1,0 +1,32 @@
+[
+  {
+    "sensor_id": "rack-a1",
+    "sample_time": "08:00:00",
+    "raw_reading_c": "22.40",
+    "locf_reading_c": "22.40"
+  },
+  {
+    "sensor_id": "rack-a1",
+    "sample_time": "08:05:00",
+    "raw_reading_c": null,
+    "locf_reading_c": "22.40"
+  },
+  {
+    "sensor_id": "rack-a1",
+    "sample_time": "08:10:00",
+    "raw_reading_c": null,
+    "locf_reading_c": "22.40"
+  },
+  {
+    "sensor_id": "rack-a1",
+    "sample_time": "08:15:00",
+    "raw_reading_c": "23.10",
+    "locf_reading_c": "23.10"
+  },
+  {
+    "sensor_id": "rack-a1",
+    "sample_time": "08:20:00",
+    "raw_reading_c": null,
+    "locf_reading_c": "23.10"
+  }
+]

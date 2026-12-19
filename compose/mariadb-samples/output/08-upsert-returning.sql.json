@@ -1,0 +1,14 @@
+[
+  {
+    "app_id": "app-checkout",
+    "daily_limit": 50000,
+    "used_calls": 1520,
+    "updated_at": "2026-10-01 09:30:00"
+  },
+  {
+    "app_id": "app-new-bot",
+    "daily_limit": 10000,
+    "used_calls": 15,
+    "updated_at": "2026-10-01 09:30:00"
+  }
+]

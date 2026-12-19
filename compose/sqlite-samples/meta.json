@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "id": "sqlite-samples",
+  "title": "SQLite 3 常用查询与 EXPLAIN QUERY PLAN 示例",
+  "description": "覆盖 IS NOT DISTINCT FROM 与 NULLS LAST 行值游标分页、FILTER 条件聚合与递归 CTE 空桶补零、3.39+ 原生 FULL OUTER JOIN 对账、手动路径防环递归、显式窗口帧与分组 Top-N、json_each 同元素多条件匹配、保留 rowid 的 ON CONFLICT ... RETURNING 以及 FTS5 trigram 中文子串全文检索的实测结果与 EXPLAIN QUERY PLAN 查询计划。",
+  "runtime": "sqlite",
+  "outputFormat": "json",
+  "engineUrl": "https://github.com/xy2401/hello-docker/tree/main/compose/sqlite-samples",
+  "compose": "compose.yaml",
+  "importScript": "scripts/seed.sh",
+  "runScript": "scripts/run.sh",
+  "summary": "output/summary.json",
+  "defaultExampleId": "01-keyset-nulls-last",
+  "files": [
+    {
+      "id": "01-keyset-nulls-last",
+      "title": "IS NOT DISTINCT FROM 空值安全与行值游标深分页",
+      "category": "筛选与分页",
+      "operation": "IS NOT DISTINCT FROM · Keyset",
+      "namespace": "shop_lab.orders",
+      "input": "input/01-keyset-nulls-last.sql",
+      "output": "output/01-keyset-nulls-last.sql.json",
+      "notes": [
+        "SQLite 3.39+ 支持标准 IS NOT DISTINCT FROM（等价于传统的 IS），配合 (updated_at, id) < (?, ?) 行值比较命中复合索引 idx_orders_cursor。"
+      ]
+    },
+    {
+      "id": "02-filter-recursive-gapfill",
+      "title": "FILTER 条件聚合与递归 CTE 15 分钟空桶补零",
+      "category": "聚合与分桶",
+      "operation": "FILTER · WITH RECURSIVE",
+      "namespace": "shop_lab.api_logs",
+      "input": "input/02-filter-recursive-gapfill.sql",
+      "output": "output/02-filter-recursive-gapfill.sql.json",
+      "notes": [
+        "利用 Unix 秒级时间戳整除 900 秒规整 15 分钟桶，结合递归 CTE 生成连续时间轴并对 00:45 空白区间补 0。"
+      ]
+    },
+    {
+      "id": "03-full-outer-join",
+      "title": "原生 FULL OUTER JOIN 本地台账与网关流水双向对账",
+      "category": "关联与窗口",
+      "operation": "FULL OUTER JOIN",
+      "namespace": "shop_lab.ledger_local ⋈ ledger_gateway",
+      "input": "input/03-full-outer-join.sql",
+      "output": "output/03-full-outer-join.sql.json",
+      "notes": [
+        "SQLite 3.39.0+ 原生支持 FULL OUTER JOIN，无需再用 LEFT JOIN UNION ALL 反连接模拟双边差异对账。"
+      ]
+    },
+    {
+      "id": "04-recursive-cycle-path",
+      "title": "递归 CTE 维护路径串 instr() 阻断有向图环路",
+      "category": "关联与窗口",
+      "operation": "WITH RECURSIVE · instr",
+      "namespace": "shop_lab.category_edges",
+      "input": "input/04-recursive-cycle-path.sql",
+      "output": "output/04-recursive-cycle-path.sql.json",
+      "notes": [
+        "SQLite 不支持 SQL 标准 CYCLE 子句；通过拼接 '/1/2/4/' 路径串并用 instr(visited, '/' || child_id || '/') = 0 安全拦截测试边 4 -> 2 环路。"
+      ]
+    },
+    {
+      "id": "05-window-frames-topn",
+      "title": "ROW_NUMBER 分组 Top-N 与显式 UNBOUNDED FOLLOWING 窗口帧",
+      "category": "关联与窗口",
+      "operation": "ROW_NUMBER · LAST_VALUE",
+      "namespace": "shop_lab.product_sales",
+      "input": "input/05-window-frames-topn.sql",
+      "output": "output/05-window-frames-topn.sql.json",
+      "notes": [
+        "为 LAST_VALUE 显式声明 ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING，避免默认 RANGE ... CURRENT ROW 退化为取当前行。"
+      ]
+    },
+    {
+      "id": "06-json-each-same-element",
+      "title": "->> 路径提取与 json_each 数组同元素多条件过滤",
+      "category": "JSON 与检索",
+      "operation": "->> · json_each",
+      "namespace": "shop_lab.orders",
+      "input": "input/06-json-each-same-element.sql",
+      "output": "output/06-json-each-same-element.sql.json",
+      "notes": [
+        "通过 EXISTS (SELECT 1 FROM json_each(o.payload, '$.items') ...) 约束同一订单明细元素同时满足数量 >= 5 且单价 < 5000。"
+      ]
+    },
+    {
+      "id": "07-upsert-returning",
+      "title": "ON CONFLICT DO UPDATE 保留原 rowid 并 RETURNING",
+      "category": "幂等写入",
+      "operation": "ON CONFLICT · RETURNING",
+      "namespace": "shop_lab.feature_flags（事务回滚隔离）",
+      "mode": "rollback-dml",
+      "input": "input/07-upsert-returning.sql",
+      "output": "output/07-upsert-returning.sql.json",
+      "notes": [
+        "严禁将 INSERT OR REPLACE 当作通用 Upsert（会先删后插改变 rowid 并误触发外键 ON DELETE CASCADE）；标准 ON CONFLICT DO UPDATE 原地更新并保留 rowid = 1。",
+        "采集脚本在 BEGIN ... ROLLBACK 中隔离执行，原始表与级联子表行数零变化。"
+      ]
+    },
+    {
+      "id": "08-fts5-trigram-chinese",
+      "title": "FTS5 trigram 分词器中文子串检索与 highlight 高亮",
+      "category": "JSON 与检索",
+      "operation": "FTS5 · trigram · bm25",
+      "namespace": "shop_lab.kb_docs",
+      "input": "input/08-fts5-trigram-chinese.sql",
+      "output": "output/08-fts5-trigram-chinese.sql.json",
+      "notes": [
+        "内置 FTS5 虚拟表配置 tokenize = 'trigram' 后无需外部 C 扩展即可对 >= 3 字的中文关键词做倒排检索、BM25 排序与上下文高亮（< 3 字将回退扫描）。"
+      ]
+    }
+  ]
+}

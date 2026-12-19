@@ -1,0 +1,70 @@
+[
+  {
+    "_id": "ORD-0008",
+    "order_id": "ORD-0008",
+    "category": "database",
+    "title": "Columnar Vector Executor",
+    "price": 890,
+    "created_at": "2026-10-01T01:02:00Z",
+    "fields": {
+      "category": [
+        "database"
+      ]
+    },
+    "_sort": [
+      890,
+      "ORD-0008"
+    ]
+  },
+  {
+    "_id": "ORD-0005",
+    "order_id": "ORD-0005",
+    "category": "security",
+    "title": "Zero Trust KMS Proxy",
+    "price": 780,
+    "created_at": "2026-10-01T00:28:00Z",
+    "fields": {
+      "category": [
+        "security"
+      ]
+    },
+    "_sort": [
+      780,
+      "ORD-0005"
+    ]
+  },
+  {
+    "_id": "ORD-0016",
+    "order_id": "ORD-0016",
+    "category": "storage",
+    "title": "Erasure Coding Engine",
+    "price": 720,
+    "created_at": "2026-10-01T01:48:00Z",
+    "fields": {
+      "category": [
+        "storage"
+      ]
+    },
+    "_sort": [
+      720,
+      "ORD-0016"
+    ]
+  },
+  {
+    "_id": "ORD-0014",
+    "order_id": "ORD-0014",
+    "category": "observability",
+    "title": "Continuous eBPF Profiler",
+    "price": 670,
+    "created_at": "2026-10-01T01:32:00Z",
+    "fields": {
+      "category": [
+        "observability"
+      ]
+    },
+    "_sort": [
+      670,
+      "ORD-0014"
+    ]
+  }
+]

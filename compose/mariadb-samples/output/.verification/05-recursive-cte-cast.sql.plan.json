@@ -1,0 +1,142 @@
+{
+  "query_optimization": {
+    "r_total_time_ms": 0.123671416
+  },
+  "query_block": {
+    "select_id": 1,
+    "cost": 0.014078556,
+    "r_loops": 1,
+    "r_total_time_ms": 0.054940508,
+    "nested_loop": [
+      {
+        "read_sorted_file": {
+          "r_rows": 4,
+          "filesort": {
+            "sort_key": "tree.depth, tree.`id`",
+            "r_loops": 1,
+            "r_total_time_ms": 0.004618083,
+            "r_used_priority_queue": false,
+            "r_output_rows": 4,
+            "r_buffer_size": "392",
+            "r_sort_mode": "sort_key,rowid",
+            "table": {
+              "table_name": "<derived2>",
+              "access_type": "ALL",
+              "loops": 1,
+              "r_loops": 1,
+              "rows": 6,
+              "r_rows": 4,
+              "cost": 0.010268108,
+              "r_table_time_ms": 0.0008357529,
+              "r_other_time_ms": 0.005415717,
+              "filtered": 100,
+              "r_total_filtered": 100,
+              "r_filtered": 100,
+              "materialized": {
+                "query_block": {
+                  "recursive_union": {
+                    "table_name": "<union2,3>",
+                    "access_type": "ALL",
+                    "r_loops": 0,
+                    "r_rows": null,
+                    "query_specifications": [
+                      {
+                        "query_block": {
+                          "select_id": 2,
+                          "cost": 0.0118328,
+                          "r_loops": 1,
+                          "r_total_time_ms": 0.019267106,
+                          "nested_loop": [
+                            {
+                              "table": {
+                                "table_name": "categories",
+                                "access_type": "ALL",
+                                "loops": 1,
+                                "r_loops": 1,
+                                "rows": 6,
+                                "r_rows": 6,
+                                "cost": 0.0118328,
+                                "r_table_time_ms": 0.008730139,
+                                "r_other_time_ms": 0.007884857,
+                                "r_engine_stats": {
+                                  "pages_accessed": 1
+                                },
+                                "filtered": 100,
+                                "r_total_filtered": 16.66666667,
+                                "attached_condition": "categories.parent_id is null",
+                                "r_filtered": 16.66666667
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "query_block": {
+                          "select_id": 3,
+                          "operation": "UNION",
+                          "cost": 0.013468964,
+                          "r_loops": 3,
+                          "r_total_time_ms": 0.015051176,
+                          "nested_loop": [
+                            {
+                              "table": {
+                                "table_name": "c",
+                                "access_type": "ALL",
+                                "loops": 1,
+                                "r_loops": 3,
+                                "rows": 6,
+                                "r_rows": 6,
+                                "cost": 0.0118328,
+                                "r_table_time_ms": 0.003819496,
+                                "r_other_time_ms": 0.002323336,
+                                "r_engine_stats": {
+                                  "pages_accessed": 3
+                                },
+                                "filtered": 100,
+                                "r_total_filtered": 83.33333333,
+                                "attached_condition": "c.parent_id is not null",
+                                "r_filtered": 83.33333333
+                              }
+                            },
+                            {
+                              "table": {
+                                "table_name": "<derived2>",
+                                "access_type": "ref",
+                                "possible_keys": [
+                                  "key0"
+                                ],
+                                "key": "key0",
+                                "key_length": "5",
+                                "used_key_parts": [
+                                  "id"
+                                ],
+                                "ref": [
+                                  "shop_lab.c.parent_id"
+                                ],
+                                "loops": 6,
+                                "r_loops": 15,
+                                "rows": 1,
+                                "r_rows": 0.2,
+                                "cost": 0.001636164,
+                                "r_table_time_ms": 0.005206064,
+                                "r_other_time_ms": 0.007062445,
+                                "filtered": 100,
+                                "r_total_filtered": 100,
+                                "attached_condition": "t.depth < 10 and locate(concat('/',c.`id`,'/'),t.id_path) = 0",
+                                "r_filtered": 100
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "id": "mssqlserver-samples",
+  "title": "SQL Server 2022 T-SQL 查询与执行计划剖析示例",
+  "description": "覆盖 2022+ IS NOT DISTINCT FROM 与 OR 展开多区间游标 Index Seek、GENERATE_SERIES + DATE_BUCKET + APPROX_COUNT_DISTINCT 空桶补零、OUTER APPLY 横向 Top-N、无 RECURSIVE 递归 CTE 与 MAXRECURSION、IGNORE NULLS 窗口前向填充、OPENJSON 同元素多条件过滤、窗口分组 Top-N 及 MERGE WITH (HOLDLOCK) ... OUTPUT 的实测结果与 STATISTICS IO/TIME + 算子执行计划。",
+  "runtime": "sql-server",
+  "outputFormat": "json",
+  "engineUrl": "https://github.com/xy2401/hello-docker/tree/main/compose/mssqlserver-samples",
+  "compose": "compose.yaml",
+  "importScript": "scripts/seed.sh",
+  "runScript": "scripts/run.sh",
+  "summary": "output/summary.json",
+  "defaultExampleId": "01-or-keyset-pagination",
+  "files": [
+    {
+      "id": "01-or-keyset-pagination",
+      "title": "IS NOT DISTINCT FROM 与 OR 展开复合游标多区间 Index Seek",
+      "category": "筛选与分页",
+      "operation": "IS NOT DISTINCT FROM · Keyset",
+      "namespace": "shop_lab.dbo.orders",
+      "input": "input/01-or-keyset-pagination.sql",
+      "output": "output/01-or-keyset-pagination.sql.json",
+      "notes": [
+        "T-SQL 不支持 (ts, id) < (@ts, @id) 行值比较，需展开为 ts < @ts OR (ts = @ts AND id < @id)；优化器自动将其编译为复合索引上的双区间 Index Seek。",
+        "同时使用 SQL Server 2022 新增的 IS NOT DISTINCT FROM 安全匹配 NULL 优惠券。"
+      ]
+    },
+    {
+      "id": "02-date-bucket-hll-gapfill",
+      "title": "GENERATE_SERIES + DATE_BUCKET + APPROX_COUNT_DISTINCT 空桶补零",
+      "category": "聚合与分桶",
+      "operation": "DATE_BUCKET · HLL · GENERATE_SERIES",
+      "namespace": "shop_lab.dbo.api_logs",
+      "input": "input/02-date-bucket-hll-gapfill.sql",
+      "output": "output/02-date-bucket-hll-gapfill.sql.json",
+      "notes": [
+        "利用 SQL Server 2022+ 原生 GENERATE_SERIES(0, 7, 1) 与 DATE_BUCKET(MINUTE, 15, created_at) 对齐 15 分钟刻度，并配合 HyperLogLog APPROX_COUNT_DISTINCT 统计独立访客。"
+      ]
+    },
+    {
+      "id": "03-outer-apply-top-orders",
+      "title": "OUTER APPLY 横向关联每位 VIP 客户最高金额前 2 笔订单",
+      "category": "关联与窗口",
+      "operation": "OUTER APPLY · TOP (2)",
+      "namespace": "shop_lab.dbo.customers ⋈ orders",
+      "input": "input/03-outer-apply-top-orders.sql",
+      "output": "output/03-outer-apply-top-orders.sql.json",
+      "notes": [
+        "T-SQL 使用 CROSS APPLY / OUTER APPLY 实现横向关联；无订单的 VIP 客户（id = 4）在 OUTER APPLY 下完整保留。"
+      ]
+    },
+    {
+      "id": "04-recursive-cte-maxrecursion",
+      "title": "层级递归 CTE（不写 RECURSIVE）与 MAXRECURSION 护栏",
+      "category": "关联与窗口",
+      "operation": "WITH · OPTION (MAXRECURSION)",
+      "namespace": "shop_lab.dbo.category_edges",
+      "input": "input/04-recursive-cte-maxrecursion.sql",
+      "output": "output/04-recursive-cte-maxrecursion.sql.json",
+      "notes": [
+        "T-SQL 递归 CTE 严禁书写 RECURSIVE 关键字；通过 CHARINDEX 维护路径防环并用 OPTION (MAXRECURSION 50) 显式控制递归深度上限。"
+      ]
+    },
+    {
+      "id": "05-window-ignore-nulls",
+      "title": "LAST_VALUE (... IGNORE NULLS) 传感器缺失采样点前向填充",
+      "category": "关联与窗口",
+      "operation": "LAST_VALUE · IGNORE NULLS",
+      "namespace": "shop_lab.dbo.sensor_readings",
+      "input": "input/05-window-ignore-nulls.sql",
+      "output": "output/05-window-ignore-nulls.sql.json",
+      "notes": [
+        "SQL Server 2022 为 FIRST_VALUE / LAST_VALUE 引入标准 IGNORE NULLS，无需再用分段 COUNT + MAX 双层窗口变通模拟前向填充。"
+      ]
+    },
+    {
+      "id": "06-openjson-same-element",
+      "title": "OPENJSON WITH 强类型投影与对象数组同元素多条件过滤",
+      "category": "JSON 与检索",
+      "operation": "OPENJSON · JSON_VALUE",
+      "namespace": "shop_lab.dbo.orders",
+      "input": "input/06-openjson-same-element.sql",
+      "output": "output/06-openjson-same-element.sql.json",
+      "notes": [
+        "通过 EXISTS (SELECT 1 FROM OPENJSON(o.payload, '$.items') WITH (...) WHERE qty >= 4 AND unit_cents < 3000) 精确约束同一数组元素满足复合条件。"
+      ]
+    },
+    {
+      "id": "07-window-group-topn",
+      "title": "CTE + ROW_NUMBER() OVER (PARTITION BY ...) 分组 Top-N",
+      "category": "关联与窗口",
+      "operation": "ROW_NUMBER() OVER",
+      "namespace": "shop_lab.dbo.product_sales",
+      "input": "input/07-window-group-topn.sql",
+      "output": "output/07-window-group-topn.sql.json",
+      "notes": [
+        "命中复合索引 idx_sales_cat_rev 消除额外 Sort 算子，高效提取各产品线营收前 2 名。"
+      ]
+    },
+    {
+      "id": "08-merge-holdlock-output",
+      "title": "并发安全 MERGE WITH (HOLDLOCK) 与 OUTPUT 变更前后审计",
+      "category": "幂等写入",
+      "operation": "MERGE WITH (HOLDLOCK) · OUTPUT",
+      "namespace": "shop_lab.dbo.inventory（事务回滚隔离）",
+      "mode": "rollback-dml",
+      "input": "input/08-merge-holdlock-output.sql",
+      "output": "output/08-merge-holdlock-output.sql.json",
+      "notes": [
+        "T-SQL 并发执行 MERGE 必须显式加 WITH (HOLDLOCK)（范围锁）防止两个会话同时判定 NOT MATCHED 引发主键冲突。",
+        "配合 OUTPUT $action, DELETED.stock, INSERTED.stock 一次原子返回每行实际动作与新旧库存值（采集脚本在回滚事务中隔离执行）。"
+      ]
+    }
+  ]
+}

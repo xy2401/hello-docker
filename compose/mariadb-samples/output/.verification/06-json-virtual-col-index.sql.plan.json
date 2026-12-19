@@ -1,0 +1,44 @@
+{
+  "query_optimization": {
+    "r_total_time_ms": 0.079772947
+  },
+  "query_block": {
+    "select_id": 1,
+    "cost": 0.09668592,
+    "r_loops": 1,
+    "r_total_time_ms": 0.034031438,
+    "nested_loop": [
+      {
+        "table": {
+          "table_name": "orders",
+          "access_type": "ref",
+          "possible_keys": [
+            "idx_orders_channel"
+          ],
+          "key": "idx_orders_channel",
+          "key_length": "131",
+          "used_key_parts": [
+            "channel_virtual"
+          ],
+          "ref": [
+            "const"
+          ],
+          "loops": 1,
+          "r_loops": 1,
+          "rows": 80,
+          "r_rows": 6,
+          "cost": 0.09668592,
+          "r_table_time_ms": 0.016810355,
+          "r_other_time_ms": 0.013591229,
+          "r_engine_stats": {
+            "pages_accessed": 16
+          },
+          "filtered": 100,
+          "r_total_filtered": 100,
+          "attached_condition": "orders.channel_virtual <=> 'enterprise_api' and orders.channel_virtual = 'enterprise_api'",
+          "r_filtered": 100
+        }
+      }
+    ]
+  }
+}

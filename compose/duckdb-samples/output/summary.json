@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 1,
+  "runId": "20261219T040155Z-62",
+  "generatedAt": "2026-12-19T04:01:56.154Z",
+  "status": "completed",
+  "metaSha256": "f5ba75aa9891c68d9f84fe77a36fcd5da9e9f6300627adbf0c5a296aeb420204",
+  "runnerSha256": "7dc78d984b8c18a7375ca4f57806ac8d5e8f45b0689b9896b76cba8128e9aeef",
+  "seedSha256": "4657bf84683acc55875ac431b0110dfec5c5f32de08ecc80d44b07fd40144094",
+  "database": {
+    "engine": "DuckDB v2.0.1 · duckdb CLI (SHA-256 verified)",
+    "version": "v2.0.1",
+    "before": {
+      "orders": 1000,
+      "api_events": 525,
+      "quotes": 5,
+      "trades": 5,
+      "product_sales": 6,
+      "sensor_readings": 5,
+      "inventory": 2,
+      "inventory_sum": "205"
+    },
+    "after": {
+      "orders": 1000,
+      "api_events": 525,
+      "quotes": 5,
+      "trades": 5,
+      "product_sales": 6,
+      "sensor_readings": 5,
+      "inventory": 2,
+      "inventory_sum": "205"
+    },
+    "sampleCountsUnchanged": true
+  },
+  "counts": {
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "not-run": 0
+  },
+  "cases": [
+    {
+      "id": "01-nulls-last-in-list",
+      "input": "01-nulls-last-in-list.sql",
+      "status": "passed",
+      "inputSha256": "c9a1abb1f5ea53dde0e0dcaa460581cba2d37e3a29b754162f77311688045429",
+      "output": "01-nulls-last-in-list.sql.json",
+      "outputSha256": "ff0ba77eb04673d297f65f015e3ee85a8f38b67b420f7c2bd8535ca7110643ec",
+      "planOutput": ".verification/01-nulls-last-in-list.sql.plan.txt",
+      "planFormat": "text",
+      "planSha256": "5b1bed0e0538990dd4cd7a583fc42c25f80616d4bf22bdd54363205b1d223686",
+      "execution": {
+        "durationMs": 5.7,
+        "summary": "Projection ← Order By ← Hash Join ← Table Scan",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 6,
+            "unit": "rows"
+          },
+          {
+            "label": "向量化算子数",
+            "value": 11,
+            "unit": "ops"
+          }
+        ]
+      }
+    },
+    {
+      "id": "02-group-by-all-hll-gapfill",
+      "input": "02-group-by-all-hll-gapfill.sql",
+      "status": "passed",
+      "inputSha256": "a5266e27c6836820ff59bf7b8a344ae95e11875dbdfc51e2b27c94eb3ef4bec0",
+      "output": "02-group-by-all-hll-gapfill.sql.json",
+      "outputSha256": "0c32dfe14de5fce6749653224ec3994bb2a145b358d04e9cca8eeb6f1dc831a0",
+      "planOutput": ".verification/02-group-by-all-hll-gapfill.sql.plan.txt",
+      "planFormat": "text",
+      "planSha256": "4d9ca0b9a279990862ed2b21548e21819074c613dc706f80675d9115f7dd8749",
+      "execution": {
+        "durationMs": 5.4,
+        "summary": "Order By ← Projection ← Hash Join ← Unnest",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 8,
+            "unit": "rows"
+          },
+          {
+            "label": "向量化算子数",
+            "value": 11,
+            "unit": "ops"
+          }
+        ]
+      }
+    },
+    {
+      "id": "03-asof-join-quotes",
+      "input": "03-asof-join-quotes.sql",
+      "status": "passed",
+      "inputSha256": "211d24a374c1d17d83796947974334ba30fe728d255f82fb256bb6ff9aae7264",
+      "output": "03-asof-join-quotes.sql.json",
+      "outputSha256": "79f41c29b48d6055c7d7061d73f777c79122cd3469562eaef7f891bc63b0f60c",
+      "planOutput": ".verification/03-asof-join-quotes.sql.plan.txt",
+      "planFormat": "text",
+      "planSha256": "ea705fd3aef1229cd820c616846dec41d2ef9cc752c1eea24b3a9b1bfea4c661",
+      "execution": {
+        "durationMs": 4.5,
+        "summary": "Projection ← Order By ← Hash Group By ← Nested Loop Join",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 5,
+            "unit": "rows"
+          },
+          {
+            "label": "向量化算子数",
+            "value": 11,
+            "unit": "ops"
+          }
+        ]
+      }
+    },
+    {
+      "id": "04-qualify-topn",
+      "input": "04-qualify-topn.sql",
+      "status": "passed",
+      "inputSha256": "4dacd1e8a6a768f44eee26273933841b251f2d507024e9763c33e6a6899eed4a",
+      "output": "04-qualify-topn.sql.json",
+      "outputSha256": "188a41c4ce6c2f9c8d30a5d5c5d6721eb1f892a19666c938f7c9196033730b28",
+      "planOutput": ".verification/04-qualify-topn.sql.plan.txt",
+      "planFormat": "text",
+      "planSha256": "08245dca87707decae07115b168e31cc994d51d1d6f7bb593f913923628cb561",
+      "execution": {
+        "durationMs": 4.6,
+        "summary": "Projection ← Order By ← Filter ← Window",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 4,
+            "unit": "rows"
+          },
+          {
+            "label": "向量化算子数",
+            "value": 9,
+            "unit": "ops"
+          }
+        ]
+      }
+    },
+    {
+      "id": "05-window-ignore-nulls-locf",
+      "input": "05-window-ignore-nulls-locf.sql",
+      "status": "passed",
+      "inputSha256": "31386d5dfad690c773185f9cf2a24076bd0a858bb713e4dc27605391c82464c4",
+      "output": "05-window-ignore-nulls-locf.sql.json",
+      "outputSha256": "fde973acaaaab30ac63c0b1ff3758ae42e0e47cd2dda1412c84e310931782def",
+      "planOutput": ".verification/05-window-ignore-nulls-locf.sql.plan.txt",
+      "planFormat": "text",
+      "planSha256": "f269579fa203a238e2bd6af7e7f2b310f274869b668a4eb468c63a9cd0d5565d",
+      "execution": {
+        "durationMs": 4.1,
+        "summary": "Projection ← Order By ← Window ← Table Scan",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 5,
+            "unit": "rows"
+          },
+          {
+            "label": "向量化算子数",
+            "value": 7,
+            "unit": "ops"
+          }
+        ]
+      }
+    },
+    {
+      "id": "06-list-lambda-same-element",
+      "input": "06-list-lambda-same-element.sql",
+      "status": "passed",
+      "inputSha256": "0a2c7005c4c229bbef73ea3e9223a02ec323c3f3a78a68c810364a0f5b1eacae",
+      "output": "06-list-lambda-same-element.sql.json",
+      "outputSha256": "cb99b66bbb3bfd7de6ed9a77f96a75a7b971e9af7b9aa63743f7f3d7b402905a",
+      "planOutput": ".verification/06-list-lambda-same-element.sql.plan.txt",
+      "planFormat": "text",
+      "planSha256": "63b6d4fecbb9784fb429861d3cecc59f0a1ad68927fb0f612f8a28ed3a482fe2",
+      "execution": {
+        "durationMs": 5.4,
+        "summary": "Projection ← Order By ← Hash Join ← Table Scan",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 6,
+            "unit": "rows"
+          },
+          {
+            "label": "向量化算子数",
+            "value": 8,
+            "unit": "ops"
+          }
+        ]
+      }
+    },
+    {
+      "id": "07-unnest-preserve-empty",
+      "input": "07-unnest-preserve-empty.sql",
+      "status": "passed",
+      "inputSha256": "26c6a41cef88007386af9c25581614c415bd3d8e9fb1eaea8ebfcc6095004dd9",
+      "output": "07-unnest-preserve-empty.sql.json",
+      "outputSha256": "8e0b1581113cb6bd0c44e92934ec2dbaad91dab170350030d30a051ae233343b",
+      "planOutput": ".verification/07-unnest-preserve-empty.sql.plan.txt",
+      "planFormat": "text",
+      "planSha256": "9707ac5dd05754f58f8dd5f71150d17e34ed465b2efaa6ccc68c02731c304b02",
+      "execution": {
+        "durationMs": 5.3,
+        "summary": "Projection ← Order By ← CTE ← Filter",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 5,
+            "unit": "rows"
+          },
+          {
+            "label": "向量化算子数",
+            "value": 14,
+            "unit": "ops"
+          }
+        ]
+      }
+    },
+    {
+      "id": "08-merge-returning-action",
+      "input": "08-merge-returning-action.sql",
+      "status": "passed",
+      "inputSha256": "5cff2808a1b37cdd7c59023d7c2916de335f102503cf9a9049c2c686de5f51f0",
+      "output": "08-merge-returning-action.sql.json",
+      "outputSha256": "716b590556d8d194693a3a271c1f40410de745e2b47e8455c638221c6d3f173f",
+      "planOutput": ".verification/08-merge-returning-action.sql.plan.txt",
+      "planFormat": "text",
+      "planSha256": "23bb4766f6e3df07169e9c593a7ec446faf7769f167310332f1e17e9c99e1f79",
+      "execution": {
+        "durationMs": 4.2,
+        "summary": "Projection ← Merge Into ← Insert ← Hash Join",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 2,
+            "unit": "rows"
+          },
+          {
+            "label": "向量化算子数",
+            "value": 13,
+            "unit": "ops"
+          }
+        ]
+      }
+    }
+  ]
+}

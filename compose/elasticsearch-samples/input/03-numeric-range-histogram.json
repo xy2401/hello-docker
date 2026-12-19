@@ -1,0 +1,20 @@
+{
+  "size": 0,
+  "aggs": {
+    "price_tiers": {
+      "range": {
+        "field": "price",
+        "ranges": [
+          { "key": "budget (<200)", "to": 200 },
+          { "key": "standard (200-500)", "from": 200, "to": 500 },
+          { "key": "enterprise (>=500)", "from": 500 }
+        ]
+      },
+      "aggs": {
+        "avg_price": {
+          "avg": { "field": "price" }
+        }
+      }
+    }
+  }
+}

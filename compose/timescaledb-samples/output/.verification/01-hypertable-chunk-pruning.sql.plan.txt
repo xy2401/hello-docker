@@ -1,0 +1,9 @@
+Limit  (cost=0.28..5.07 rows=6 width=30) (actual time=0.043..0.056 rows=6 loops=1)
+  Buffers: shared hit=8
+  ->  Index Scan using _hyper_1_3_chunk_idx_metrics_ts_device_desc on _hyper_1_3_chunk  (cost=0.28..38.60 rows=48 width=30) (actual time=0.042..0.054 rows=6 loops=1)
+        Index Cond: ((ts >= '2026-10-03 08:00:00+00'::timestamp with time zone) AND (ts < '2026-10-03 09:00:00+00'::timestamp with time zone) AND (ROW(ts, device_id) < ROW('2026-10-03 08:45:00+00'::timestamp with time zone, 'dev-05'::text)))
+        Buffers: shared hit=8
+Planning:
+  Buffers: shared hit=807
+Planning Time: 7.105 ms
+Execution Time: 0.103 ms

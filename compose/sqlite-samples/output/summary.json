@@ -1,0 +1,260 @@
+{
+  "schemaVersion": 1,
+  "runId": "20261219T035334Z-174",
+  "generatedAt": "2026-12-19T03:53:34.570Z",
+  "status": "completed",
+  "metaSha256": "eec624d50fcf7ea77e3df68273b237a34d4d5887ab68d97ce6323033e37723cc",
+  "runnerSha256": "49b3cfef334ab23545fa78febfefb4ba72eee681141bb75818cdf4f81f172319",
+  "seedSha256": "c6c6a948928bf2a93d5a61efe0c75afde68f421c8c0aaba882c089fb0ce6ee2e",
+  "database": {
+    "engine": "SQLite 3.40.1 · sqlite3 CLI",
+    "version": "3.40.1",
+    "before": {
+      "orders": 900,
+      "api_logs": 435,
+      "ledger_local": 3,
+      "ledger_gateway": 3,
+      "category_edges": 5,
+      "product_sales": 6,
+      "feature_flags": 2,
+      "flag_audit_refs": 1,
+      "kb_docs": 3
+    },
+    "after": {
+      "orders": 900,
+      "api_logs": 435,
+      "ledger_local": 3,
+      "ledger_gateway": 3,
+      "category_edges": 5,
+      "product_sales": 6,
+      "feature_flags": 2,
+      "flag_audit_refs": 1,
+      "kb_docs": 3
+    },
+    "sampleCountsUnchanged": true
+  },
+  "counts": {
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "not-run": 0
+  },
+  "cases": [
+    {
+      "id": "01-keyset-nulls-last",
+      "input": "01-keyset-nulls-last.sql",
+      "status": "passed",
+      "inputSha256": "617836b1ec9704bd26d0f1121162e0b34813a93f75fffd16fe104d6f11447283",
+      "output": "01-keyset-nulls-last.sql.json",
+      "outputSha256": "9f3e9cd09faba6543bec16ed48ad1ec2063fe0f4ae4ed43f18cd73d205dbf8f2",
+      "planOutput": ".verification/01-keyset-nulls-last.sql.plan.txt",
+      "planFormat": "text",
+      "planSha256": "234cb8de353ae226644ed8cb024828823dd69c47c8f644b067780cc6a05ded78",
+      "execution": {
+        "durationMs": 3.796,
+        "summary": "SEARCH orders USING INDEX idx_orders_cursor (status=? AND updated_at<?)",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 6,
+            "unit": "rows"
+          },
+          {
+            "label": "计划步骤数",
+            "value": 1,
+            "unit": "steps"
+          }
+        ]
+      }
+    },
+    {
+      "id": "02-filter-recursive-gapfill",
+      "input": "02-filter-recursive-gapfill.sql",
+      "status": "passed",
+      "inputSha256": "fbe208b74d9deec764fe5df4e1af3cf8fc689b2b26487de654ee9931ec4df93c",
+      "output": "02-filter-recursive-gapfill.sql.json",
+      "outputSha256": "7dfd4f79511c1d9c25c771cc4f370acfddbac994a26b1fd2d8a1672fd5003b35",
+      "planOutput": ".verification/02-filter-recursive-gapfill.sql.plan.txt",
+      "planFormat": "text",
+      "planSha256": "b4de0e152a69c8c06a68b0da677e70bb247577276ad1f575a99a82c102f38dc8",
+      "execution": {
+        "durationMs": 3.606,
+        "summary": "SCAN CONSTANT ROW · SCAN buckets",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 8,
+            "unit": "rows"
+          },
+          {
+            "label": "计划步骤数",
+            "value": 11,
+            "unit": "steps"
+          }
+        ]
+      }
+    },
+    {
+      "id": "03-full-outer-join",
+      "input": "03-full-outer-join.sql",
+      "status": "passed",
+      "inputSha256": "ca4064831ee41b5e82c45644896765c3d5afdcdd16990a80a40083671546cd0b",
+      "output": "03-full-outer-join.sql.json",
+      "outputSha256": "377c8f1ae1a6cc77465e5f3af66f839306f3fb2732258c5f191b4abda8b9af18",
+      "planOutput": ".verification/03-full-outer-join.sql.plan.txt",
+      "planFormat": "text",
+      "planSha256": "1f42476ea6fa3b5135fa24d96b9646a3c737d6ec686d0afe832891e0b93d03b9",
+      "execution": {
+        "durationMs": 3.461,
+        "summary": "SCAN l · SEARCH g USING INDEX sqlite_autoindex_ledger_gateway_1 (order_ref=?) LEFT-JOIN",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 4,
+            "unit": "rows"
+          },
+          {
+            "label": "计划步骤数",
+            "value": 5,
+            "unit": "steps"
+          }
+        ]
+      }
+    },
+    {
+      "id": "04-recursive-cycle-path",
+      "input": "04-recursive-cycle-path.sql",
+      "status": "passed",
+      "inputSha256": "397390188e924a58b8f7630e9ae3312f4803efcd297dd2e05713ec0c8fbfdab7",
+      "output": "04-recursive-cycle-path.sql.json",
+      "outputSha256": "5db8c07c1efbe005e2293e738313a639b523494949ec2e97d917e7e0ccd89008",
+      "planOutput": ".verification/04-recursive-cycle-path.sql.plan.txt",
+      "planFormat": "text",
+      "planSha256": "5ed0dafd213d537397ab7517521c162fd70bd3fece044c6bb49e1cf5a3b893de",
+      "execution": {
+        "durationMs": 3.706,
+        "summary": "SCAN CONSTANT ROW · SCAN w",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 5,
+            "unit": "rows"
+          },
+          {
+            "label": "计划步骤数",
+            "value": 8,
+            "unit": "steps"
+          }
+        ]
+      }
+    },
+    {
+      "id": "05-window-frames-topn",
+      "input": "05-window-frames-topn.sql",
+      "status": "passed",
+      "inputSha256": "80a914318500614c4ff6e23851aa3694ab7df9448a8cebb7d0a224ae99f418ba",
+      "output": "05-window-frames-topn.sql.json",
+      "outputSha256": "412c364c7cc383d65b8d894f5170687cbf1044cdf1f51887e6fef1b9365a5127",
+      "planOutput": ".verification/05-window-frames-topn.sql.plan.txt",
+      "planFormat": "text",
+      "planSha256": "da09ab3e7920caceaf94d19261484e4b396ff696480638c91e8ef05b09a4a3c6",
+      "execution": {
+        "durationMs": 4.162,
+        "summary": "SCAN product_sales USING INDEX idx_sales_cat · SCAN (subquery-4)",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 4,
+            "unit": "rows"
+          },
+          {
+            "label": "计划步骤数",
+            "value": 8,
+            "unit": "steps"
+          }
+        ]
+      }
+    },
+    {
+      "id": "06-json-each-same-element",
+      "input": "06-json-each-same-element.sql",
+      "status": "passed",
+      "inputSha256": "3e14893f93a8ffecc6fe0dc0977d7a1dc30ca329892344fa37dddd04c9c534bc",
+      "output": "06-json-each-same-element.sql.json",
+      "outputSha256": "8d896ab680f5c760e440cc1127bb47d6eaf7d9d221b2df17fc0014f91db94fbe",
+      "planOutput": ".verification/06-json-each-same-element.sql.plan.txt",
+      "planFormat": "text",
+      "planSha256": "83e13e818f7457fe64c23bb2b2788a3fb11bb5cff298f508ceb55f06cc7291e8",
+      "execution": {
+        "durationMs": 4.245,
+        "summary": "SCAN o · SCAN je VIRTUAL TABLE INDEX 3:",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 6,
+            "unit": "rows"
+          },
+          {
+            "label": "计划步骤数",
+            "value": 3,
+            "unit": "steps"
+          }
+        ]
+      }
+    },
+    {
+      "id": "07-upsert-returning",
+      "input": "07-upsert-returning.sql",
+      "status": "passed",
+      "inputSha256": "ad183b49667e59597c87bf2d6b2591f695881ae80c2296b34ede1c34f789bc45",
+      "output": "07-upsert-returning.sql.json",
+      "outputSha256": "bb10495cf08fdb5c56aa813edc42f2b64078de1d0eedd5ead8c13e43c8a4701a",
+      "planOutput": ".verification/07-upsert-returning.sql.plan.txt",
+      "planFormat": "text",
+      "planSha256": "a42ca5ab07b335ef0e2f572a8755ff472935f90e01286c9d8464cd18a91fa372",
+      "execution": {
+        "durationMs": 20.132,
+        "summary": "SCAN 2 CONSTANT ROWS · SCAN flag_audit_refs",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 2,
+            "unit": "rows"
+          },
+          {
+            "label": "计划步骤数",
+            "value": 2,
+            "unit": "steps"
+          }
+        ]
+      }
+    },
+    {
+      "id": "08-fts5-trigram-chinese",
+      "input": "08-fts5-trigram-chinese.sql",
+      "status": "passed",
+      "inputSha256": "7846953b104c567a53ff251e651f658b48b720ec0b3e2388204911c19c050238",
+      "output": "08-fts5-trigram-chinese.sql.json",
+      "outputSha256": "87d3c94ed989f8f5a64a38f3dd81bfe6a599c6c666e84a667aabc440ec7a5bc2",
+      "planOutput": ".verification/08-fts5-trigram-chinese.sql.plan.txt",
+      "planFormat": "text",
+      "planSha256": "1d27382d4b15e9381dcb96f3a76466aa75ce366cbabfb602fe6ed11a23f5084c",
+      "execution": {
+        "durationMs": 4.041,
+        "summary": "SCAN kb_docs VIRTUAL TABLE INDEX 0:M2",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 2,
+            "unit": "rows"
+          },
+          {
+            "label": "计划步骤数",
+            "value": 2,
+            "unit": "steps"
+          }
+        ]
+      }
+    }
+  ]
+}

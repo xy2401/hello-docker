@@ -1,0 +1,50 @@
+[
+  {
+    "id": 958,
+    "customer_id": 58,
+    "status": "PAID",
+    "coupon_code": null,
+    "total_cents": 22902,
+    "created_at": "2026-10-01 07:59:00"
+  },
+  {
+    "id": 956,
+    "customer_id": 56,
+    "status": "PAID",
+    "coupon_code": null,
+    "total_cents": 7064,
+    "created_at": "2026-10-01 07:58:00"
+  },
+  {
+    "id": 955,
+    "customer_id": 55,
+    "status": "PAID",
+    "coupon_code": null,
+    "total_cents": 84145,
+    "created_at": "2026-10-01 07:57:30"
+  },
+  {
+    "id": 953,
+    "customer_id": 53,
+    "status": "PAID",
+    "coupon_code": null,
+    "total_cents": 68307,
+    "created_at": "2026-10-01 07:56:30"
+  },
+  {
+    "id": 950,
+    "customer_id": 50,
+    "status": "PAID",
+    "coupon_code": null,
+    "total_cents": 44550,
+    "created_at": "2026-10-01 07:55:00"
+  },
+  {
+    "id": 949,
+    "customer_id": 49,
+    "status": "PAID",
+    "coupon_code": null,
+    "total_cents": 36631,
+    "created_at": "2026-10-01 07:54:30"
+  }
+]

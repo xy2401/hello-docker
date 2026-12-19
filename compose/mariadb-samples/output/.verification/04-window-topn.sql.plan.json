@@ -1,0 +1,88 @@
+{
+  "query_optimization": {
+    "r_total_time_ms": 0.073025934
+  },
+  "query_block": {
+    "select_id": 1,
+    "cost": 0.014078556,
+    "r_loops": 1,
+    "r_total_time_ms": 0.045948303,
+    "nested_loop": [
+      {
+        "read_sorted_file": {
+          "r_rows": 4,
+          "filesort": {
+            "sort_key": "ranked.category, ranked.rn",
+            "r_loops": 1,
+            "r_total_time_ms": 0.002653063,
+            "r_used_priority_queue": false,
+            "r_output_rows": 4,
+            "r_buffer_size": "2KiB",
+            "r_sort_mode": "packed_sort_key,rowid",
+            "table": {
+              "table_name": "<derived2>",
+              "access_type": "ALL",
+              "loops": 1,
+              "r_loops": 1,
+              "rows": 6,
+              "r_rows": 6,
+              "cost": 0.010268108,
+              "r_table_time_ms": 0.0009720273,
+              "r_other_time_ms": 0.00741695,
+              "filtered": 100,
+              "r_total_filtered": 66.66666667,
+              "attached_condition": "ranked.rn <= 2",
+              "r_filtered": 66.66666667,
+              "materialized": {
+                "query_block": {
+                  "select_id": 2,
+                  "cost": 0.0118328,
+                  "r_loops": 1,
+                  "r_total_time_ms": 0.03660064,
+                  "window_functions_computation": {
+                    "sorts": [
+                      {
+                        "filesort": {
+                          "sort_key": "product_sales.category, product_sales.revenue_cents desc, product_sales.sku",
+                          "r_loops": 1,
+                          "r_total_time_ms": 0.007162507,
+                          "r_used_priority_queue": false,
+                          "r_output_rows": 6,
+                          "r_buffer_size": "4KiB",
+                          "r_sort_mode": "packed_sort_key,rowid"
+                        }
+                      }
+                    ],
+                    "temporary_table": {
+                      "nested_loop": [
+                        {
+                          "table": {
+                            "table_name": "product_sales",
+                            "access_type": "ALL",
+                            "loops": 1,
+                            "r_loops": 1,
+                            "rows": 6,
+                            "r_rows": 6,
+                            "cost": 0.0118328,
+                            "r_table_time_ms": 0.008665338,
+                            "r_other_time_ms": 0.006204774,
+                            "r_engine_stats": {
+                              "pages_accessed": 1
+                            },
+                            "filtered": 100,
+                            "r_total_filtered": 100,
+                            "r_filtered": 100
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

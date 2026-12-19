@@ -1,0 +1,18 @@
+name: hello-docker-timescaledb
+
+services:
+  timescaledb:
+    image: timescale/timescaledb:2.21.0-pg17@sha256:5a93eda62d176c749ea7740d3296a5b7e32f99a3af4c5830d9dea1a0a03462d6
+    container_name: hello-docker-timescaledb
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: example
+      POSTGRES_DB: telemetry_lab
+    ports:
+      - "127.0.0.1:15432:5432"
+    volumes:
+      - timescale-data:/var/lib/postgresql/data
+      - .:/workspace
+
+volumes:
+  timescale-data:

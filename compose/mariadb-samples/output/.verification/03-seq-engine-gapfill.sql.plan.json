@@ -1,0 +1,121 @@
+{
+  "query_optimization": {
+    "r_total_time_ms": 0.172298511
+  },
+  "query_block": {
+    "select_id": 1,
+    "cost": 0.067771518,
+    "r_loops": 1,
+    "r_total_time_ms": 0.431280893,
+    "const_condition": "1",
+    "nested_loop": [
+      {
+        "read_sorted_file": {
+          "r_rows": 8,
+          "filesort": {
+            "sort_key": "cast('2026-10-01 00:00:00' as datetime) + interval s.seq * 15 minute",
+            "r_loops": 1,
+            "r_total_time_ms": 0.010225346,
+            "r_used_priority_queue": false,
+            "r_output_rows": 8,
+            "r_buffer_size": "456",
+            "r_sort_mode": "sort_key,addon_fields",
+            "table": {
+              "table_name": "s",
+              "access_type": "index",
+              "key": "PRIMARY",
+              "key_length": "8",
+              "used_key_parts": [
+                "seq"
+              ],
+              "loops": 1,
+              "r_loops": 1,
+              "rows": 8,
+              "r_rows": 8,
+              "cost": 0.005362066,
+              "r_table_time_ms": 0.0006737483,
+              "r_other_time_ms": 0.005618699,
+              "r_engine_stats": {},
+              "filtered": 100,
+              "r_total_filtered": 100,
+              "r_filtered": 100,
+              "using_index": true
+            }
+          }
+        }
+      },
+      {
+        "table": {
+          "table_name": "<derived2>",
+          "access_type": "ref",
+          "possible_keys": [
+            "key0"
+          ],
+          "key": "key0",
+          "key_length": "5",
+          "used_key_parts": [
+            "bucket"
+          ],
+          "ref": [
+            "func"
+          ],
+          "loops": 8,
+          "r_loops": 8,
+          "rows": 10,
+          "r_rows": 0.875,
+          "cost": 0.010255447,
+          "r_table_time_ms": 0.016511123,
+          "r_other_time_ms": 0.018072084,
+          "filtered": 100,
+          "r_total_filtered": 100,
+          "attached_condition": "trigcond(a.bucket = '2026-10-01 00:00:00' + interval s.seq * 15 minute)",
+          "r_filtered": 100,
+          "materialized": {
+            "query_block": {
+              "select_id": 2,
+              "cost": 0.366739848,
+              "r_loops": 1,
+              "r_total_time_ms": 0.396475645,
+              "filesort": {
+                "sort_key": "from_unixtime(floor(unix_timestamp(api_logs.created_at) / 900) * 900)",
+                "r_loops": 1,
+                "r_total_time_ms": 0.004308368,
+                "r_used_priority_queue": false,
+                "r_output_rows": 7,
+                "r_buffer_size": "360",
+                "r_sort_mode": "sort_key,rowid",
+                "temporary_table": {
+                  "nested_loop": [
+                    {
+                      "table": {
+                        "table_name": "api_logs",
+                        "access_type": "ALL",
+                        "possible_keys": [
+                          "idx_api_logs_created"
+                        ],
+                        "loops": 1,
+                        "r_loops": 1,
+                        "rows": 435,
+                        "r_rows": 435,
+                        "cost": 0.0834694,
+                        "r_table_time_ms": 0.081127115,
+                        "r_other_time_ms": 0.282267201,
+                        "r_engine_stats": {
+                          "pages_accessed": 4
+                        },
+                        "filtered": 100,
+                        "r_total_filtered": 100,
+                        "attached_condition": "api_logs.created_at >= '2026-10-01 00:00:00' and api_logs.created_at < '2026-10-01 02:00:00'",
+                        "r_filtered": 100
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

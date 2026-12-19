@@ -1,0 +1,6 @@
+QUERY PLAN
+|--SCAN l
+|--SEARCH g USING INDEX sqlite_autoindex_ledger_gateway_1 (order_ref=?) LEFT-JOIN
+|--RIGHT-JOIN ledger_gateway
+|  `--SCAN g
+`--USE TEMP B-TREE FOR ORDER BY

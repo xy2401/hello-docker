@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "id": "elasticsearch-samples",
+  "title": "Elasticsearch 9.1 JSON DSL 检索聚合与 Profile 剖析示例",
+  "description": "覆盖 bool.filter 免算分过滤与 search_after 确定性游标深分页、date_histogram 空桶补零与 cardinality (HLL++) 近似去重、range 自定义价格分档、terms 嵌套 top_hits 分组 Top-N、collapse 顶层字段折叠去重、nested 嵌套对象同元素匹配、flattened 动态键值防映射爆炸以及 wildcard 3-gram 子串叠加 match BM25 全文检索的实测结果与 profile: true 分片 Lucene 耗时剖析。",
+  "runtime": "elasticsearch",
+  "language": "json",
+  "outputFormat": "json",
+  "engineUrl": "https://github.com/xy2401/hello-docker/tree/main/compose/elasticsearch-samples",
+  "compose": "compose.yaml",
+  "importScript": "scripts/seed.sh",
+  "runScript": "scripts/run.sh",
+  "summary": "output/summary.json",
+  "defaultExampleId": "01-bool-filter-search-after",
+  "files": [
+    {
+      "id": "01-bool-filter-search-after",
+      "title": "bool.filter 免算分精确过滤与 search_after 游标深分页",
+      "category": "筛选与分页",
+      "operation": "bool.filter · search_after",
+      "namespace": "POST /catalog_orders/_search",
+      "input": "input/01-bool-filter-search-after.json",
+      "output": "output/01-bool-filter-search-after.json",
+      "notes": [
+        "Elasticsearch 默认限制 from + size <= 10,000（max_result_window）；深分页标准做法是使用确定性复合排序键配合 search_after（生产结合 PIT 快照固定视图）。",
+        "精确状态与区间条件放入 bool.filter 可完全跳过 BM25 算分并复用 Bitset 过滤器缓存。"
+      ]
+    },
+    {
+      "id": "02-date-histogram-hll",
+      "title": "date_histogram 空桶补零、条件子桶与 cardinality (HLL++) 去重",
+      "category": "聚合与分桶",
+      "operation": "date_histogram · cardinality",
+      "namespace": "POST /catalog_orders/_search",
+      "input": "input/02-date-histogram-hll.json",
+      "output": "output/02-date-histogram-hll.json",
+      "notes": [
+        "date_histogram 默认 min_doc_count 为 0，配合 extended_bounds 自动补齐 00:45 空白区间为 0；内嵌 filter 子聚合统计异常单并用 cardinality (HyperLogLog++) 估算独立客户数。"
+      ]
+    },
+    {
+      "id": "03-numeric-range-histogram",
+      "title": "range 数值自定义区间分档与桶内均值指标",
+      "category": "聚合与分桶",
+      "operation": "aggs · range · avg",
+      "namespace": "POST /catalog_orders/_search",
+      "input": "input/03-numeric-range-histogram.json",
+      "output": "output/03-numeric-range-histogram.json",
+      "notes": [
+        "使用左闭右开 [from, to) 自定义金额档位并计算各档位客单价均值。"
+      ]
+    },
+    {
+      "id": "04-terms-top-hits",
+      "title": "terms 品类分桶嵌套 top_hits 实现分组 Top-N",
+      "category": "关联与窗口",
+      "operation": "terms · top_hits",
+      "namespace": "POST /catalog_orders/_search",
+      "input": "input/04-terms-top-hits.json",
+      "output": "output/04-terms-top-hits.json",
+      "notes": [
+        "Elasticsearch 无 SQL 窗口函数 ROW_NUMBER()；通过 terms 分桶内嵌 top_hits (size: 2) 一次取回每个品类客单价最高的前 2 条订单摘要。"
+      ]
+    },
+    {
+      "id": "05-field-collapse-top1",
+      "title": "collapse 字段折叠实现顶层每组去重 Top-1",
+      "category": "关联与窗口",
+      "operation": "collapse · sort",
+      "namespace": "POST /catalog_orders/_search",
+      "input": "input/05-field-collapse-top1.json",
+      "output": "output/05-field-collapse-top1.json",
+      "notes": [
+        "若只需在顶层搜索结果中按单字段去重取每组第 1 名，使用 collapse 比 terms + top_hits 更轻量且直接支持顶层分页。"
+      ]
+    },
+    {
+      "id": "06-nested-same-element",
+      "title": "nested 独立隐藏子文档查询防数组扁平化跨元素错配",
+      "category": "JSON 与检索",
+      "operation": "nested · inner_hits",
+      "namespace": "POST /catalog_orders/_search",
+      "input": "input/06-nested-same-element.json",
+      "output": "output/06-nested-same-element.json",
+      "notes": [
+        "普通对象数组会被 Lucene 扁平化为平行多值字段导致跨元素误命中；映射为 type: nested 并使用 nested 查询 + inner_hits 可精准命中同一条评价既为 5 星又已验真的订单（自动排除 ORD-0004 假阳性样本）。"
+      ]
+    },
+    {
+      "id": "07-flattened-dynamic-labels",
+      "title": "flattened 动态键值标签检索防 Mapping 字段爆炸",
+      "category": "JSON 与检索",
+      "operation": "flattened · bool.filter",
+      "namespace": "POST /catalog_orders/_search",
+      "input": "input/07-flattened-dynamic-labels.json",
+      "output": "output/07-flattened-dynamic-labels.json",
+      "notes": [
+        "将不可控的用户自定义标签对象映射为 type: flattened，所有子属性共享单一倒排表，既支持点号路径精确过滤又彻底避免索引千级字段膨胀。"
+      ]
+    },
+    {
+      "id": "08-wildcard-and-bm25",
+      "title": "wildcard 3-gram 前导通配叠加 match BM25 全文检索",
+      "category": "JSON 与检索",
+      "operation": "wildcard · match (BM25)",
+      "namespace": "POST /catalog_orders/_search",
+      "input": "input/08-wildcard-and-bm25.json",
+      "output": "output/08-wildcard-and-bm25.json",
+      "notes": [
+        "trace_path 映射为专用 wildcard 字段类型（底层 3-gram + 二值 doc values），让 *checkout/retry* 前导通配过滤避免传统 keyword 全词典枚举，再叠加 summary 字段 BM25 相关性排序。"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "category": "数据安全治理",
+    "sku": "SKU-SEC-01",
+    "product_name": "TDE 透明数据加密网关",
+    "revenue_cents": 1190000,
+    "rn": 1
+  },
+  {
+    "category": "数据安全治理",
+    "sku": "SKU-SEC-02",
+    "product_name": "Always Encrypted 密钥代理",
+    "revenue_cents": 940000,
+    "rn": 2
+  },
+  {
+    "category": "核心数据库组件",
+    "sku": "SKU-ENT-01",
+    "product_name": "Always On 高可用套件",
+    "revenue_cents": 1650000,
+    "rn": 1
+  },
+  {
+    "category": "核心数据库组件",
+    "sku": "SKU-ENT-02",
+    "product_name": "Columnstore 列存加速包",
+    "revenue_cents": 1320000,
+    "rn": 2
+  }
+]

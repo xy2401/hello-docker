@@ -1,0 +1,50 @@
+[
+  {
+    "id": 8,
+    "status": "PAID",
+    "shipped_at": "2026-10-01 00:16:00",
+    "total_cents": 45768,
+    "sql_in_tuple_with_null": null,
+    "duckdb_in_list_with_null": false
+  },
+  {
+    "id": 5,
+    "status": "PAID",
+    "shipped_at": "2026-10-01 00:13:45",
+    "total_cents": 29355,
+    "sql_in_tuple_with_null": null,
+    "duckdb_in_list_with_null": false
+  },
+  {
+    "id": 4,
+    "status": "PAID",
+    "shipped_at": "2026-10-01 00:13:00",
+    "total_cents": 23884,
+    "sql_in_tuple_with_null": null,
+    "duckdb_in_list_with_null": false
+  },
+  {
+    "id": 2,
+    "status": "PAID",
+    "shipped_at": "2026-10-01 00:11:30",
+    "total_cents": 12942,
+    "sql_in_tuple_with_null": null,
+    "duckdb_in_list_with_null": false
+  },
+  {
+    "id": 1,
+    "status": "PAID",
+    "shipped_at": "2026-10-01 00:10:45",
+    "total_cents": 7471,
+    "sql_in_tuple_with_null": null,
+    "duckdb_in_list_with_null": false
+  },
+  {
+    "id": 9,
+    "status": "PAID",
+    "shipped_at": null,
+    "total_cents": 51239,
+    "sql_in_tuple_with_null": null,
+    "duckdb_in_list_with_null": false
+  }
+]

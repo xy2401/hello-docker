@@ -1,0 +1,90 @@
+{
+  "took_ms": 2,
+  "lucene_shard_time_ms": 0.244,
+  "total_hits": 16,
+  "shards": [
+    {
+      "id": "[kAgF532kSgW0YFOxZ4hq8w][catalog_orders][0]",
+      "searches": [
+        {
+          "query": [
+            {
+              "type": "ConstantScoreQuery",
+              "description": "ConstantScore(FieldExistsQuery [field=_primary_term])",
+              "time_in_nanos": 38699,
+              "breakdown": {
+                "set_min_competitive_score_count": 0,
+                "match_count": 0,
+                "shallow_advance_count": 0,
+                "set_min_competitive_score": 0,
+                "next_doc": 12302,
+                "match": 0,
+                "next_doc_count": 17,
+                "score_count": 0,
+                "compute_max_score_count": 0,
+                "compute_max_score": 0,
+                "advance": 0,
+                "advance_count": 0,
+                "score": 0,
+                "count_weight_count": 1,
+                "build_scorer_count": 2,
+                "create_weight": 5070,
+                "shallow_advance": 0,
+                "count_weight": 10466,
+                "create_weight_count": 1,
+                "build_scorer": 10861
+              },
+              "children": [
+                {
+                  "type": "FieldExistsQuery",
+                  "description": "FieldExistsQuery [field=_primary_term]",
+                  "time_in_nanos": 30733
+                }
+              ]
+            }
+          ],
+          "collector": [
+            {
+              "name": "QueryPhaseCollector",
+              "reason": "search_query_phase",
+              "time_in_nanos": 214957,
+              "children": [
+                {
+                  "name": "PartialHitCountCollector",
+                  "reason": "search_count",
+                  "time_in_nanos": 23137
+                },
+                {
+                  "name": "AggregatorCollector: [price_tiers]",
+                  "reason": "aggregation",
+                  "time_in_nanos": 178053
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "aggregations": [
+        {
+          "type": "RangeAggregator.NoOverlap",
+          "description": "price_tiers",
+          "time_in_nanos": 204990,
+          "breakdown": {
+            "reduce": 0,
+            "build_aggregation_count": 1,
+            "post_collection": 714,
+            "initialize_count": 1,
+            "reduce_count": 0,
+            "collect_count": 16,
+            "post_collection_count": 1,
+            "build_leaf_collector": 69798,
+            "build_aggregation": 26720,
+            "build_leaf_collector_count": 1,
+            "initialize": 8476,
+            "collect": 99282
+          }
+        }
+      ]
+    }
+  ]
+}

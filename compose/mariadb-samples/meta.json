@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "id": "mariadb-samples",
+  "title": "MariaDB 11.8 常用查询与 ANALYZE 执行计划示例",
+  "description": "覆盖 <=> 空值安全与游标深分页、FETCH FIRST ... WITH TIES 并列保留、内置 seq 序列引擎免递归空桶补零、窗口分组 Top-N、锚点扩宽递归 CTE、JSON_VALUE 虚拟列索引、JSON_TABLE 数组展开及 INSERT ... ON DUPLICATE KEY UPDATE ... RETURNING 的实测结果与 ANALYZE FORMAT=JSON 执行计划。",
+  "runtime": "mariadb",
+  "outputFormat": "json",
+  "engineUrl": "https://github.com/xy2401/hello-docker/tree/main/compose/mariadb-samples",
+  "compose": "compose.yaml",
+  "importScript": "scripts/seed.sh",
+  "runScript": "scripts/run.sh",
+  "summary": "output/summary.json",
+  "defaultExampleId": "01-null-safe-keyset",
+  "files": [
+    {
+      "id": "01-null-safe-keyset",
+      "title": "空值安全比较 <=> 与复合索引游标深分页",
+      "category": "筛选与分页",
+      "operation": "SELECT · Keyset",
+      "namespace": "shop_lab.orders",
+      "input": "input/01-null-safe-keyset.sql",
+      "output": "output/01-null-safe-keyset.sql.json",
+      "notes": [
+        "使用 <=> 匹配 coupon_code 为 NULL 的订单，并配合复合索引 (status, created_at DESC, id DESC) 执行行值游标翻页。",
+        "在执行计划标签页可查看 MariaDB 官方标准 ANALYZE FORMAT=JSON 采集的 r_rows、r_filtered 与 r_total_time_ms。"
+      ]
+    },
+    {
+      "id": "02-fetch-with-ties",
+      "title": "FETCH FIRST ... WITH TIES 保留并列边界名次",
+      "category": "筛选与分页",
+      "operation": "FETCH · WITH TIES",
+      "namespace": "shop_lab.leaderboard",
+      "input": "input/02-fetch-with-ties.sql",
+      "output": "output/02-fetch-with-ties.sql.json",
+      "notes": [
+        "MariaDB 10.6+ 支持 SQL 标准 OFFSET ... FETCH FIRST N ROWS WITH TIES；当第 4 名存在同分并列玩家时自动一并返回，避免生硬截断。"
+      ]
+    },
+    {
+      "id": "03-seq-engine-gapfill",
+      "title": "seq 虚拟序列引擎免递归 15 分钟空桶补零",
+      "category": "聚合与分桶",
+      "operation": "seq_0_to_7 · GROUP BY",
+      "namespace": "shop_lab.api_logs",
+      "input": "input/03-seq-engine-gapfill.sql",
+      "output": "output/03-seq-engine-gapfill.sql.json",
+      "notes": [
+        "利用 MariaDB 内置的轻量虚拟序列表 seq_0_to_7 直接生成连续 15 分钟时间刻度并左连接业务聚合，无需编写递归 CTE。"
+      ]
+    },
+    {
+      "id": "04-window-topn",
+      "title": "ROW_NUMBER 窗口函数分组 Top-N",
+      "category": "关联与窗口",
+      "operation": "ROW_NUMBER() OVER",
+      "namespace": "shop_lab.product_sales",
+      "input": "input/04-window-topn.sql",
+      "output": "output/04-window-topn.sql.json",
+      "notes": [
+        "通过派生表过滤 ROW_NUMBER() OVER (PARTITION BY category ORDER BY revenue_cents DESC, sku ASC) <= 2 获取各品类畅销前 2 名。"
+      ]
+    },
+    {
+      "id": "05-recursive-cte-cast",
+      "title": "递归 CTE 锚点 CAST 扩宽与防环层级遍历",
+      "category": "关联与窗口",
+      "operation": "WITH RECURSIVE",
+      "namespace": "shop_lab.categories",
+      "input": "input/05-recursive-cte-cast.sql",
+      "output": "output/05-recursive-cte-cast.sql.json",
+      "notes": [
+        "在锚点查询中显式 CAST(CONCAT(...) AS CHAR(256)) 预留路径字符串宽度，并用 LOCATE 阻断测试数据中的脏环引用。"
+      ]
+    },
+    {
+      "id": "06-json-virtual-col-index",
+      "title": "JSON_VALUE 虚拟生成列命中 B+Tree 索引",
+      "category": "JSON 与检索",
+      "operation": "JSON_VALUE · VIRTUAL",
+      "namespace": "shop_lab.orders",
+      "input": "input/06-json-virtual-col-index.sql",
+      "output": "output/06-json-virtual-col-index.sql.json",
+      "notes": [
+        "MariaDB 的 JSON 为 LONGTEXT 验证别名且不支持 -> 语法；通过 JSON_VALUE 虚拟生成列建立普通 B+Tree 索引即可高效过滤高频 JSON 属性。"
+      ]
+    },
+    {
+      "id": "07-json-table-unnest",
+      "title": "LEFT JOIN JSON_TABLE 展开 JSON 明细数组",
+      "category": "JSON 与检索",
+      "operation": "JSON_TABLE",
+      "namespace": "shop_lab.orders",
+      "input": "input/07-json-table-unnest.sql",
+      "output": "output/07-json-table-unnest.sql.json",
+      "notes": [
+        "使用 MariaDB 10.6+ 支持的 LEFT JOIN JSON_TABLE(...) ON TRUE 将订单 JSON 明细映射为关系行，同时保留空数组订单父行。"
+      ]
+    },
+    {
+      "id": "08-upsert-returning",
+      "title": "幂等 Upsert 直接附带 RETURNING 返回最新行",
+      "category": "幂等写入",
+      "operation": "ON DUPLICATE KEY · RETURNING",
+      "namespace": "shop_lab.api_quotas（事务回滚隔离）",
+      "mode": "rollback-dml",
+      "input": "input/08-upsert-returning.sql",
+      "output": "output/08-upsert-returning.sql.json",
+      "notes": [
+        "演示 MariaDB 相比 MySQL 8.4 的重要语法优势：INSERT ... ON DUPLICATE KEY UPDATE 支持直接在末尾附加 RETURNING 原子取回更新后的行。",
+        "采集脚本在 START TRANSACTION ... ROLLBACK 中隔离执行，原始配额种子保持不变。"
+      ]
+    }
+  ]
+}

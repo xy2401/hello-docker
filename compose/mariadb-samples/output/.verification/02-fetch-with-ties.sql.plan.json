@@ -1,0 +1,34 @@
+{
+  "query_optimization": {
+    "r_total_time_ms": 0.028841575
+  },
+  "query_block": {
+    "select_id": 1,
+    "cost": 0.0119958,
+    "r_loops": 1,
+    "r_total_time_ms": 0.019701659,
+    "nested_loop": [
+      {
+        "table": {
+          "table_name": "leaderboard",
+          "access_type": "index",
+          "key": "idx_leaderboard_score",
+          "key_length": "8",
+          "loops": 1,
+          "r_loops": 1,
+          "rows": 7,
+          "r_rows": 7,
+          "cost": 0.0119958,
+          "r_table_time_ms": 0.011837768,
+          "r_other_time_ms": 0.004609506,
+          "r_engine_stats": {
+            "pages_accessed": 8
+          },
+          "filtered": 100,
+          "r_total_filtered": 100,
+          "r_filtered": 100
+        }
+      }
+    ]
+  }
+}

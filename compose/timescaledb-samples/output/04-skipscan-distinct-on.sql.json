@@ -1,0 +1,44 @@
+[
+    {
+        "power_w": 403.00,
+        "device_id": "dev-01",
+        "latest_ts": "2026-10-04T23:55:00+00:00",
+        "status_code": 200,
+        "temperature_c": 24.65
+    },
+    {
+        "power_w": 418.00,
+        "device_id": "dev-02",
+        "latest_ts": "2026-10-04T23:55:00+00:00",
+        "status_code": 200,
+        "temperature_c": 25.05
+    },
+    {
+        "power_w": 433.00,
+        "device_id": "dev-03",
+        "latest_ts": "2026-10-04T23:55:00+00:00",
+        "status_code": 200,
+        "temperature_c": 25.45
+    },
+    {
+        "power_w": 448.00,
+        "device_id": "dev-04",
+        "latest_ts": "2026-10-04T23:55:00+00:00",
+        "status_code": 200,
+        "temperature_c": 25.85
+    },
+    {
+        "power_w": 463.00,
+        "device_id": "dev-05",
+        "latest_ts": "2026-10-04T23:55:00+00:00",
+        "status_code": 200,
+        "temperature_c": 26.25
+    },
+    {
+        "power_w": 478.00,
+        "device_id": "dev-06",
+        "latest_ts": "2026-10-04T23:55:00+00:00",
+        "status_code": 200,
+        "temperature_c": 26.65
+    }
+]

@@ -1,0 +1,15 @@
+Custom Scan (ModifyHypertable)  (cost=0.00..0.03 rows=2 width=104) (actual time=1.725..1.759 rows=2 loops=1)
+  Buffers: shared hit=350
+  ->  Insert on sensor_metrics  (cost=0.00..0.03 rows=2 width=104) (actual time=1.725..1.759 rows=2 loops=1)
+        Conflict Resolution: UPDATE
+        Conflict Arbiter Indexes: sensor_metrics_pkey
+        Tuples Inserted: 1
+        Conflicting Tuples: 1
+        Buffers: shared hit=350
+        ->  Custom Scan (ChunkDispatch)  (cost=0.00..0.03 rows=2 width=104) (actual time=1.600..1.604 rows=2 loops=1)
+              Buffers: shared hit=312
+              ->  Values Scan on "*VALUES*"  (cost=0.00..0.03 rows=2 width=104) (actual time=0.002..0.005 rows=2 loops=1)
+Planning:
+  Buffers: shared hit=440
+Planning Time: 2.126 ms
+Execution Time: 1.806 ms

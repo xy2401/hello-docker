@@ -1,0 +1,70 @@
+[
+  {
+    "_id": "ORD-0002",
+    "order_id": "ORD-0002",
+    "category": "database",
+    "title": "Transactional Outbox Engine",
+    "price": 620,
+    "matched_reviews": [
+      {
+        "reviewer": "u-102",
+        "rating": 5,
+        "verified": true
+      }
+    ],
+    "_sort": [
+      "ORD-0002"
+    ]
+  },
+  {
+    "_id": "ORD-0006",
+    "order_id": "ORD-0006",
+    "category": "observability",
+    "title": "OpenTelemetry Trace Sampler",
+    "price": 340,
+    "matched_reviews": [
+      {
+        "reviewer": "u-107",
+        "rating": 5,
+        "verified": true
+      }
+    ],
+    "_sort": [
+      "ORD-0006"
+    ]
+  },
+  {
+    "_id": "ORD-0008",
+    "order_id": "ORD-0008",
+    "category": "database",
+    "title": "Columnar Vector Executor",
+    "price": 890,
+    "matched_reviews": [
+      {
+        "reviewer": "u-108",
+        "rating": 5,
+        "verified": true
+      }
+    ],
+    "_sort": [
+      "ORD-0008"
+    ]
+  },
+  {
+    "_id": "ORD-0012",
+    "order_id": "ORD-0012",
+    "category": "database",
+    "title": "Saga Compensation Coordinator",
+    "price": 510,
+    "matched_reviews": [
+      {
+        "reviewer": "u-111",
+        "rating": 5,
+        "verified": true
+      }
+    ],
+    "_sort": [
+      "ORD-0012"
+    ]
+  }
+]

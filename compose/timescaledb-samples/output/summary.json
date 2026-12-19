@@ -1,0 +1,332 @@
+{
+    "cases": [
+        {
+            "id": "01-hypertable-chunk-pruning",
+            "input": "01-hypertable-chunk-pruning.sql",
+            "output": "01-hypertable-chunk-pruning.sql.json",
+            "status": "passed",
+            "execution": {
+                "metrics": [
+                    {
+                        "unit": "rows",
+                        "label": "返回行数",
+                        "value": 6
+                    },
+                    {
+                        "unit": "chunks",
+                        "label": "命中 Chunk",
+                        "value": 1
+                    },
+                    {
+                        "unit": "blocks",
+                        "label": "Shared Hit",
+                        "value": 8
+                    },
+                    {
+                        "unit": "ms",
+                        "label": "规划耗时",
+                        "value": 3.808
+                    }
+                ],
+                "summary": "Limit ← Index Scan (_hyper_1_3_chunk_idx_metrics_ts_device_desc) ← Index Scan (_hyper_1_3_chunk_idx_metrics_ts_device_desc) · 扫描 Chunk 1 个",
+                "durationMs": 0.081
+            },
+            "planFormat": "text",
+            "planOutput": ".verification/01-hypertable-chunk-pruning.sql.plan.txt",
+            "planSha256": "948df7ec39e6a325f60396bc2998f10ae23655c3f8d8e0e526aaa8885b3deff8",
+            "inputSha256": "553216f05dbff09141d91e9ece820954bfac05910092af9e9d369b1ac91150bf",
+            "outputSha256": "b006969d423eb35826764a6397f7e8fdb1036c183376f8979464e186bf1fcab8"
+        },
+        {
+            "id": "02-time-bucket-filter",
+            "input": "02-time-bucket-filter.sql",
+            "output": "02-time-bucket-filter.sql.json",
+            "status": "passed",
+            "execution": {
+                "metrics": [
+                    {
+                        "unit": "rows",
+                        "label": "返回行数",
+                        "value": 6
+                    },
+                    {
+                        "unit": "chunks",
+                        "label": "命中 Chunk",
+                        "value": 1
+                    },
+                    {
+                        "unit": "blocks",
+                        "label": "Shared Hit",
+                        "value": 198
+                    },
+                    {
+                        "unit": "ms",
+                        "label": "规划耗时",
+                        "value": 3.384
+                    }
+                ],
+                "summary": "Aggregate ← Result ← Result ← Index Scan (_hyper_1_3_chunk_sensor_metrics_ts_idx) · 扫描 Chunk 1 个",
+                "durationMs": 0.174
+            },
+            "planFormat": "text",
+            "planOutput": ".verification/02-time-bucket-filter.sql.plan.txt",
+            "planSha256": "6f8a237053fe0986e021df1c73835ec0211e5e4f43be7e9e8073ee7d5b9a79f3",
+            "inputSha256": "e9164a16e30451ab97d537c7e83d8ecd3ff8321ca2350cb49be2877d780efa0f",
+            "outputSha256": "7090a2ebadc734a2e0ac2372ecf6a7025359c0db3a4115a5864ea9403e137e6f"
+        },
+        {
+            "id": "03-time-bucket-gapfill-locf",
+            "input": "03-time-bucket-gapfill-locf.sql",
+            "output": "03-time-bucket-gapfill-locf.sql.json",
+            "status": "passed",
+            "execution": {
+                "metrics": [
+                    {
+                        "unit": "rows",
+                        "label": "返回行数",
+                        "value": 6
+                    },
+                    {
+                        "unit": "chunks",
+                        "label": "命中 Chunk",
+                        "value": 1
+                    },
+                    {
+                        "unit": "blocks",
+                        "label": "Shared Hit",
+                        "value": 7
+                    },
+                    {
+                        "unit": "ms",
+                        "label": "规划耗时",
+                        "value": 3.753
+                    }
+                ],
+                "summary": "CTE Scan ← Custom Scan (GapFill) ← Custom Scan (GapFill) ← Aggregate · 扫描 Chunk 1 个",
+                "durationMs": 0.158
+            },
+            "planFormat": "text",
+            "planOutput": ".verification/03-time-bucket-gapfill-locf.sql.plan.txt",
+            "planSha256": "50db6ac8a9df70b0063edcab1eb874f5b298481d10d3a950185e9c3c9160b48f",
+            "inputSha256": "3b0bf368c4507abf7bc5006254512e772a90706b086ea59734df9a2da82e1a18",
+            "outputSha256": "2c1b4cc2098f14a55025fd05883420caabf9719df615e3bc944b1cd1235adcb9"
+        },
+        {
+            "id": "04-skipscan-distinct-on",
+            "input": "04-skipscan-distinct-on.sql",
+            "output": "04-skipscan-distinct-on.sql.json",
+            "status": "passed",
+            "execution": {
+                "metrics": [
+                    {
+                        "unit": "rows",
+                        "label": "返回行数",
+                        "value": 6
+                    },
+                    {
+                        "unit": "chunks",
+                        "label": "命中 Chunk",
+                        "value": 4
+                    },
+                    {
+                        "unit": "blocks",
+                        "label": "Shared Hit",
+                        "value": 72
+                    },
+                    {
+                        "unit": "ms",
+                        "label": "规划耗时",
+                        "value": 4.071
+                    }
+                ],
+                "summary": "Limit ← Unique ← Unique ← Merge Append · 扫描 Chunk 4 个",
+                "durationMs": 0.316
+            },
+            "planFormat": "text",
+            "planOutput": ".verification/04-skipscan-distinct-on.sql.plan.txt",
+            "planSha256": "fb2580a13021cfcaa99de6a03f98e5bfc6abc3c9fc452cfe5b13c826a8ff1632",
+            "inputSha256": "007864d42eb2c9ddfb910c1694ca3560e46f2ae418c37e62e25c94361eea39df",
+            "outputSha256": "19b94dd0c1c3efea27655034f63a75530ccf56885f0741e5850899733302a1c8"
+        },
+        {
+            "id": "05-window-moving-average",
+            "input": "05-window-moving-average.sql",
+            "output": "05-window-moving-average.sql.json",
+            "status": "passed",
+            "execution": {
+                "metrics": [
+                    {
+                        "unit": "rows",
+                        "label": "返回行数",
+                        "value": 6
+                    },
+                    {
+                        "unit": "chunks",
+                        "label": "命中 Chunk",
+                        "value": 1
+                    },
+                    {
+                        "unit": "blocks",
+                        "label": "Shared Hit",
+                        "value": 4
+                    },
+                    {
+                        "unit": "ms",
+                        "label": "规划耗时",
+                        "value": 3.925
+                    }
+                ],
+                "summary": "WindowAgg ← WindowAgg ← WindowAgg ← Index Scan (_hyper_1_3_chunk_idx_metrics_device_ts_desc) · 扫描 Chunk 1 个",
+                "durationMs": 0.129
+            },
+            "planFormat": "text",
+            "planOutput": ".verification/05-window-moving-average.sql.plan.txt",
+            "planSha256": "8daa768ad0df0cde745434d6ee566d1b34305ad409e048655c91bb6136647f30",
+            "inputSha256": "1da2aadee84b002cdf679ae3a0af2e6ae5d29aa715f469694c0544df030af447",
+            "outputSha256": "96e1fdb7b7a5d455ee5e2ec67359ce311eb01f66f2bc74ec3f134b87e4008184"
+        },
+        {
+            "id": "06-lateral-device-alerts",
+            "input": "06-lateral-device-alerts.sql",
+            "output": "06-lateral-device-alerts.sql.json",
+            "status": "passed",
+            "execution": {
+                "metrics": [
+                    {
+                        "unit": "rows",
+                        "label": "返回行数",
+                        "value": 5
+                    },
+                    {
+                        "unit": "chunks",
+                        "label": "命中 Chunk",
+                        "value": 3
+                    },
+                    {
+                        "unit": "blocks",
+                        "label": "Shared Hit",
+                        "value": 16
+                    },
+                    {
+                        "unit": "ms",
+                        "label": "规划耗时",
+                        "value": 4.306
+                    }
+                ],
+                "summary": "Sort ← Nested Loop ← Nested Loop ← Seq Scan · 扫描 Chunk 3 个",
+                "durationMs": 0.233
+            },
+            "planFormat": "text",
+            "planOutput": ".verification/06-lateral-device-alerts.sql.plan.txt",
+            "planSha256": "6a2a072c9dffc6d37f845c2fa7b5cfc0caa3eb1b014ec631b0dd1ed524b5c3cb",
+            "inputSha256": "f7065e2de36f1c74da1cfe46029290981363e1a94771267503dbf03ef754f83a",
+            "outputSha256": "26eb453097063e5fca3309b760c3ed3ec63496a72bd5887c89e8605a6b8fc7f9"
+        },
+        {
+            "id": "07-jsonb-tag-filtering",
+            "input": "07-jsonb-tag-filtering.sql",
+            "output": "07-jsonb-tag-filtering.sql.json",
+            "status": "passed",
+            "execution": {
+                "metrics": [
+                    {
+                        "unit": "rows",
+                        "label": "返回行数",
+                        "value": 6
+                    },
+                    {
+                        "unit": "chunks",
+                        "label": "命中 Chunk",
+                        "value": 1
+                    },
+                    {
+                        "unit": "blocks",
+                        "label": "Shared Hit",
+                        "value": 45
+                    },
+                    {
+                        "unit": "ms",
+                        "label": "规划耗时",
+                        "value": 4.284
+                    }
+                ],
+                "summary": "Limit ← Incremental Sort ← Incremental Sort ← Result · 扫描 Chunk 1 个",
+                "durationMs": 0.332
+            },
+            "planFormat": "text",
+            "planOutput": ".verification/07-jsonb-tag-filtering.sql.plan.txt",
+            "planSha256": "fd05bdfbdc66b0e21a816363ded36864b839f75ba8282efe40cedb778ef04132",
+            "inputSha256": "1195272105745379f2abe4e72b626e3028c545401aa609c091d4c6e8c578bb24",
+            "outputSha256": "be72116cf62683fd491f2ace4481f250ba3ca8ab7eed527610016c1556b51b3e"
+        },
+        {
+            "id": "08-hypertable-upsert-returning",
+            "input": "08-hypertable-upsert-returning.sql",
+            "output": "08-hypertable-upsert-returning.sql.json",
+            "status": "passed",
+            "execution": {
+                "metrics": [
+                    {
+                        "unit": "rows",
+                        "label": "返回行数",
+                        "value": 2
+                    },
+                    {
+                        "unit": "chunks",
+                        "label": "命中 Chunk",
+                        "value": 0
+                    },
+                    {
+                        "unit": "blocks",
+                        "label": "Shared Hit",
+                        "value": 350
+                    },
+                    {
+                        "unit": "ms",
+                        "label": "规划耗时",
+                        "value": 1.572
+                    }
+                ],
+                "summary": "Custom Scan (ModifyHypertable) ← ModifyTable ← ModifyTable ← Custom Scan (ChunkDispatch) · 扫描 Chunk 0 个",
+                "durationMs": 1.467
+            },
+            "planFormat": "text",
+            "planOutput": ".verification/08-hypertable-upsert-returning.sql.plan.txt",
+            "planSha256": "0b3f996b5fe6e2cdce7b3607f4abc52f347826ad2b58906316ada3f625fd9c7d",
+            "inputSha256": "a8f02012b1e4832ab1acf409edfbc5980eeadc5cf235f665859e65d5f7e9b77c",
+            "outputSha256": "6a4dc606dce998a4e0716bb621313227d0fb506a33746a297dc9238dd4c44fe5"
+        }
+    ],
+    "runId": "20261219T034949Z-109",
+    "counts": {
+        "failed": 0,
+        "passed": 8,
+        "not-run": 0,
+        "skipped": 0
+    },
+    "status": "completed",
+    "database": {
+        "after": {
+            "devices": 12,
+            "device_alerts": 6,
+            "sensor_metrics": 12666,
+            "hypertable_chunks": 4
+        },
+        "before": {
+            "devices": 12,
+            "device_alerts": 6,
+            "sensor_metrics": 12666,
+            "hypertable_chunks": 4
+        },
+        "engine": "TimescaleDB 2.21.0 (PostgreSQL 17.5) · psql 17.5",
+        "version": "2.21.0",
+        "pgVersion": "17.5",
+        "clientVersion": "17.5",
+        "sampleCountsUnchanged": true
+    },
+    "metaSha256": "e2c4e13a9a0c781ffd2cfb535376e59d445ab69ed9fabe8bff2c18254fb95a3d",
+    "seedSha256": "79b1cce35a0e2f5553c44840da7cb2fb43505054e336696cdc38454bcc0870cf",
+    "generatedAt": "2026-12-19T03:49:49Z",
+    "runnerSha256": "fc983ce97aa93f3dc6ab82c93ee1f70b1270f5debeba50a0f531ee8d6ec8ef83",
+    "schemaVersion": 1
+}

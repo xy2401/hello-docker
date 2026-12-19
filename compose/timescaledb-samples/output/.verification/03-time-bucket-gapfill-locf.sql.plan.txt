@@ -1,0 +1,21 @@
+CTE Scan on gapfilled  (cost=9.57..9.92 rows=14 width=80) (actual time=0.052..0.063 rows=6 loops=1)
+  Buffers: shared hit=7
+  CTE gapfilled
+    ->  Custom Scan (GapFill)  (cost=9.01..9.57 rows=14 width=0) (actual time=0.047..0.055 rows=6 loops=1)
+          Buffers: shared hit=7
+          ->  GroupAggregate  (cost=9.01..9.57 rows=14 width=0) (actual time=0.046..0.051 rows=4 loops=1)
+                Group Key: (time_bucket_gapfill('00:15:00'::interval, _hyper_1_3_chunk.ts, NULL::timestamp with time zone, NULL::timestamp with time zone))
+                Buffers: shared hit=7
+                ->  Sort  (cost=9.01..9.05 rows=14 width=19) (actual time=0.038..0.038 rows=12 loops=1)
+                      Sort Key: (time_bucket_gapfill('00:15:00'::interval, _hyper_1_3_chunk.ts, NULL::timestamp with time zone, NULL::timestamp with time zone))
+                      Sort Method: quicksort  Memory: 25kB
+                      Buffers: shared hit=7
+                      ->  Result  (cost=0.28..8.75 rows=14 width=19) (actual time=0.012..0.015 rows=12 loops=1)
+                            Buffers: shared hit=4
+                            ->  Index Scan using _hyper_1_3_chunk_idx_metrics_device_ts_desc on _hyper_1_3_chunk  (cost=0.28..8.57 rows=14 width=19) (actual time=0.011..0.013 rows=12 loops=1)
+                                  Index Cond: ((device_id = 'dev-01'::text) AND (ts >= '2026-10-03 00:45:00+00'::timestamp with time zone) AND (ts < '2026-10-03 02:15:00+00'::timestamp with time zone))
+                                  Buffers: shared hit=4
+Planning:
+  Buffers: shared hit=923
+Planning Time: 3.824 ms
+Execution Time: 0.152 ms

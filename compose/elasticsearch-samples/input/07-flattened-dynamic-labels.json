@@ -1,0 +1,15 @@
+{
+  "size": 5,
+  "_source": ["order_id", "title", "labels", "price"],
+  "query": {
+    "bool": {
+      "filter": [
+        { "term": { "labels.env": "prod" } },
+        { "term": { "labels.tenant_tier": "enterprise" } }
+      ]
+    }
+  },
+  "sort": [
+    { "order_id": "asc" }
+  ]
+}

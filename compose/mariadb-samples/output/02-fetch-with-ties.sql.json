@@ -1,0 +1,32 @@
+[
+  {
+    "player_id": 101,
+    "nickname": "Aurora",
+    "score": 980
+  },
+  {
+    "player_id": 102,
+    "nickname": "Borealis",
+    "score": 950
+  },
+  {
+    "player_id": 103,
+    "nickname": "Cygnus",
+    "score": 910
+  },
+  {
+    "player_id": 104,
+    "nickname": "Draco",
+    "score": 880
+  },
+  {
+    "player_id": 105,
+    "nickname": "Eclipse",
+    "score": 880
+  },
+  {
+    "player_id": 106,
+    "nickname": "Falcon",
+    "score": 880
+  }
+]

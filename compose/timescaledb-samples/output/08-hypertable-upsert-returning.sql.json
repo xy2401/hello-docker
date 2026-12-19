@@ -1,0 +1,25 @@
+[
+    {
+        "ts": "2026-10-04T23:55:00+00:00",
+        "tags": {
+            "rack": "R-01",
+            "zone": "cold-aisle",
+            "firmware": "v2.4.1",
+            "replayed": true
+        },
+        "power_w": 412.50,
+        "device_id": "dev-01",
+        "temperature_c": 24.80
+    },
+    {
+        "ts": "2026-10-04T23:58:00+00:00",
+        "tags": {
+            "zone": "cold-aisle",
+            "firmware": "v2.4.1",
+            "late_arrival": true
+        },
+        "power_w": 418.00,
+        "device_id": "dev-01",
+        "temperature_c": 25.10
+    }
+]

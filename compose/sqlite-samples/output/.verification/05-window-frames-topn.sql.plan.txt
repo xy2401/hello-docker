@@ -1,0 +1,9 @@
+QUERY PLAN
+|--CO-ROUTINE (subquery-1)
+|  |--CO-ROUTINE (subquery-3)
+|  |  |--CO-ROUTINE (subquery-4)
+|  |  |  `--SCAN product_sales USING INDEX idx_sales_cat
+|  |  `--SCAN (subquery-4)
+|  `--SCAN (subquery-3)
+|--SCAN (subquery-1)
+`--USE TEMP B-TREE FOR ORDER BY

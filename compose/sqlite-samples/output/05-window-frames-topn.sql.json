@@ -1,0 +1,34 @@
+[
+  {
+    "category": "嵌入式组件",
+    "sku": "SKU-EMB-01",
+    "product_name": "SQLite WAL 同步模块",
+    "revenue_cents": 640000,
+    "lowest_sku_in_category": "SKU-EMB-03",
+    "rn": 1
+  },
+  {
+    "category": "嵌入式组件",
+    "sku": "SKU-EMB-02",
+    "product_name": "FTS5 离线检索包",
+    "revenue_cents": 510000,
+    "lowest_sku_in_category": "SKU-EMB-03",
+    "rn": 2
+  },
+  {
+    "category": "边缘同步",
+    "sku": "SKU-SYN-01",
+    "product_name": "增量快照复制器",
+    "revenue_cents": 880000,
+    "lowest_sku_in_category": "SKU-SYN-03",
+    "rn": 1
+  },
+  {
+    "category": "边缘同步",
+    "sku": "SKU-SYN-02",
+    "product_name": "断点续传网关",
+    "revenue_cents": 730000,
+    "lowest_sku_in_category": "SKU-SYN-03",
+    "rn": 2
+  }
+]

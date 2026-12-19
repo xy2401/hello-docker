@@ -1,0 +1,17 @@
+{
+  "size": 5,
+  "_source": ["order_id", "customer_id", "category", "status", "price", "created_at"],
+  "query": {
+    "bool": {
+      "filter": [
+        { "term": { "status": "PAID" } },
+        { "range": { "price": { "gte": 120 } } }
+      ]
+    }
+  },
+  "sort": [
+    { "created_at": "desc" },
+    { "order_id": "desc" }
+  ],
+  "search_after": ["2026-10-01T01:10:00Z", "ORD-0015"]
+}

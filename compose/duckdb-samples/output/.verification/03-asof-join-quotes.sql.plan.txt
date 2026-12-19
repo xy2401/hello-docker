@@ -1,0 +1,65 @@
+╭─ Summary ───────────╮
+│ Total Time: 0.0045s │
+╰─────────────────────╯
+╭─ Projection ────────────────────────────╮
+│ Projections:                            │
+│ CAST(#0 AS INTEGER),                    │
+│ __internal_decompress_string(#1), #2,   │
+│ #3, #4, #5, #6                          │
+│ 5 rows                              0µs │
+╰────────────────────┰────────────────────╯
+╭─ Order By ─────────┸────────────────────╮
+│ Order By: trade_id ASC                  │
+│ 5 rows                              0µs │
+╰────────────────────┰────────────────────╯
+╭─ Projection ───────┸────────────────────╮
+│ Projections:                            │
+│ CAST(#0 AS TINYINT),                    │
+│ __internal_compress_string_ubigint(#1), │
+│ #2, #3, #4, #5, #6                      │
+│ 5 rows                              0µs │
+╰────────────────────┰────────────────────╯
+╭─ Projection ───────┸────────────────────╮
+│ Projections: trade_id, symbol,          │
+│              trade_time, trade_price,   │
+│              matched_quote_time,        │
+│              bid_price, spread_vs_bid   │
+│ 5 rows                              0µs │
+╰────────────────────┰────────────────────╯
+╭─ Projection ───────┸────────────────────╮
+│ Projections: #1, #2, #3, #4, #5, #6     │
+│ 5 rows                              0µs │
+╰────────────────────┰────────────────────╯
+╭─ Hash Group By ────┸────────────────────╮
+│ Groups: #7                              │
+│ Aggregates: "first"(#3), "first"(#4),   │
+│             "first"(#5), "first"(#6),   │
+│             arg_max_null(#1, #8),       │
+│             arg_max_null(#2, #8)        │
+│ 5 rows                              0µs │
+╰────────────────────┒┎───────────────────╯
+╭─ Projection ───────┚┖───────────────────╮
+│ Projections: #0, #1, #2, #3, #4, #5,    │
+│              #6, #7, quote_ts           │
+│ 9 rows                              0µs │
+╰────────────────────┒┎───────────────────╯
+╭─ Nested Loop Join ─┚┖───────────────────╮
+│ Join Type: RIGHT                        │
+│ Conditions: symbol = symbol,            │
+│             quote_ts <= trade_ts        │
+│ 9 rows                              0µs │
+╰────────────────────┬────────────────────╯
+                     ┟─────────────────────────────────────────┒
+╭─ Table Scan ───────┸────────────────────╮  ╭─ Streaming Window ───────────────╮
+│ Table: analytics_lab.main.quotes        │  │ Projections: row_number          │
+│ Type: Sequential Scan                   │  │ 5 rows                       0µs │
+│ Projections: symbol, quote_ts,          │  ╰─────────────────┰────────────────╯
+│              bid_price                  │  ╭─ Table Scan ────┸────────────────╮
+│ Row Groups Scanned: 1 / 1               │  │ Table: analytics_lab.main.trades │
+│ 5 rows                              0µs │  │ Type: Sequential Scan            │
+╰─────────────────────────────────────────╯  │ Projections: symbol, trade_ts,   │
+                                             │              trade_id,           │
+                                             │              trade_price         │
+                                             │ Row Groups Scanned: 1 / 1        │
+                                             │ 5 rows                       0µs │
+                                             ╰──────────────────────────────────╯

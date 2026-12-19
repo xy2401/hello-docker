@@ -1,0 +1,44 @@
+{
+  "query_optimization": {
+    "r_total_time_ms": 0.126113873
+  },
+  "query_block": {
+    "select_id": 1,
+    "cost": 0.2218412,
+    "r_loops": 1,
+    "r_total_time_ms": 0.156335345,
+    "nested_loop": [
+      {
+        "table": {
+          "table_name": "orders",
+          "access_type": "range",
+          "possible_keys": [
+            "idx_orders_cursor"
+          ],
+          "key": "idx_orders_cursor",
+          "key_length": "66",
+          "used_key_parts": [
+            "status"
+          ],
+          "loops": 1,
+          "r_loops": 1,
+          "rows": 935,
+          "r_index_rows": 200,
+          "r_rows": 196,
+          "cost": 0.2218412,
+          "r_table_time_ms": 0.131464788,
+          "r_other_time_ms": 0.020160037,
+          "r_engine_stats": {
+            "pages_accessed": 408
+          },
+          "filtered": 100,
+          "r_total_filtered": 3,
+          "index_condition": "orders.`status` = 'PAID'",
+          "r_icp_filtered": 100,
+          "attached_condition": "orders.coupon_code <=> NULL and (orders.created_at,orders.`id`) < <cache>(('2026-10-01 08:00:00',850))",
+          "r_filtered": 3.06122449
+        }
+      }
+    ]
+  }
+}
