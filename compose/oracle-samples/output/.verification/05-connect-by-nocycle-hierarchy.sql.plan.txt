@@ -1,0 +1,23 @@
+SQL_ID  gnu4adgnjfpgc, child number 0
+-------------------------------------
+SELECT   child_id AS node_id,   parent_id,   child_name AS node_name,
+LEVEL AS depth,   SYS_CONNECT_BY_PATH(child_name, '/') AS full_path,
+CONNECT_BY_ISCYCLE AS has_cycle FROM category_edges START WITH
+parent_id IS NULL CONNECT BY NOCYCLE PRIOR child_id = parent_id ORDER
+SIBLINGS BY child_id
+
+Plan hash value: 4105645007
+
+-----------------------------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation                               | Name           | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+-----------------------------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT                        |                |      1 |        |      4 |00:00:00.01 |       6 |       |       |          |
+|*  1 |  CONNECT BY NO FILTERING WITH START-WITH|                |      1 |        |      4 |00:00:00.01 |       6 |  2048 |  2048 | 2048  (0)|
+|   2 |   TABLE ACCESS FULL                     | CATEGORY_EDGES |      1 |      5 |      5 |00:00:00.01 |       6 |       |       |          |
+-----------------------------------------------------------------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   1 - access("PARENT_ID"=PRIOR NULL)
+       filter("PARENT_ID" IS NULL)

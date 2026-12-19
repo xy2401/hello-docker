@@ -1,0 +1,35 @@
+SQL_ID  3fbb88zzzv566, child number 0
+-------------------------------------
+MERGE INTO inventory tgt USING (   SELECT 'SKU-ORA-01' AS sku, 30 AS
+delta_stock, 'BATCH-20261001-A' AS batch_no FROM dual   UNION ALL
+SELECT 'SKU-ORA-09' AS sku, 25 AS delta_stock, 'BATCH-20261001-A' AS
+batch_no FROM dual ) src ON (tgt.sku = src.sku) WHEN MATCHED THEN
+UPDATE SET     tgt.stock = tgt.stock + src.delta_stock,     tgt.meta =
+JSON_TRANSFORM(tgt.meta, SET '$.last_batch' = src.batch_no),
+tgt.updated_at = TIMESTAMP '2026-10-01 10:30:00' WHEN NOT MATCHED THEN
+ INSERT (sku, stock, meta, updated_at)   VALUES (     src.sku,
+src.delta_stock,     JSON_OBJECT('warehouse' VALUE 'cn-sh-1',
+'last_batch' VALUE src.batch_no RETURNING JSON),     TIMESTAMP
+'2026-10-01 10:30:00'   )
+
+Plan hash value: 3324294894
+
+--------------------------------------------------------------------------------------------------------
+| Id  | Operation                      | Name        | Starts | E-Rows | A-Rows |   A-Time   | Buffers |
+--------------------------------------------------------------------------------------------------------
+|   0 | MERGE STATEMENT                |             |      1 |        |      0 |00:00:00.01 |      13 |
+|   1 |  MERGE                         | INVENTORY   |      1 |        |      0 |00:00:00.01 |      13 |
+|   2 |   VIEW                         |             |      1 |        |      2 |00:00:00.01 |       3 |
+|   3 |    NESTED LOOPS OUTER          |             |      1 |      2 |      2 |00:00:00.01 |       3 |
+|   4 |     VIEW                       |             |      1 |      2 |      2 |00:00:00.01 |       0 |
+|   5 |      UNION-ALL                 |             |      1 |      2 |      2 |00:00:00.01 |       0 |
+|   6 |       FAST DUAL                |             |      1 |      1 |      1 |00:00:00.01 |       0 |
+|   7 |       FAST DUAL                |             |      1 |      1 |      1 |00:00:00.01 |       0 |
+|   8 |     TABLE ACCESS BY INDEX ROWID| INVENTORY   |      2 |      1 |      1 |00:00:00.01 |       3 |
+|*  9 |      INDEX UNIQUE SCAN         | SYS_C008851 |      2 |      1 |      1 |00:00:00.01 |       2 |
+--------------------------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   9 - access("TGT"."SKU"="SRC"."SKU")

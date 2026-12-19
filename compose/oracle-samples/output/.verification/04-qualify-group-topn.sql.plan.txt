@@ -1,0 +1,26 @@
+SQL_ID  0qg0ph90bsuz9, child number 0
+-------------------------------------
+SELECT   category,   sku,   product_name,   revenue_cents,
+ROW_NUMBER() OVER (PARTITION BY category ORDER BY revenue_cents DESC,
+sku ASC) AS rn FROM product_sales QUALIFY ROW_NUMBER() OVER (PARTITION
+BY category ORDER BY revenue_cents DESC, sku ASC) <= 2 ORDER BY
+category ASC, rn ASC
+
+Plan hash value: 1564312989
+
+-----------------------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation                      | Name              | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+-----------------------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT               |                   |      1 |        |      4 |00:00:00.01 |       2 |       |       |          |
+|   1 |  SORT ORDER BY                 |                   |      1 |      4 |      4 |00:00:00.01 |       2 |  2048 |  2048 | 2048  (0)|
+|*  2 |   VIEW                         |                   |      1 |      4 |      4 |00:00:00.01 |       2 |       |       |          |
+|*  3 |    WINDOW NOSORT               |                   |      1 |      6 |      6 |00:00:00.01 |       2 | 73728 | 73728 |          |
+|   4 |     TABLE ACCESS BY INDEX ROWID| PRODUCT_SALES     |      1 |      6 |      6 |00:00:00.01 |       2 |       |       |          |
+|   5 |      INDEX FULL SCAN           | IDX_SALES_CAT_REV |      1 |      6 |      6 |00:00:00.01 |       1 |       |       |          |
+-----------------------------------------------------------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   2 - filter("from$_subquery$_002"."sys_qualify$_h$_predex$_0"=TRUE)
+   3 - filter(ROW_NUMBER() OVER ( PARTITION BY "CATEGORY" ORDER BY "PRODUCT_SALES"."SYS_NC00005$","SKU")<=2)

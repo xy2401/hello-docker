@@ -1,0 +1,37 @@
+[
+  {
+    "price_bucket": 1,
+    "order_count": 204,
+    "avg_cents": 10559,
+    "max_cents": 19447,
+    "top_order_id": 13
+  },
+  {
+    "price_bucket": 2,
+    "order_count": 221,
+    "avg_cents": 30048,
+    "max_cents": 39979,
+    "top_order_id": 241
+  },
+  {
+    "price_bucket": 3,
+    "order_count": 218,
+    "avg_cents": 50151,
+    "max_cents": 59994,
+    "top_order_id": 426
+  },
+  {
+    "price_bucket": 4,
+    "order_count": 220,
+    "avg_cents": 69982,
+    "max_cents": 79968,
+    "top_order_id": 772
+  },
+  {
+    "price_bucket": 5,
+    "order_count": 72,
+    "avg_cents": 82993,
+    "max_cents": 85942,
+    "top_order_id": 118
+  }
+]

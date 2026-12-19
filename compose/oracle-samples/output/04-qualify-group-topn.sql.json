@@ -1,0 +1,30 @@
+[
+  {
+    "category": "AI 与融合检索",
+    "sku": "SKU-AI-01",
+    "product_name": "AI Vector Search 向量索引",
+    "revenue_cents": 1420000,
+    "rn": 1
+  },
+  {
+    "category": "AI 与融合检索",
+    "sku": "SKU-AI-02",
+    "product_name": "JSON Relational Duality 视图",
+    "revenue_cents": 1180000,
+    "rn": 2
+  },
+  {
+    "category": "核心高可用组件",
+    "sku": "SKU-ORA-01",
+    "product_name": "Active Data Guard 实时备库",
+    "revenue_cents": 1850000,
+    "rn": 1
+  },
+  {
+    "category": "核心高可用组件",
+    "sku": "SKU-ORA-02",
+    "product_name": "RAC 多活共享存储引擎",
+    "revenue_cents": 1620000,
+    "rn": 2
+  }
+]

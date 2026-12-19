@@ -1,0 +1,13 @@
+name: hello-docker-oracle
+
+services:
+  oracle:
+    image: container-registry.oracle.com/database/free:23.26.4.0-lite@sha256:0d714311690f0481b49819ff6f35f756441ca165ad3d757c90a8e351fbf567da
+    container_name: hello-docker-oracle
+    environment:
+      ORACLE_PWD: HelloSql2026
+      NLS_LANG: AMERICAN_AMERICA.AL32UTF8
+    ports:
+      - "127.0.0.1:11521:1521"
+    volumes:
+      - .:/workspace

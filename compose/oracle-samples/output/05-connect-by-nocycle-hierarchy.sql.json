@@ -1,0 +1,34 @@
+[
+  {
+    "node_id": 1,
+    "parent_id": null,
+    "node_name": "集团核心账务",
+    "depth": 1,
+    "full_path": "/集团核心账务",
+    "has_cycle": 0
+  },
+  {
+    "node_id": 2,
+    "parent_id": 1,
+    "node_name": "多币种清算网关",
+    "depth": 2,
+    "full_path": "/集团核心账务/多币种清算网关",
+    "has_cycle": 0
+  },
+  {
+    "node_id": 4,
+    "parent_id": 2,
+    "node_name": "跨境汇兑路由",
+    "depth": 3,
+    "full_path": "/集团核心账务/多币种清算网关/跨境汇兑路由",
+    "has_cycle": 1
+  },
+  {
+    "node_id": 3,
+    "parent_id": 1,
+    "node_name": "实时风控引擎",
+    "depth": 2,
+    "full_path": "/集团核心账务/实时风控引擎",
+    "has_cycle": 0
+  }
+]

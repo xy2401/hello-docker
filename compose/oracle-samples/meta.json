@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "id": "oracle-samples",
+  "title": "Oracle AI Database 26ai 常用查询与 DBMS_XPLAN 执行计划示例",
+  "description": "覆盖 Oracle 空串 '' 等价 NULL 与 DECODE 空值安全游标分页、26ai FILTER (WHERE ...) + APPROX_COUNT_DISTINCT + CONNECT BY 空桶补零、WIDTH_BUCKET 与 KEEP (DENSE_RANK FIRST)、26ai QUALIFY 分组 Top-N、CONNECT BY NOCYCLE 防环层级查询、IGNORE NULLS 窗口前向填充、二进制 OSON JSON_TABLE 保留空数组展开以及 MERGE + JSON_TRANSFORM 幂等同步的实测结果与 DBMS_XPLAN.DISPLAY_CURSOR (ALLSTATS LAST) 真实执行计划。",
+  "runtime": "oracle",
+  "outputFormat": "json",
+  "engineUrl": "https://github.com/xy2401/hello-docker/tree/main/compose/oracle-samples",
+  "compose": "compose.yaml",
+  "importScript": "scripts/seed.sh",
+  "runScript": "scripts/run.sh",
+  "summary": "output/summary.json",
+  "defaultExampleId": "01-empty-string-decode-keyset",
+  "files": [
+    {
+      "id": "01-empty-string-decode-keyset",
+      "title": "空串 '' 等同 NULL、DECODE 空值安全比较与 OR 游标分页",
+      "category": "筛选与分页",
+      "operation": "DECODE · OFFSET FETCH",
+      "namespace": "SHOP_LAB.ORDERS",
+      "input": "input/01-empty-string-decode-keyset.sql",
+      "output": "output/01-empty-string-decode-keyset.sql.json",
+      "notes": [
+        "Oracle VARCHAR2 将空串 '' 直接视为 NULL（col = '' 恒返回 0 行）；利用 DECODE(o.coupon_code, '', 1, 0) = 1 可实现两个 NULL 相等的安全匹配。",
+        "格式化输出列命名为 created_at_utc 以免遮蔽 ORDER BY o.created_at DESC 索引列；在 DBMS_XPLAN 中可观察到命中 IDX_ORDERS_CURSOR 与极低的一致读 Buffers。"
+      ]
+    },
+    {
+      "id": "02-filter-hll-connect-by-gapfill",
+      "title": "26ai FILTER 条件聚合、HLL 近似去重与 CONNECT BY 空桶补零",
+      "category": "聚合与分桶",
+      "operation": "FILTER · APPROX_COUNT_DISTINCT · CONNECT BY",
+      "namespace": "SHOP_LAB.API_LOGS",
+      "input": "input/02-filter-hll-connect-by-gapfill.sql",
+      "output": "output/02-filter-hll-connect-by-gapfill.sql.json",
+      "notes": [
+        "Oracle 23.26+ 原生支持标准 COUNT(*) FILTER (WHERE http_status >= 500)，结合 APPROX_COUNT_DISTINCT 与 CONNECT BY LEVEL <= 8 对 00:45 空白区间补 0。"
+      ]
+    },
+    {
+      "id": "03-width-bucket-keep-dense-rank",
+      "title": "WIDTH_BUCKET 等宽分档与 KEEP (DENSE_RANK FIRST) 单趟极值提取",
+      "category": "聚合与分桶",
+      "operation": "WIDTH_BUCKET · KEEP DENSE_RANK",
+      "namespace": "SHOP_LAB.ORDERS",
+      "input": "input/03-width-bucket-keep-dense-rank.sql",
+      "output": "output/03-width-bucket-keep-dense-rank.sql.json",
+      "notes": [
+        "MAX(id) KEEP (DENSE_RANK FIRST ORDER BY total_cents DESC, id DESC) 是 Oracle 极具特色的高性能聚合语法，无需窗口子查询即可单趟取回每档最高金额对应的订单 ID。"
+      ]
+    },
+    {
+      "id": "04-qualify-group-topn",
+      "title": "Oracle 26ai 原生 QUALIFY 子句一步求分组 Top-N",
+      "category": "关联与窗口",
+      "operation": "QUALIFY ROW_NUMBER()",
+      "namespace": "SHOP_LAB.PRODUCT_SALES",
+      "input": "input/04-qualify-group-topn.sql",
+      "output": "output/04-qualify-group-topn.sql.json",
+      "notes": [
+        "Oracle AI Database 26ai 新增 QUALIFY 子句，直接在单层 SELECT 中按窗口排名过滤各品类营收前 2 名。"
+      ]
+    },
+    {
+      "id": "05-connect-by-nocycle-hierarchy",
+      "title": "CONNECT BY NOCYCLE 防环层级遍历与 SYS_CONNECT_BY_PATH",
+      "category": "关联与窗口",
+      "operation": "CONNECT BY NOCYCLE",
+      "namespace": "SHOP_LAB.CATEGORY_EDGES",
+      "input": "input/05-connect-by-nocycle-hierarchy.sql",
+      "output": "output/05-connect-by-nocycle-hierarchy.sql.json",
+      "notes": [
+        "利用 START WITH ... CONNECT BY NOCYCLE 自动阻断有向图中的 4 -> 2 环路，并通过 CONNECT_BY_ISCYCLE = 1 精确标记触发环路的边界节点。"
+      ]
+    },
+    {
+      "id": "06-window-ignore-nulls-locf",
+      "title": "LAST_VALUE (... IGNORE NULLS) 传感器缺失读数前向填充",
+      "category": "关联与窗口",
+      "operation": "LAST_VALUE · IGNORE NULLS",
+      "namespace": "SHOP_LAB.SENSOR_READINGS",
+      "input": "input/06-window-ignore-nulls-locf.sql",
+      "output": "output/06-window-ignore-nulls-locf.sql.json",
+      "notes": [
+        "Oracle 窗口函数原生支持 IGNORE NULLS，单趟 WINDOW SORT / BUFFER 即可完成时序缺失点前向保持（LOCF）。"
+      ]
+    },
+    {
+      "id": "07-oson-json-table-exists",
+      "title": "原生二进制 JSON (OSON) 与 LEFT OUTER JOIN JSON_TABLE 展开",
+      "category": "JSON 与检索",
+      "operation": "OSON · JSON_TABLE",
+      "namespace": "SHOP_LAB.ORDERS",
+      "input": "input/07-oson-json-table-exists.sql",
+      "output": "output/07-oson-json-table-exists.sql.json",
+      "notes": [
+        "21c/26ai 原生 JSON 类型底层采用二进制 OSON 存储；通过 LEFT OUTER JOIN JSON_TABLE(...) ON 1 = 1 将明细数组展开为关系列并完整保留空数组订单（id = 15）。"
+      ]
+    },
+    {
+      "id": "08-merge-upsert-json-transform",
+      "title": "去重安全的 MERGE INTO 幂等同步配合 JSON_TRANSFORM 局部更新",
+      "category": "幂等写入",
+      "operation": "MERGE · JSON_TRANSFORM",
+      "namespace": "SHOP_LAB.INVENTORY（事务回滚隔离）",
+      "mode": "rollback-dml",
+      "input": "input/08-merge-upsert-json-transform.sql",
+      "output": "output/08-merge-upsert-json-transform.sql.json",
+      "notes": [
+        "严格遵循 Oracle MERGE 两大铁律：源数据集按关联键去重（防 ORA-30926）、UPDATE 子句不修改 ON 关联列（防 ORA-38104），并结合 JSON_TRANSFORM 原地局部更新 OSON 元数据。",
+        "采集脚本在同一事务内捕获 DBMS_XPLAN 计划与合并后快照并执行 ROLLBACK，种子表数据零改动。"
+      ]
+    }
+  ]
+}

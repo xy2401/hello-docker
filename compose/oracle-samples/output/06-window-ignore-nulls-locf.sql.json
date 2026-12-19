@@ -1,0 +1,32 @@
+[
+  {
+    "sensor_id": "exadata-rack-1",
+    "sample_time": "08:00:00",
+    "raw_reading_c": 22.1,
+    "locf_reading_c": 22.1
+  },
+  {
+    "sensor_id": "exadata-rack-1",
+    "sample_time": "08:05:00",
+    "raw_reading_c": null,
+    "locf_reading_c": 22.1
+  },
+  {
+    "sensor_id": "exadata-rack-1",
+    "sample_time": "08:10:00",
+    "raw_reading_c": null,
+    "locf_reading_c": 22.1
+  },
+  {
+    "sensor_id": "exadata-rack-1",
+    "sample_time": "08:15:00",
+    "raw_reading_c": 22.95,
+    "locf_reading_c": 22.95
+  },
+  {
+    "sensor_id": "exadata-rack-1",
+    "sample_time": "08:20:00",
+    "raw_reading_c": null,
+    "locf_reading_c": 22.95
+  }
+]

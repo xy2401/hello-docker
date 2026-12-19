@@ -1,0 +1,297 @@
+{
+  "schemaVersion": 1,
+  "runId": "20261219T073536Z-651",
+  "generatedAt": "2026-12-19T07:35:38.582Z",
+  "status": "completed",
+  "metaSha256": "eff336ec62f65db32dfd22f9a546b286058406cc74f78a2107b5805ca6b89f1d",
+  "runnerSha256": "3fdd61e9bf0fb98ec9e67f13ebd195308bb2fe591626f0a586ff68789d972c4c",
+  "seedSha256": "7d4d0cdb5f0a86e93b26c30687c6ced9565946aff91797860dc5b1c4f71cd84e",
+  "database": {
+    "engine": "Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free · SQL*Plus: Release 23.26.4.0.0 - Production",
+    "banner": "Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free",
+    "clientVersion": "SQL*Plus: Release 23.26.4.0.0 - Production",
+    "before": {
+      "orders": 1200,
+      "api_logs": 435,
+      "product_sales": 6,
+      "category_edges": 5,
+      "sensor_readings": 5,
+      "inventory": 2,
+      "inventory_sum": 160
+    },
+    "after": {
+      "orders": 1200,
+      "api_logs": 435,
+      "product_sales": 6,
+      "category_edges": 5,
+      "sensor_readings": 5,
+      "inventory": 2,
+      "inventory_sum": 160
+    },
+    "sampleCountsUnchanged": true
+  },
+  "counts": {
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "not-run": 0
+  },
+  "cases": [
+    {
+      "id": "01-empty-string-decode-keyset",
+      "input": "01-empty-string-decode-keyset.sql",
+      "status": "passed",
+      "inputSha256": "2e06ce8e1cd4bc2ad3b0fd2ccb7980f73193ca21b76539b9e117d87c31cd1671",
+      "output": "01-empty-string-decode-keyset.sql.json",
+      "outputSha256": "294b9442cb5db1322a406d10e79e3c09220d6ee3cfa5bd12d00c3c674d0aa420",
+      "planOutput": ".verification/01-empty-string-decode-keyset.sql.plan.txt",
+      "planFormat": "text",
+      "planSha256": "e3a77800c3d420e9ef15bcb0d59a97ef5a270bf771edd834fdbbea703fd477bd",
+      "execution": {
+        "durationMs": 10,
+        "summary": "SORT ORDER BY ← VIEW ← WINDOW NOSORT STOPKEY · Buffers 4",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 6,
+            "unit": "rows"
+          },
+          {
+            "label": "逻辑读 (Buffers)",
+            "value": 4,
+            "unit": "blocks"
+          },
+          {
+            "label": "计划步骤数",
+            "value": 6,
+            "unit": "steps"
+          }
+        ]
+      }
+    },
+    {
+      "id": "02-filter-hll-connect-by-gapfill",
+      "input": "02-filter-hll-connect-by-gapfill.sql",
+      "status": "passed",
+      "inputSha256": "725ba3f71dad7f8bd67d60b54b825fd5ed25d67fc8bb0de711ccd65385d05e26",
+      "output": "02-filter-hll-connect-by-gapfill.sql.json",
+      "outputSha256": "f2fd64587abcef2e133be3b346db4ee7c56c228b21a5c148eb92e9da5aadf41b",
+      "planOutput": ".verification/02-filter-hll-connect-by-gapfill.sql.plan.txt",
+      "planFormat": "text",
+      "planSha256": "5c3af400cfaf907d72c016bbf33bb72accebb3d1218960b24f3805c8060b2520",
+      "execution": {
+        "durationMs": 10,
+        "summary": "SORT ORDER BY ← HASH JOIN OUTER ← VIEW · Buffers 6",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 8,
+            "unit": "rows"
+          },
+          {
+            "label": "逻辑读 (Buffers)",
+            "value": 6,
+            "unit": "blocks"
+          },
+          {
+            "label": "计划步骤数",
+            "value": 9,
+            "unit": "steps"
+          }
+        ]
+      }
+    },
+    {
+      "id": "03-width-bucket-keep-dense-rank",
+      "input": "03-width-bucket-keep-dense-rank.sql",
+      "status": "passed",
+      "inputSha256": "3ec1bff9832d2667b2ce2433be17767f5111975e0d4b3ed334a3e069fc8cd2ca",
+      "output": "03-width-bucket-keep-dense-rank.sql.json",
+      "outputSha256": "c6ef5bb362451e7d7110225bf64bb22e73068737ebec09a08813f72546a2b9c9",
+      "planOutput": ".verification/03-width-bucket-keep-dense-rank.sql.plan.txt",
+      "planFormat": "text",
+      "planSha256": "5de909dcc21e21a8b208c84dd9a9edcb6e1b35fd0261b1e89f735c1f4d4a59c0",
+      "execution": {
+        "durationMs": 10,
+        "summary": "SORT GROUP BY ← TABLE ACCESS FULL (ORDERS) · Buffers 37",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 5,
+            "unit": "rows"
+          },
+          {
+            "label": "逻辑读 (Buffers)",
+            "value": 37,
+            "unit": "blocks"
+          },
+          {
+            "label": "计划步骤数",
+            "value": 3,
+            "unit": "steps"
+          }
+        ]
+      }
+    },
+    {
+      "id": "04-qualify-group-topn",
+      "input": "04-qualify-group-topn.sql",
+      "status": "passed",
+      "inputSha256": "296626bc372e564fd2c9f7a0dbbb766437e7cae1aa791a76aef274ca68679beb",
+      "output": "04-qualify-group-topn.sql.json",
+      "outputSha256": "c8978aa5ff711c9ba238d6363fcb4dcbc3e402f6e3647cf1b526f432eb607670",
+      "planOutput": ".verification/04-qualify-group-topn.sql.plan.txt",
+      "planFormat": "text",
+      "planSha256": "c494cd599cfd51b7eaf0765a51349459482038bf4b846bd8c4ba6eec4f3fa0df",
+      "execution": {
+        "durationMs": 10,
+        "summary": "SORT ORDER BY ← VIEW ← WINDOW NOSORT · Buffers 2",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 4,
+            "unit": "rows"
+          },
+          {
+            "label": "逻辑读 (Buffers)",
+            "value": 2,
+            "unit": "blocks"
+          },
+          {
+            "label": "计划步骤数",
+            "value": 6,
+            "unit": "steps"
+          }
+        ]
+      }
+    },
+    {
+      "id": "05-connect-by-nocycle-hierarchy",
+      "input": "05-connect-by-nocycle-hierarchy.sql",
+      "status": "passed",
+      "inputSha256": "0f95d2915c1d33bd5a23643196d2f2f9f2f4dfbf3d4209dae8c301e02b5ea5c1",
+      "output": "05-connect-by-nocycle-hierarchy.sql.json",
+      "outputSha256": "5b548d1dfd8a416611100275ce063dd300bd4376d0f794042bb5b967d95e9143",
+      "planOutput": ".verification/05-connect-by-nocycle-hierarchy.sql.plan.txt",
+      "planFormat": "text",
+      "planSha256": "c8c6a9cf4232c37257b6f90a0bcbaedfce67833819ffc4374d76435ef69676ee",
+      "execution": {
+        "durationMs": 10,
+        "summary": "CONNECT BY NO FILTERING WITH START-WITH ← TABLE ACCESS FULL (CATEGORY_EDGES) · Buffers 6",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 4,
+            "unit": "rows"
+          },
+          {
+            "label": "逻辑读 (Buffers)",
+            "value": 6,
+            "unit": "blocks"
+          },
+          {
+            "label": "计划步骤数",
+            "value": 3,
+            "unit": "steps"
+          }
+        ]
+      }
+    },
+    {
+      "id": "06-window-ignore-nulls-locf",
+      "input": "06-window-ignore-nulls-locf.sql",
+      "status": "passed",
+      "inputSha256": "5785b7d023bb051d6d77de6c83bca5882e6986b5399323382d1c49ba01a78cfa",
+      "output": "06-window-ignore-nulls-locf.sql.json",
+      "outputSha256": "1da073a85f9b20e0400f615b9f2ac65e345405b8a18534ca2f22ed93eb3c77bb",
+      "planOutput": ".verification/06-window-ignore-nulls-locf.sql.plan.txt",
+      "planFormat": "text",
+      "planSha256": "0059379d0060377519a409f7ecffd8af32c4d9620dff09bc3a51d3b068816133",
+      "execution": {
+        "durationMs": 10,
+        "summary": "WINDOW NOSORT ← TABLE ACCESS BY INDEX ROWID (SENSOR_READINGS) ← INDEX FULL SCAN (SYS_C008847) · Buffers 4",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 5,
+            "unit": "rows"
+          },
+          {
+            "label": "逻辑读 (Buffers)",
+            "value": 4,
+            "unit": "blocks"
+          },
+          {
+            "label": "计划步骤数",
+            "value": 4,
+            "unit": "steps"
+          }
+        ]
+      }
+    },
+    {
+      "id": "07-oson-json-table-exists",
+      "input": "07-oson-json-table-exists.sql",
+      "status": "passed",
+      "inputSha256": "6b9bb90d6a364c1817ac2f5fea9c26005dfbf7eb50cf8434da488181175eb20a",
+      "output": "07-oson-json-table-exists.sql.json",
+      "outputSha256": "84f0f472d260dc0ab88f60675efbc471f4caff564249d1de7c67b00e7d94c0f0",
+      "planOutput": ".verification/07-oson-json-table-exists.sql.plan.txt",
+      "planFormat": "text",
+      "planSha256": "c80f12b4423135d72451ea268e06f408eb0817627a572c95e1fe12af2739c470",
+      "execution": {
+        "durationMs": 10,
+        "summary": "SORT ORDER BY ← NESTED LOOPS OUTER ← INLIST ITERATOR · Buffers 6",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 5,
+            "unit": "rows"
+          },
+          {
+            "label": "逻辑读 (Buffers)",
+            "value": 6,
+            "unit": "blocks"
+          },
+          {
+            "label": "计划步骤数",
+            "value": 8,
+            "unit": "steps"
+          }
+        ]
+      }
+    },
+    {
+      "id": "08-merge-upsert-json-transform",
+      "input": "08-merge-upsert-json-transform.sql",
+      "status": "passed",
+      "inputSha256": "f831f7eaa6da6a8cfbbe6d7c73b309abf89ece457bff9be3b6a7439a430bf674",
+      "output": "08-merge-upsert-json-transform.sql.json",
+      "outputSha256": "b653c9c8a5de9d99319e2e0784bef4608fd865c937e344bd94ac0b605792b1ee",
+      "planOutput": ".verification/08-merge-upsert-json-transform.sql.plan.txt",
+      "planFormat": "text",
+      "planSha256": "3a564202b5a98c68e73e2309c4fe39f39c928c5c9b38b624d2d3a4d9d880959d",
+      "execution": {
+        "durationMs": 10,
+        "summary": "MERGE (INVENTORY) ← VIEW ← NESTED LOOPS OUTER · Buffers 13",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 3,
+            "unit": "rows"
+          },
+          {
+            "label": "逻辑读 (Buffers)",
+            "value": 13,
+            "unit": "blocks"
+          },
+          {
+            "label": "计划步骤数",
+            "value": 10,
+            "unit": "steps"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+SQL_ID  6jrfa9tk4qmu0, child number 0
+-------------------------------------
+SELECT   o.id,   o.customer_id,   o.status,   o.coupon_code,   CASE
+WHEN '' IS NULL THEN 'YES' ELSE 'NO' END AS empty_str_is_null,
+o.total_cents,   TO_CHAR(o.created_at, 'YYYY-MM-DD HH24:MI:SS') AS
+created_at_utc FROM orders o WHERE o.status = 'PAID'   AND
+DECODE(o.coupon_code, '', 1, 0) = 1   AND (     o.created_at <
+TIMESTAMP '2026-10-01 07:00:00'     OR (o.created_at = TIMESTAMP
+'2026-10-01 07:00:00' AND o.id < 840)   ) ORDER BY o.created_at DESC,
+o.id DESC OFFSET 0 ROWS FETCH NEXT 6 ROWS ONLY
+
+Plan hash value: 410243746
+
+-----------------------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation                      | Name              | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+-----------------------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT               |                   |      1 |        |      6 |00:00:00.01 |       4 |       |       |          |
+|   1 |  SORT ORDER BY                 |                   |      1 |      3 |      6 |00:00:00.01 |       4 |  2048 |  2048 | 2048  (0)|
+|*  2 |   VIEW                         |                   |      1 |      3 |      6 |00:00:00.01 |       4 |       |       |          |
+|*  3 |    WINDOW NOSORT STOPKEY       |                   |      1 |      3 |      6 |00:00:00.01 |       4 | 73728 | 73728 |          |
+|*  4 |     TABLE ACCESS BY INDEX ROWID| ORDERS            |      1 |      3 |      6 |00:00:00.01 |       4 |       |       |          |
+|*  5 |      INDEX RANGE SCAN          | IDX_ORDERS_CURSOR |      1 |     20 |     11 |00:00:00.01 |       3 |       |       |          |
+-----------------------------------------------------------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   2 - filter(("from$_subquery$_002"."rowlimit_$$_rownumber"<=6 AND "from$_subquery$_002"."rowlimit_$$_rownumber">0))
+   3 - filter(ROW_NUMBER() OVER ( ORDER BY "O"."SYS_NC00009$","O"."SYS_NC00010$")<=6)
+   4 - filter(DECODE("O"."COUPON_CODE",'',1,0)=1)
+   5 - access("O"."STATUS"='PAID')
+       filter((SYS_OP_UNDESCEND("O"."SYS_NC00009$")<TIMESTAMP' 2026-10-01 07:00:00.000000000' OR
+              (SYS_OP_UNDESCEND("O"."SYS_NC00009$")=TIMESTAMP' 2026-10-01 07:00:00.000000000' AND SYS_OP_UNDESCEND("O"."SYS_NC00010$")<840)))

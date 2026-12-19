@@ -1,0 +1,18 @@
+SQL_ID  2y1vv8tp59v6x, child number 0
+-------------------------------------
+SELECT   sensor_id,   TO_CHAR(sample_ts, 'HH24:MI:SS') AS sample_time,
+ reading_c AS raw_reading_c,   LAST_VALUE(reading_c IGNORE NULLS) OVER
+(     PARTITION BY sensor_id     ORDER BY sample_ts     ROWS BETWEEN
+UNBOUNDED PRECEDING AND CURRENT ROW   ) AS locf_reading_c FROM
+sensor_readings ORDER BY sensor_id, sample_ts
+
+Plan hash value: 153453172
+
+----------------------------------------------------------------------------------------------------------
+| Id  | Operation                    | Name            | Starts | E-Rows | A-Rows |   A-Time   | Buffers |
+----------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT             |                 |      1 |        |      5 |00:00:00.01 |       4 |
+|   1 |  WINDOW NOSORT               |                 |      1 |      5 |      5 |00:00:00.01 |       4 |
+|   2 |   TABLE ACCESS BY INDEX ROWID| SENSOR_READINGS |      1 |      5 |      5 |00:00:00.01 |       4 |
+|   3 |    INDEX FULL SCAN           | SYS_C008847     |      1 |      5 |      5 |00:00:00.01 |       2 |
+----------------------------------------------------------------------------------------------------------

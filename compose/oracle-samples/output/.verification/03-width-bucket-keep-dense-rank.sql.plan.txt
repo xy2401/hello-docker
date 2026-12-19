@@ -1,0 +1,23 @@
+SQL_ID  4ybb25sbpajzj, child number 0
+-------------------------------------
+SELECT   WIDTH_BUCKET(total_cents, 0, 80000, 4) AS price_bucket,
+COUNT(*) AS order_count,   ROUND(AVG(total_cents), 0) AS avg_cents,
+MAX(total_cents) AS max_cents,   MAX(id) KEEP (DENSE_RANK FIRST ORDER
+BY total_cents DESC, id DESC) AS top_order_id FROM orders WHERE status
+= 'PAID' GROUP BY WIDTH_BUCKET(total_cents, 0, 80000, 4) ORDER BY
+price_bucket
+
+Plan hash value: 3085080796
+
+------------------------------------------------------------------------------------------------------------------
+| Id  | Operation          | Name   | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT   |        |      1 |        |      5 |00:00:00.01 |      37 |       |       |          |
+|   1 |  SORT GROUP BY     |        |      1 |    400 |      5 |00:00:00.01 |      37 |  2048 |  2048 | 2048  (0)|
+|*  2 |   TABLE ACCESS FULL| ORDERS |      1 |    400 |    935 |00:00:00.01 |      37 |       |       |          |
+------------------------------------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   2 - filter("STATUS"='PAID')

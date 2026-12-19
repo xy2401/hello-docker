@@ -1,0 +1,29 @@
+[
+  {
+    "sku": "SKU-ORA-01",
+    "stock": 130,
+    "meta": {
+      "warehouse": "cn-bj-1",
+      "last_batch": "BATCH-20261001-A"
+    },
+    "updated_at": "2026-10-01 10:30:00"
+  },
+  {
+    "sku": "SKU-ORA-02",
+    "stock": 60,
+    "meta": {
+      "warehouse": "cn-bj-1",
+      "last_batch": "INIT-00"
+    },
+    "updated_at": "2026-10-01 08:00:00"
+  },
+  {
+    "sku": "SKU-ORA-09",
+    "stock": 25,
+    "meta": {
+      "warehouse": "cn-sh-1",
+      "last_batch": "BATCH-20261001-A"
+    },
+    "updated_at": "2026-10-01 10:30:00"
+  }
+]

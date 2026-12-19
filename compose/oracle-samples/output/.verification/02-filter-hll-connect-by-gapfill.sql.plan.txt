@@ -1,0 +1,40 @@
+SQL_ID  2ywuk3rrfxct3, child number 0
+-------------------------------------
+WITH spine AS (   SELECT TIMESTAMP '2026-10-01 00:00:00' +
+NUMTODSINTERVAL((LEVEL - 1) * 15, 'MINUTE') AS bucket   FROM dual
+CONNECT BY LEVEL <= 8 ), agg AS (   SELECT     TIMESTAMP '2026-10-01
+00:00:00'       + NUMTODSINTERVAL(FLOOR(((CAST(created_at AS DATE) -
+DATE '2026-10-01') * 1440) / 15) * 15, 'MINUTE') AS bucket,
+COUNT(*) AS total_requests,     COUNT(*) FILTER (WHERE http_status >=
+500) AS error_5xx,     APPROX_COUNT_DISTINCT(client_id) AS
+approx_clients,     ROUND(AVG(latency_ms), 1) AS avg_latency_ms   FROM
+api_logs   WHERE created_at >= TIMESTAMP '2026-10-01 00:00:00'     AND
+created_at <  TIMESTAMP '2026-10-01 02:00:00'   GROUP BY     TIMESTAMP
+'2026-10-01 00:00:00'       + NUMTODSINTERVAL(FLOOR(((CAST(created_at
+AS DATE) - DATE '2026-10-01') * 1440) / 15) * 15, 'MINUTE') ) SELECT
+TO_CHAR(s.bucket, 'YYYY-MM-DD HH24:MI:SS') AS bucket_utc,
+NVL(a.total_requests, 0) AS total_requests,   NVL(a.error_5xx, 0) AS
+error_5xx,   NVL(a.approx_clients, 0) AS approx_clients,
+
+Plan hash value: 1717601097
+
+---------------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation                       | Name     | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+---------------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT                |          |      1 |        |      8 |00:00:00.01 |       6 |       |       |          |
+|   1 |  SORT ORDER BY                  |          |      1 |      4 |      8 |00:00:00.01 |       6 |  2048 |  2048 | 2048  (0)|
+|*  2 |   HASH JOIN OUTER               |          |      1 |      4 |      8 |00:00:00.01 |       6 |  1250K|  1250K| 1151K (0)|
+|   3 |    VIEW                         |          |      1 |      1 |      8 |00:00:00.01 |       0 |       |       |          |
+|   4 |     CONNECT BY WITHOUT FILTERING|          |      1 |        |      8 |00:00:00.01 |       0 |  2048 |  2048 | 2048  (0)|
+|   5 |      FAST DUAL                  |          |      1 |      1 |      1 |00:00:00.01 |       0 |       |       |          |
+|   6 |    VIEW                         |          |      1 |    435 |      7 |00:00:00.01 |       6 |       |       |          |
+|   7 |     HASH GROUP BY APPROX        |          |      1 |    435 |      7 |00:00:00.01 |       6 |   679K|   679K| 2119K (0)|
+|*  8 |      TABLE ACCESS FULL          | API_LOGS |      1 |    435 |    435 |00:00:00.01 |       6 |       |       |          |
+---------------------------------------------------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   2 - access(INTERNAL_FUNCTION("A"."BUCKET")=INTERNAL_FUNCTION("S"."BUCKET"))
+   8 - filter(("CREATED_AT">=TIMESTAMP' 2026-10-01 00:00:00.000000000' AND "CREATED_AT"<TIMESTAMP' 2026-10-01
+              02:00:00.000000000'))
