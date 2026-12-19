@@ -30,6 +30,7 @@ node bin/hello-docker.mjs plan --manifest scenarios/compose-http.json --shell po
 
 预计响应是预期条件，[证据页](/evidence/compose-http)只有首轮真实工作流成功后才会显示结果。
 
-## 资料
+## 资料与实测实例
 
-[启动顺序](https://docs.docker.com/compose/how-tos/startup-order/)、[compose up](https://docs.docker.com/reference/cli/docker/compose/up/)、[compose down](https://docs.docker.com/reference/cli/docker/compose/down/)。
+- 仓库内置的 21 套数据库容器采集实例见 [Compose 实测实例目录（21 款数据库）](./compose-samples)。
+- 官方文档：[启动顺序](https://docs.docker.com/compose/how-tos/startup-order/)、[compose up](https://docs.docker.com/reference/cli/docker/compose/up/)、[compose down](https://docs.docker.com/reference/cli/docker/compose/down/)。

@@ -58,6 +58,7 @@ export default defineConfig({
           { text: '架构与生命周期', link: '/docker/' },
           { text: '构建、缓存与多平台', link: '/docker/build' },
           { text: 'Compose 与健康检查', link: '/docker/compose' },
+          { text: 'Compose 实测实例目录', link: '/docker/compose-samples' },
           { text: '日志、诊断与清理', link: '/docker/operations' },
         ] },
       ],
