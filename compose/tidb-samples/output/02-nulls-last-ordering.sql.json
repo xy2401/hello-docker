@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "status": "PAID",
+    "shipped_at": "2026-10-01 00:10:45",
+    "total_cents": 9419
+  },
+  {
+    "id": 2,
+    "status": "PAID",
+    "shipped_at": "2026-10-01 00:11:30",
+    "total_cents": 17338
+  },
+  {
+    "id": 4,
+    "status": "PAID",
+    "shipped_at": "2026-10-01 00:13:00",
+    "total_cents": 33176
+  },
+  {
+    "id": 5,
+    "status": "PAID",
+    "shipped_at": "2026-10-01 00:13:45",
+    "total_cents": 41095
+  },
+  {
+    "id": 7,
+    "status": "CANCELLED",
+    "shipped_at": "2026-10-01 00:15:15",
+    "total_cents": 56933
+  },
+  {
+    "id": 8,
+    "status": "PAID",
+    "shipped_at": "2026-10-01 00:16:00",
+    "total_cents": 64852
+  },
+  {
+    "id": 3,
+    "status": "PAID",
+    "shipped_at": null,
+    "total_cents": 25257
+  },
+  {
+    "id": 6,
+    "status": "PAID",
+    "shipped_at": null,
+    "total_cents": 49014
+  }
+]

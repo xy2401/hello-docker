@@ -1,0 +1,14 @@
+[
+  {
+    "app_id": "app-checkout",
+    "daily_limit": 60000,
+    "updated_at_utc": "2026-10-01 09:30:00",
+    "used_calls": 1650
+  },
+  {
+    "app_id": "app-crdb-cdc",
+    "daily_limit": 25000,
+    "updated_at_utc": "2026-10-01 09:30:00",
+    "used_calls": 90
+  }
+]

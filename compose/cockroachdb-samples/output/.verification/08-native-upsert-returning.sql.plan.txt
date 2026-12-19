@@ -1,0 +1,24 @@
+info
+-----------------------------------------------------------------------
+  planning time: 589µs
+  execution time: 1ms
+  distribution: local
+  vectorized: true
+  plan type: custom
+  maximum memory usage: 30 KiB
+  DistSQL network usage: 0 B (0 messages)
+  isolation level: serializable
+  priority: normal
+  quality of service: regular
+
+  • render
+  │
+  └── • upsert
+      │ estimated row count: 2
+      │ into: api_quotas(app_id, daily_limit, used_calls, updated_at)
+      │
+      └── • values
+            sql nodes: n1
+            actual row count: 2
+            execution time: 30µs
+            size: 4 columns, 2 rows

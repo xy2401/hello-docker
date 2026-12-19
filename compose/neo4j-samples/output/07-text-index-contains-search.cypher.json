@@ -1,0 +1,17 @@
+[
+  {
+    "sku": "PRD-DB-01",
+    "title": "Distributed Graph Engine",
+    "revenue": 18500
+  },
+  {
+    "sku": "PRD-DB-02",
+    "title": "Distributed Consensus KV",
+    "revenue": 14200
+  },
+  {
+    "sku": "PRD-OBS-01",
+    "title": "Distributed Trace Collector",
+    "revenue": 12600
+  }
+]

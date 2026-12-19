@@ -1,0 +1,9 @@
+[
+  {
+    "customer_id": "CUST-01",
+    "sku": "PRD-DB-01",
+    "plan_year": 2026,
+    "renew_count": 3,
+    "updated_at": "2026-10-01T01:05:00Z"
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "target_key": "zset:events:timeline",
+  "key_type": "zset",
+  "object_encoding": "listpack",
+  "memory_usage_bytes": 200,
+  "commandlog_entries": [[12,1797668902,5,["HELLO","3"],"127.0.0.1:60966",""],[11,1797668902,42,["ZRANGE","zset:events:timeline","(1790815200","1790812800","BYSCORE","REV","WITHSCORES","LIMIT","0","4"],"127.0.0.1:60956",""],[10,1797668902,7,["HELLO","3"],"127.0.0.1:60956",""],[9,1797668902,4,["COMMANDLOG","RESET","SLOW"],"127.0.0.1:60952",""]]
+}

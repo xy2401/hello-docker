@@ -1,0 +1,3 @@
+# Webhook 原子幂等锁：首次占坑返回 OK，重复投递返回首次占坑消费者 worker-a
+SET lock:webhook:WH-2026-09 worker-a NX EX 900
+SET lock:webhook:WH-2026-09 worker-b NX EX 900 GET

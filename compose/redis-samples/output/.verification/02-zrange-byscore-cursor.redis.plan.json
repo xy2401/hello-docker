@@ -1,0 +1,39 @@
+{
+  "profiler": "SLOWLOG (0 µs threshold) + OBJECT ENCODING + MEMORY USAGE",
+  "target_key": "zset:orders:timeline",
+  "key_type": "zset",
+  "object_encoding": "listpack",
+  "memory_usage_bytes": 200,
+  "total_server_exec_us": 71,
+  "commands_profiled": [
+    {
+      "duration_us": 12,
+      "argv": [
+        "HELLO",
+        "3"
+      ]
+    },
+    {
+      "duration_us": 51,
+      "argv": [
+        "ZRANGE",
+        "zset:orders:timeline",
+        "(1790815200",
+        "1790812800",
+        "BYSCORE",
+        "REV",
+        "WITHSCORES",
+        "LIMIT",
+        "0",
+        "4"
+      ]
+    },
+    {
+      "duration_us": 8,
+      "argv": [
+        "HELLO",
+        "3"
+      ]
+    }
+  ]
+}

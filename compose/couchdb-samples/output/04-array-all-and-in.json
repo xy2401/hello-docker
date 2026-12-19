@@ -1,0 +1,49 @@
+[
+  {
+    "_id": "ORD-0001",
+    "customer_id": "CUST-01",
+    "region": "cn-east",
+    "amount": 520,
+    "tags": [
+      "vip",
+      "annual",
+      "ha"
+    ],
+    "created_at": "2026-10-01T00:05:00Z"
+  },
+  {
+    "_id": "ORD-0002",
+    "customer_id": "CUST-02",
+    "region": "cn-south",
+    "amount": 680,
+    "tags": [
+      "vip",
+      "annual"
+    ],
+    "created_at": "2026-10-01T00:12:00Z"
+  },
+  {
+    "_id": "ORD-0006",
+    "customer_id": "CUST-02",
+    "region": "cn-south",
+    "amount": 860,
+    "tags": [
+      "vip",
+      "annual",
+      "zero-trust"
+    ],
+    "created_at": "2026-10-01T00:31:00Z"
+  },
+  {
+    "_id": "ORD-0010",
+    "customer_id": "CUST-02",
+    "region": "cn-east",
+    "amount": 920,
+    "tags": [
+      "vip",
+      "annual",
+      "enterprise"
+    ],
+    "created_at": "2026-10-01T01:04:00Z"
+  }
+]

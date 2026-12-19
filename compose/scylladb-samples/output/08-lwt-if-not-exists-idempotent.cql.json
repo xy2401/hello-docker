@@ -1,0 +1,9 @@
+[
+  {
+    "[applied]": false,
+    "idempotency_key": "IDEM-EVT-9001",
+    "amount": 520,
+    "order_id": "ORD-0001",
+    "status": "PAID"
+  }
+]

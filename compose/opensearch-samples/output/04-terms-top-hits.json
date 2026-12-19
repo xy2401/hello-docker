@@ -1,0 +1,66 @@
+[
+  {
+    "category": "database",
+    "doc_count": 5,
+    "top_2_orders": [
+      {
+        "price": 890,
+        "title": "Columnar Vector Executor",
+        "order_id": "ORD-0008"
+      },
+      {
+        "price": 620,
+        "title": "Transactional Outbox Engine",
+        "order_id": "ORD-0002"
+      }
+    ]
+  },
+  {
+    "category": "observability",
+    "doc_count": 3,
+    "top_2_orders": [
+      {
+        "price": 670,
+        "title": "Continuous eBPF Profiler",
+        "order_id": "ORD-0014"
+      },
+      {
+        "price": 340,
+        "title": "OpenTelemetry Trace Sampler",
+        "order_id": "ORD-0006"
+      }
+    ]
+  },
+  {
+    "category": "storage",
+    "doc_count": 3,
+    "top_2_orders": [
+      {
+        "price": 720,
+        "title": "Erasure Coding Engine",
+        "order_id": "ORD-0016"
+      },
+      {
+        "price": 540,
+        "title": "Raft Snapshot Replicator",
+        "order_id": "ORD-0010"
+      }
+    ]
+  },
+  {
+    "category": "security",
+    "doc_count": 2,
+    "top_2_orders": [
+      {
+        "price": 780,
+        "title": "Zero Trust KMS Proxy",
+        "order_id": "ORD-0005"
+      },
+      {
+        "price": 260,
+        "title": "WAF Bot Shield",
+        "order_id": "ORD-0009"
+      }
+    ]
+  }
+]

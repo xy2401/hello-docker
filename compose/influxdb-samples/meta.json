@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "id": "influxdb-samples",
+  "title": "InfluxDB 2.7 Flux 时序聚合、宽表透视与 Profiler 剖析示例",
+  "description": "覆盖有界 range() 与 Tag 索引下推加 group() 全局分页、aggregateWindow 空桶补零 (createEmpty + fill)、LOCF 前向填充 (usePrevious)、schema.fieldsAsCols() 单趟宽表透视替代双流 join、按地域分组 top(n: 2) 峰值提取、timedMovingAverage 滑动时间窗平滑、左锚定正则 Tag 索引剪枝以及 to(bucket:) 相同时间戳自然键幂等覆盖写入的实测结果与 profiler/query + profiler/operator 算子耗时剖析。",
+  "runtime": "influxdb",
+  "language": "flux",
+  "outputFormat": "json",
+  "engineUrl": "https://github.com/xy2401/hello-docker/tree/main/compose/influxdb-samples",
+  "compose": "compose.yaml",
+  "importScript": "scripts/seed.sh",
+  "runScript": "scripts/run.sh",
+  "summary": "output/summary.json",
+  "defaultExampleId": "01-tag-prune-sort-limit",
+  "files": [
+    {
+      "id": "01-tag-prune-sort-limit",
+      "title": "有界 range()、Tag 索引下推与 group() 合并流表后全局分页",
+      "category": "筛选与分页",
+      "operation": "range · filter · group · limit",
+      "namespace": "hello / telemetry_lab (api_metrics)",
+      "input": "input/01-tag-prune-sort-limit.flux",
+      "output": "output/01-tag-prune-sort-limit.flux.json",
+      "notes": [
+        "Flux 默认按每组 Tag 序列拆分为多张独立流表（Sub-tables）；若需跨主机全局 Top/分页，务必先调用空参数 group() 合表后再 sort + limit，否则 limit(n: 5) 会在每张子表各取 5 行。"
+      ]
+    },
+    {
+      "id": "02-aggregate-window-gapfill-zero",
+      "title": "aggregateWindow 15 分钟分桶与 createEmpty + fill(value: 0) 空桶补零",
+      "category": "聚合与分桶",
+      "operation": "aggregateWindow · createEmpty · fill(0)",
+      "namespace": "hello / telemetry_lab (api_metrics)",
+      "input": "input/02-aggregate-window-gapfill-zero.flux",
+      "output": "output/02-aggregate-window-gapfill-zero.flux.json",
+      "notes": [
+        "对 00:45 ~ 01:00 采集断流窗口开启 createEmpty: true 生成空桶（_value 为 null），紧接 fill(value: 0) 将空桶请求总量转为 0。注意 aggregateWindow 默认以窗口右边界作为 _time，可用 timeSrc: \"_start\" 改为左边界对齐。"
+      ]
+    },
+    {
+      "id": "03-aggregate-window-locf",
+      "title": "aggregateWindow 均值降采样与 fill(usePrevious: true) LOCF 前向填充",
+      "category": "聚合与分桶",
+      "operation": "aggregateWindow · fill(usePrevious)",
+      "namespace": "hello / telemetry_lab (node_telemetry)",
+      "input": "input/03-aggregate-window-locf.flux",
+      "output": "output/03-aggregate-window-locf.flux.json",
+      "notes": [
+        "针对温度、内存水位等连续状态型指标，在空窗口处使用 fill(usePrevious: true) 延续上一有效桶均值（LOCF），避免折线图骤降为 0 引发误告警。"
+      ]
+    },
+    {
+      "id": "04-fields-as-cols-error-rate",
+      "title": "schema.fieldsAsCols() 单趟宽表透视计算接口错误率（替代高开销 join）",
+      "category": "关联与窗口",
+      "operation": "schema.fieldsAsCols · map",
+      "namespace": "hello / telemetry_lab (api_metrics)",
+      "input": "input/04-fields-as-cols-error-rate.flux",
+      "output": "output/04-fields-as-cols-error-rate.flux.json",
+      "notes": [
+        "同一 Measurement 下多 Field（req_count 与 err_count）对齐计算时，优先一次读取并用 schema.fieldsAsCols()（底层为 pivot）横向展开为宽表列，远快于拆成两路流再 join()。"
+      ]
+    },
+    {
+      "id": "05-group-by-region-topn",
+      "title": "按 region 重分组后使用 top(n: 2) 提取各地域延迟峰值样本",
+      "category": "关联与窗口",
+      "operation": "group(columns) · top(n: 2)",
+      "namespace": "hello / telemetry_lab (api_metrics)",
+      "input": "input/05-group-by-region-topn.flux",
+      "output": "output/05-group-by-region-topn.flux.json",
+      "notes": [
+        "通过 group(columns: [\"region\"]) 将同一地域不同主机合并到同一分组表，再执行 top(n: 2, columns: [\"_value\"]) 一步得到每个地域的 Top-2 慢采样点。"
+      ]
+    },
+    {
+      "id": "06-moving-average-and-spread",
+      "title": "timedMovingAverage 滑动时间窗均值平滑单点毛刺",
+      "category": "聚合与分桶",
+      "operation": "timedMovingAverage",
+      "namespace": "hello / telemetry_lab (api_metrics)",
+      "input": "input/06-moving-average-and-spread.flux",
+      "output": "output/06-moving-average-and-spread.flux.json",
+      "notes": [
+        "先以 15 分钟窗口做基础均值聚合，再用 timedMovingAverage(every: 15m, period: 30m) 按步长 15m 计算过去 30m 滑动均值，用于趋势基线比对。"
+      ]
+    },
+    {
+      "id": "07-prefix-regex-tag-filter",
+      "title": "左锚定正则 =~ /^edge-gw-/ 命中 TSM Tag 倒排索引剪枝",
+      "category": "JSON 与全文检索",
+      "operation": "filter · prefix regex on Tag",
+      "namespace": "hello / telemetry_lab (api_metrics)",
+      "input": "input/07-prefix-regex-tag-filter.flux",
+      "output": "output/07-prefix-regex-tag-filter.flux.json",
+      "notes": [
+        "Tag 列建有 TSM 倒排索引，左锚定前缀正则（/^edge-gw-/）可在存储层下推裁剪 Series；切勿把高基数请求 ID 或大段 JSON 塞入 Tag 导致 Series Cardinality 爆炸。"
+      ]
+    },
+    {
+      "id": "08-idempotent-point-to-bucket",
+      "title": "to(bucket:) 卷起写入与 TSM (measurement + tags + field + time) 自然键幂等覆盖",
+      "category": "幂等写入与并发",
+      "operation": "to(bucket:) · TSM natural key upsert",
+      "namespace": "hello / telemetry_rollup",
+      "input": "input/08-idempotent-point-to-bucket.flux",
+      "output": "output/08-idempotent-point-to-bucket.flux.json",
+      "notes": [
+        "InfluxDB 以 (_measurement, tag_set, _field, _time) 作为物理唯一键；重试任务以相同纳秒时间戳与相同 Tag 集重复调用 to() 写入会自动就地合并覆盖（Last-Write-Wins），不会产生重复采样点。"
+      ]
+    }
+  ]
+}

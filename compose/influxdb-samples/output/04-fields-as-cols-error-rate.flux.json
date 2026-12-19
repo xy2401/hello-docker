@@ -1,0 +1,50 @@
+[
+  {
+    "host": "edge-gw-02",
+    "req_count": 110,
+    "err_count": 9,
+    "error_rate_pct": 8.1818,
+    "_time": "2026-10-01T00:22:00Z",
+    "region": "cn-east"
+  },
+  {
+    "host": "core-pay-01",
+    "req_count": 80,
+    "err_count": 6,
+    "error_rate_pct": 7.5,
+    "_time": "2026-10-01T00:09:00Z",
+    "region": "cn-south"
+  },
+  {
+    "host": "edge-gw-01",
+    "req_count": 140,
+    "err_count": 7,
+    "error_rate_pct": 5,
+    "_time": "2026-10-01T00:12:00Z",
+    "region": "cn-east"
+  },
+  {
+    "host": "data-sync-01",
+    "req_count": 50,
+    "err_count": 2,
+    "error_rate_pct": 4,
+    "_time": "2026-10-01T00:14:00Z",
+    "region": "cn-north"
+  },
+  {
+    "host": "edge-gw-01",
+    "req_count": 185,
+    "err_count": 5,
+    "error_rate_pct": 2.7027,
+    "_time": "2026-10-01T00:32:00Z",
+    "region": "cn-east"
+  },
+  {
+    "host": "edge-gw-01",
+    "req_count": 160,
+    "err_count": 4,
+    "error_rate_pct": 2.5,
+    "_time": "2026-10-01T00:17:00Z",
+    "region": "cn-east"
+  }
+]

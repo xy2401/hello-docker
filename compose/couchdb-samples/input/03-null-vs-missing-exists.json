@@ -1,0 +1,11 @@
+{
+  "selector": {
+    "doc_type": "customer",
+    "$or": [
+      { "coupon_code": { "$eq": null } },
+      { "coupon_code": { "$exists": false } }
+    ]
+  },
+  "fields": ["_id", "name", "tier", "coupon_code", "null_semantics_note"],
+  "execution_stats": true
+}

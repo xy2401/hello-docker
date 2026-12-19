@@ -1,0 +1,28 @@
+{
+  "profiler": "import \"profiler\" (query + operator)",
+  "query": {
+    "TotalDuration_ns": 5397019,
+    "CompileDuration_ns": 329268,
+    "ExecuteDuration_ns": 4997176,
+    "Concurrency": 0,
+    "MaxAllocated_bytes": 3712,
+    "TotalAllocated_bytes": 0
+  },
+  "operators": [
+    {
+      "Type": "*influxdb.readGroupSource",
+      "Label": "ReadGroup8",
+      "Count": 1
+    },
+    {
+      "Type": "*universe.sortLimitTransformation",
+      "Label": "merged_sort4_limit5",
+      "Count": 3
+    },
+    {
+      "Type": "*universe.schemaMutationTransformation",
+      "Label": "keep6",
+      "Count": 3
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+# 非阻塞游标扫描 VIP 会话 Hash 键
+SCAN 0 MATCH session:vip:* COUNT 20 TYPE hash

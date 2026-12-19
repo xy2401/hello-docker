@@ -1,0 +1,58 @@
+Consistency level set to ONE.
+EXPAND set to ON
+TRACING set to ON
+
+@ Row 1
+-------------+---------------------------------
+ tenant_id   | cn-east
+ created_at  | 2026-10-01 00:48:00.000000+0000
+ order_id    | ORD-0008
+ customer_id | CUST-03
+ status      | PAID
+ amount      | 260
+
+@ Row 2
+-------------+---------------------------------
+ tenant_id   | cn-east
+ created_at  | 2026-10-01 00:28:00.000000+0000
+ order_id    | ORD-0005
+ customer_id | CUST-01
+ status      | PAID
+ amount      | 310
+
+@ Row 3
+-------------+---------------------------------
+ tenant_id   | cn-east
+ created_at  | 2026-10-01 00:22:00.000000+0000
+ order_id    | ORD-0004
+ customer_id | CUST-04
+ status      | PAID
+ amount      | 390
+
+@ Row 4
+-------------+---------------------------------
+ tenant_id   | cn-east
+ created_at  | 2026-10-01 00:18:00.000000+0000
+ order_id    | ORD-0003
+ customer_id | CUST-03
+ status      | FAILED
+ amount      | 150
+
+
+(4 rows)
+
+Tracing session: ac4357c0-fb86-11f1-b467-ad725b353d6a
+
+ activity                                                                                                                                                                                                                                                  | timestamp                  | source     | source_elapsed | client
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------------+------------+----------------+-----------
+                                                                                                                                                                                                                                        Execute CQL3 query | 2026-12-19 08:32:05.949000 | 172.18.0.2 |              0 | 127.0.0.1
+ Parsing SELECT tenant_id, created_at, order_id, customer_id, status, amount\nFROM shop_lab.orders_by_tenant\nWHERE tenant_id = 'cn-east'\n  AND (created_at, order_id) < ('2026-10-01 00:50:00+0000', 'ORD-0009')\nLIMIT 4; [Native-Transport-Requests-3] | 2026-12-19 08:32:05.952000 | 172.18.0.2 |           3562 | 127.0.0.1
+                                                                                                                                                                                                         Preparing statement [Native-Transport-Requests-3] | 2026-12-19 08:32:05.954000 | 172.18.0.2 |           4953 | 127.0.0.1
+                                                                                                                                                                                        Executing single-partition query on orders_by_tenant [ReadStage-6] | 2026-12-19 08:32:05.961000 | 172.18.0.2 |          12238 | 127.0.0.1
+                                                                                                                                                                                                                Acquiring sstable references [ReadStage-6] | 2026-12-19 08:32:05.961001 | 172.18.0.2 |          12476 | 127.0.0.1
+                                                                                                                                                                   Skipped 0/1 non-slice-intersecting sstables, included 0 due to tombstones [ReadStage-6] | 2026-12-19 08:32:05.962000 | 172.18.0.2 |          12700 | 127.0.0.1
+                                                                                                                                                                                               Partition index found for sstable 1, size = 0 [ReadStage-6] | 2026-12-19 08:32:05.962001 | 172.18.0.2 |          13098 | 127.0.0.1
+                                                                                                                                                                                                   Merged data from memtables and 1 sstables [ReadStage-6] | 2026-12-19 08:32:05.963000 | 172.18.0.2 |          13752 | 127.0.0.1
+                                                                                                                                                                                                      Read 4 live rows and 0 tombstone cells [ReadStage-6] | 2026-12-19 08:32:05.963001 | 172.18.0.2 |          13897 | 127.0.0.1
+                                                                                                                                                                                                                                          Request complete | 2026-12-19 08:32:05.963489 | 172.18.0.2 |          14489 | 127.0.0.1
+

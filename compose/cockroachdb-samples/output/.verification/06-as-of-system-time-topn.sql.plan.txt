@@ -1,0 +1,55 @@
+info
+--------------------------------------------------------------------------------------------
+  planning time: 402µs
+  execution time: 981µs
+  distribution: local
+  vectorized: true
+  plan type: generic, reused
+  rows decoded from KV: 6 (575 B, 1 gRPC calls)
+  cumulative time spent in KV: 493µs
+  maximum memory usage: 50 KiB
+  DistSQL network usage: 0 B (0 messages)
+  sql cpu time: 107µs
+  isolation level: serializable
+  priority: normal
+  quality of service: regular
+  historical: AS OF SYSTEM TIME 2026-12-19 08:11:42.37507
+
+  • sort
+  │ sql nodes: n1
+  │ actual row count: 4
+  │ execution time: 18µs
+  │ estimated max memory allocated: 10 KiB
+  │ sql cpu time: 18µs
+  │ estimated row count: 2
+  │ order: +category,+row_number
+  │
+  └── • filter
+      │ sql nodes: n1
+      │ actual row count: 4
+      │ execution time: 4µs
+      │ sql cpu time: 4µs
+      │ estimated row count: 2
+      │ filter: row_number <= 2
+      │
+      └── • window
+          │ sql nodes: n1
+          │ actual row count: 6
+          │ execution time: 49µs
+          │ estimated max memory allocated: 10 KiB
+          │ sql cpu time: 49µs
+          │ estimated row count: 6
+          │
+          └── • scan
+                sql nodes: n1
+                kv nodes: n1
+                actual row count: 6
+                KV time: 493µs
+                KV rows decoded: 6
+                KV bytes read: 575 B
+                KV gRPC calls: 1
+                estimated max memory allocated: 20 KiB
+                sql cpu time: 37µs
+                estimated row count: 6 (100% of the table; stats collected 41 seconds ago)
+                table: product_sales@product_sales_pkey
+                spans: FULL SCAN

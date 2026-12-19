@@ -1,0 +1,29 @@
+[
+  {
+    "_id": "ORD-0012",
+    "_score": 2.109,
+    "summary": "Idempotent distributed transaction retry and saga rollback orchestrator",
+    "price": 510,
+    "trace_path": "/svc/order/checkout/retry/saga",
+    "title": "Saga Compensation Coordinator",
+    "order_id": "ORD-0012"
+  },
+  {
+    "_id": "ORD-0002",
+    "_score": 1.9943,
+    "summary": "Reliable distributed transaction retry outbox worker for payment events",
+    "price": 620,
+    "trace_path": "/svc/payment/checkout/retry/v2",
+    "title": "Transactional Outbox Engine",
+    "order_id": "ORD-0002"
+  },
+  {
+    "_id": "ORD-0006",
+    "_score": 1.3128,
+    "summary": "Tail based trace sampling with distributed transaction correlation",
+    "price": 340,
+    "trace_path": "/svc/obs/checkout/retry/sampler",
+    "title": "OpenTelemetry Trace Sampler",
+    "order_id": "ORD-0006"
+  }
+]

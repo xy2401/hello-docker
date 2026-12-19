@@ -1,0 +1,14 @@
+{
+  "size": 5,
+  "_source": ["order_id", "category", "title", "price", "created_at"],
+  "query": {
+    "term": { "status": "PAID" }
+  },
+  "collapse": {
+    "field": "category"
+  },
+  "sort": [
+    { "price": "desc" },
+    { "order_id": "asc" }
+  ]
+}

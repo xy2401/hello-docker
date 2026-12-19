@@ -1,0 +1,7 @@
+{
+  "target_key": "session:vip:CUST-01",
+  "key_type": "hash",
+  "object_encoding": "listpack",
+  "memory_usage_bytes": 136,
+  "commandlog_entries": [[4,1797668902,6,["HELLO","3"],"127.0.0.1:60930",""],[3,1797668902,9,["SCAN","0","MATCH","session:vip:*","COUNT","20","TYPE","hash"],"127.0.0.1:60920",""],[2,1797668902,8,["HELLO","3"],"127.0.0.1:60920",""],[1,1797668902,5,["COMMANDLOG","RESET","SLOW"],"127.0.0.1:60912",""]]
+}

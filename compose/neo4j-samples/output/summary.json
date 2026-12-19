@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 1,
+  "runId": "20261219T081948Z-794",
+  "generatedAt": "2026-12-19T08:20:07.708Z",
+  "status": "completed",
+  "metaSha256": "fc30f65782774b2eeede3d2adccac13d4e94ba1b284e970ef1bdd0d3768e837d",
+  "runnerSha256": "4273f877205815946860f5feafddcfef54086edd7985079e20a3ed257e15d47b",
+  "seedSha256": "deac3553f806b8639a54393f326d3853ea35c29d0d2833236487788c404d9e60",
+  "database": {
+    "engine": "Neo4j 2025.08.0 · Cypher 5 (Slotted Runtime)",
+    "version": "2025.08.0",
+    "before": {
+      "nodes": 36,
+      "relationships": 25,
+      "subscribed_renew_sum": 2
+    },
+    "after": {
+      "nodes": 36,
+      "relationships": 25,
+      "subscribed_renew_sum": 2
+    },
+    "sampleCountsUnchanged": true
+  },
+  "counts": {
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "not-run": 0
+  },
+  "cases": [
+    {
+      "id": "01-range-index-keyset-cursor",
+      "input": "01-range-index-keyset-cursor.cypher",
+      "status": "passed",
+      "inputSha256": "eb4afdb25b562c08f5a9e55ab809206344a8df5aeec5e88e1f7bdff2b4a1e9d6",
+      "output": "01-range-index-keyset-cursor.cypher.json",
+      "outputSha256": "369a945a1ef6b389a7eb539edd892ae01671fd722a562ed951b99e103f1781be",
+      "planOutput": ".verification/01-range-index-keyset-cursor.cypher.plan.txt",
+      "planFormat": "text",
+      "planSha256": "3941715e777db06dcb7bd50fa6c25ecc588e8da04877e1645b1664f7c80c7d21",
+      "execution": {
+        "durationMs": 340.218,
+        "summary": "Projection ← CacheProperties ← Top · 总 DbHits 69",
+        "metrics": [
+          {
+            "label": "返回记录数",
+            "value": 5,
+            "unit": "rows"
+          },
+          {
+            "label": "总 DB Hits",
+            "value": 69,
+            "unit": "hits"
+          },
+          {
+            "label": "全局分配内存",
+            "value": 3328,
+            "unit": "B"
+          }
+        ]
+      }
+    },
+    {
+      "id": "02-unwind-time-bucket-gapfill",
+      "input": "02-unwind-time-bucket-gapfill.cypher",
+      "status": "passed",
+      "inputSha256": "cf474d615367d6860cc526abbf60f9dbf727dd118970b9a843ba208845902cf6",
+      "output": "02-unwind-time-bucket-gapfill.cypher.json",
+      "outputSha256": "9b610e1b988e73676160c437d5d0a5e817637141c676dc409a9e0c9717a5233c",
+      "planOutput": ".verification/02-unwind-time-bucket-gapfill.cypher.plan.txt",
+      "planFormat": "text",
+      "planSha256": "1ee12aede1f5ca1ccfba83f29a0fc62f0ea7d6208a5c4d9d4b57c68d660e784b",
+      "execution": {
+        "durationMs": 249.938,
+        "summary": "Sort ← EagerAggregation ← Apply · 总 DbHits 179",
+        "metrics": [
+          {
+            "label": "返回记录数",
+            "value": 6,
+            "unit": "rows"
+          },
+          {
+            "label": "总 DB Hits",
+            "value": 179,
+            "unit": "hits"
+          },
+          {
+            "label": "全局分配内存",
+            "value": 5984,
+            "unit": "B"
+          }
+        ]
+      }
+    },
+    {
+      "id": "03-scoped-call-lateral-topn",
+      "input": "03-scoped-call-lateral-topn.cypher",
+      "status": "passed",
+      "inputSha256": "bdb158abfe6d1d3f4205c905187a11f12b68d45a83ac0a25e7960089fb078750",
+      "output": "03-scoped-call-lateral-topn.cypher.json",
+      "outputSha256": "51da7b9855e1ecd1b9e996f1a4e0ece1056ab7ba9121e51c7f1bdca409d20fbb",
+      "planOutput": ".verification/03-scoped-call-lateral-topn.cypher.plan.txt",
+      "planFormat": "text",
+      "planSha256": "fc698be1e67048e7c914ba814fdc7c29ed903553f7bfe78257775847be9a6986",
+      "execution": {
+        "durationMs": 219.856,
+        "summary": "Projection ← Sort ← Apply · 总 DbHits 62",
+        "metrics": [
+          {
+            "label": "返回记录数",
+            "value": 4,
+            "unit": "rows"
+          },
+          {
+            "label": "总 DB Hits",
+            "value": 62,
+            "unit": "hits"
+          },
+          {
+            "label": "全局分配内存",
+            "value": 3576,
+            "unit": "B"
+          }
+        ]
+      }
+    },
+    {
+      "id": "04-bounded-varlen-dependency",
+      "input": "04-bounded-varlen-dependency.cypher",
+      "status": "passed",
+      "inputSha256": "6af21f746a39f66c11be07c05b4a4e9f1a2fa63d0d592d284451a0bfec098ee1",
+      "output": "04-bounded-varlen-dependency.cypher.json",
+      "outputSha256": "c165cf7d013fbc6c3674edea3669f640160518a653ee966a243d7498a2f79ca6",
+      "planOutput": ".verification/04-bounded-varlen-dependency.cypher.plan.txt",
+      "planFormat": "text",
+      "planSha256": "d8ce13e70410b2e86beb2fe35d870cb3ba2a5e2d36d934a9a0ddb8d5ada7a62a",
+      "execution": {
+        "durationMs": 243.623,
+        "summary": "Projection ← Sort ← EagerAggregation · 总 DbHits 80",
+        "metrics": [
+          {
+            "label": "返回记录数",
+            "value": 5,
+            "unit": "rows"
+          },
+          {
+            "label": "总 DB Hits",
+            "value": 80,
+            "unit": "hits"
+          },
+          {
+            "label": "全局分配内存",
+            "value": 10344,
+            "unit": "B"
+          }
+        ]
+      }
+    },
+    {
+      "id": "05-shortest-path-routing",
+      "input": "05-shortest-path-routing.cypher",
+      "status": "passed",
+      "inputSha256": "e97872f7be8ec193eb8fe17f8325e265fce11598497c5d878c7b1444e499263c",
+      "output": "05-shortest-path-routing.cypher.json",
+      "outputSha256": "72a573f672962ae3f6f2225a53918f4ac8a86e84d8440f63b52551b7be6f17e7",
+      "planOutput": ".verification/05-shortest-path-routing.cypher.plan.txt",
+      "planFormat": "text",
+      "planSha256": "1efb827417a93232223f42c51b5086917c3264ac1b6be0d9c1bf96c4334233d5",
+      "execution": {
+        "durationMs": 124.524,
+        "summary": "Projection ← ShortestPath ← CartesianProduct · 总 DbHits 15",
+        "metrics": [
+          {
+            "label": "返回记录数",
+            "value": 1,
+            "unit": "rows"
+          },
+          {
+            "label": "总 DB Hits",
+            "value": 15,
+            "unit": "hits"
+          },
+          {
+            "label": "全局分配内存",
+            "value": 3040,
+            "unit": "B"
+          }
+        ]
+      }
+    },
+    {
+      "id": "06-category-collect-topn",
+      "input": "06-category-collect-topn.cypher",
+      "status": "passed",
+      "inputSha256": "66cb825f74f84ce57f00a139f418404b4956dc38248052cb9c182ea55d13be24",
+      "output": "06-category-collect-topn.cypher.json",
+      "outputSha256": "6cf97a2b92c1e71e9e37723849b0c29a2eb1e0677cd6e9388203e261014f184f",
+      "planOutput": ".verification/06-category-collect-topn.cypher.plan.txt",
+      "planFormat": "text",
+      "planSha256": "f6e59d2f0062a91954170a58ac285a03345433a9b7d5cf305a0978ceb32553f5",
+      "execution": {
+        "durationMs": 136.189,
+        "summary": "Projection ← Sort ← Apply · 总 DbHits 47",
+        "metrics": [
+          {
+            "label": "返回记录数",
+            "value": 6,
+            "unit": "rows"
+          },
+          {
+            "label": "总 DB Hits",
+            "value": 47,
+            "unit": "hits"
+          },
+          {
+            "label": "全局分配内存",
+            "value": 4360,
+            "unit": "B"
+          }
+        ]
+      }
+    },
+    {
+      "id": "07-text-index-contains-search",
+      "input": "07-text-index-contains-search.cypher",
+      "status": "passed",
+      "inputSha256": "a040fede49ff21f42877a1165037133f58f6f8b86d2b4ced0796bef16445a9b8",
+      "output": "07-text-index-contains-search.cypher.json",
+      "outputSha256": "1e2e5db7354f13395fa76237af7c89edd98763c44826d7ed7ef8f94c8d7d4c6d",
+      "planOutput": ".verification/07-text-index-contains-search.cypher.plan.txt",
+      "planFormat": "text",
+      "planSha256": "427e5ff91d2fc01cdeaef4ce0330eaebf6c18ce8986faef6a93dc84abc0183a4",
+      "execution": {
+        "durationMs": 114.681,
+        "summary": "Projection ← Sort ← CacheProperties · 总 DbHits 13",
+        "metrics": [
+          {
+            "label": "返回记录数",
+            "value": 3,
+            "unit": "rows"
+          },
+          {
+            "label": "总 DB Hits",
+            "value": 13,
+            "unit": "hits"
+          },
+          {
+            "label": "全局分配内存",
+            "value": 2080,
+            "unit": "B"
+          }
+        ]
+      }
+    },
+    {
+      "id": "08-two-step-merge-idempotent",
+      "input": "08-two-step-merge-idempotent.cypher",
+      "status": "passed",
+      "inputSha256": "c7cb713d4b23482cf9b1fa99eea008f5391d24a5491275c198f82eedd38a0958",
+      "output": "08-two-step-merge-idempotent.cypher.json",
+      "outputSha256": "6e10ec36300c5c8e9402693462217c92ed4aabbb8af775e06f4440f77816046c",
+      "planOutput": ".verification/08-two-step-merge-idempotent.cypher.plan.txt",
+      "planFormat": "text",
+      "planSha256": "9c4a1cf04dfa532a54ee56f1a135e88c4eee2cba05b22311c9b64fac1a41aba7",
+      "execution": {
+        "durationMs": 193.572,
+        "summary": "Projection ← CacheProperties ← Eager · 总 DbHits 10",
+        "metrics": [
+          {
+            "label": "返回记录数",
+            "value": 1,
+            "unit": "rows"
+          },
+          {
+            "label": "总 DB Hits",
+            "value": 10,
+            "unit": "hits"
+          },
+          {
+            "label": "全局分配内存",
+            "value": 5608,
+            "unit": "B"
+          }
+        ]
+      }
+    }
+  ]
+}

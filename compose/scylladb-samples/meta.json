@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "id": "scylladb-samples",
+  "title": "ScyllaDB 2025.2 Shard-per-Core 宽列查询、BYPASS CACHE、本地二级索引与 TRACING 示例",
+  "description": "覆盖单分片复合聚簇键元组游标深分页、BYPASS CACHE 冷数据范围扫描防污染行缓存、单分区聚簇前缀 GROUP BY、STATIC 静态列父子同读、PER PARTITION LIMIT 2 分组 Top-2、ScyllaDB 专属本地二级索引 ((tenant_id), status) 单核命中、WRITETIME 单元格微秒时间戳与非冻结集合检视以及 LWT (IF NOT EXISTS) 线性一致防重的实测结果与带 [shard 0] 核级标识的 TRACING 剖析。",
+  "runtime": "scylladb",
+  "language": "cql",
+  "outputFormat": "json",
+  "engineUrl": "https://github.com/xy2401/hello-docker/tree/main/compose/scylladb-samples",
+  "compose": "compose.yaml",
+  "importScript": "scripts/seed.sh",
+  "runScript": "scripts/run.sh",
+  "summary": "output/summary.json",
+  "defaultExampleId": "01-shard-aware-clustering-cursor",
+  "files": [
+    {
+      "id": "01-shard-aware-clustering-cursor",
+      "title": "Shard-Aware 分区路由 + 复合聚簇键元组游标深分页",
+      "category": "筛选与分页",
+      "operation": "Single-Shard Partition + Tuple Cursor",
+      "namespace": "shop_lab.orders_by_tenant",
+      "input": "input/01-shard-aware-clustering-cursor.cql",
+      "output": "output/01-shard-aware-clustering-cursor.cql.json",
+      "notes": [
+        "ScyllaDB 采用 Seastar Shard-per-Core 架构，带完整分区键 tenant_id 的请求可由驱动直连对应 CPU 核；结合 (created_at, order_id) < (...) 聚簇游标避免高跳过扫描。"
+      ]
+    },
+    {
+      "id": "02-time-bucketed-bypass-cache",
+      "title": "时间分桶分区扫描叠加 ScyllaDB 专属 BYPASS CACHE（防冲刷热行缓存）",
+      "category": "筛选与分页",
+      "operation": "Time-Bucket Partition · BYPASS CACHE",
+      "namespace": "shop_lab.telemetry_by_device_day",
+      "input": "input/02-time-bucketed-bypass-cache.cql",
+      "output": "output/02-time-bucketed-bypass-cache.cql.json",
+      "notes": [
+        "ScyllaDB 使用统一内存行缓存（Row Cache）而不依赖 OS Page Cache；后台巡检或历史冷区间回溯追加 BYPASS CACHE 可绕过缓存写入路径，保护在线热点分区命中率。"
+      ]
+    },
+    {
+      "id": "03-single-partition-group-by",
+      "title": "单分片内沿聚簇键左前缀 bucket_15m 执行零跨核 GROUP BY 聚合",
+      "category": "聚合与分桶",
+      "operation": "GROUP BY clustering prefix",
+      "namespace": "shop_lab.metrics_by_region_bucket",
+      "input": "input/03-single-partition-group-by.cql",
+      "output": "output/03-single-partition-group-by.cql.json",
+      "notes": [
+        "在等值锁定 region 分区后按聚簇前缀 bucket_15m 流式归约，全程在单个 Seastar shard 内顺序完成，不产生跨分片内存拷贝。"
+      ]
+    },
+    {
+      "id": "04-static-column-parent-child",
+      "title": "STATIC 静态列一次读取客户头部信息与最新订单明细",
+      "category": "关联与窗口",
+      "operation": "STATIC columns · single-partition read",
+      "namespace": "shop_lab.customer_order_timeline",
+      "input": "input/04-static-column-parent-child.cql",
+      "output": "output/04-static-column-parent-child.cql.json",
+      "notes": [
+        "将客户姓名与等级建模为分区级 STATIC 列，配合聚簇倒序 LIMIT 3 在一次单核磁盘/缓存读取中同时返回父子两层数据。"
+      ]
+    },
+    {
+      "id": "05-per-partition-limit-topn",
+      "title": "PER PARTITION LIMIT 2 多品类预排序分组 Top-2 短路读取",
+      "category": "关联与窗口",
+      "operation": "IN (...) · PER PARTITION LIMIT 2",
+      "namespace": "shop_lab.top_products_by_category",
+      "input": "input/05-per-partition-limit-topn.cql",
+      "output": "output/05-per-partition-limit-topn.cql.json",
+      "notes": [
+        "利用 CLUSTERING ORDER BY (revenue DESC, sku ASC) 物理预排序，每个品类分区仅读取头部 2 行即停止扫描。"
+      ]
+    },
+    {
+      "id": "06-local-secondary-index-lookup",
+      "title": "ScyllaDB 本地二级索引 ((tenant_id), status) 单分片精准过滤（免全集群散射）",
+      "category": "JSON 与全文检索",
+      "operation": "Local Secondary Index ((pk), col)",
+      "namespace": "shop_lab.orders_by_tenant",
+      "input": "input/06-local-secondary-index-lookup.cql",
+      "output": "output/06-local-secondary-index-lookup.cql.json",
+      "notes": [
+        "全局二级索引在高并发下易退化为跨节点读放大；ScyllaDB 支持 CREATE INDEX ON tbl ((tenant_id), status) 本地二级索引，将底层物化索引表与主表对齐在同一分区键与同一 CPU Shard 上。"
+      ]
+    },
+    {
+      "id": "07-writetime-and-collection-meta",
+      "title": "WRITETIME 单元格微秒时间戳与非冻结 SET 标签集合元数据检视",
+      "category": "JSON 与全文检索",
+      "operation": "WRITETIME(col) · SET<TEXT>",
+      "namespace": "shop_lab.orders_by_tenant",
+      "input": "input/07-writetime-and-collection-meta.cql",
+      "output": "output/07-writetime-and-collection-meta.cql.json",
+      "notes": [
+        "宽列引擎以单元格微秒时间戳裁决并发冲突（Last-Write-Wins）；WRITETIME(amount) 可直接观测单元格物理写入时刻，同时读取小基数非冻结 SET 标签。"
+      ]
+    },
+    {
+      "id": "08-lwt-if-not-exists-idempotent",
+      "title": "轻量级事务 INSERT ... IF NOT EXISTS 线性一致幂等防重与 [applied] 校验",
+      "category": "幂等写入与并发",
+      "operation": "LWT · IF NOT EXISTS",
+      "namespace": "shop_lab.payment_idempotency",
+      "input": "input/08-lwt-if-not-exists-idempotent.cql",
+      "output": "output/08-lwt-if-not-exists-idempotent.cql.json",
+      "notes": [
+        "对已生效幂等键重复执行 INSERT ... IF NOT EXISTS 时，条件不成立返回 [applied] = False 并回传当前存储行，保证扣款/发券接口严格单次生效。"
+      ]
+    }
+  ]
+}

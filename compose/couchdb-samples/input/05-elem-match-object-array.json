@@ -1,0 +1,16 @@
+{
+  "selector": {
+    "doc_type": "order",
+    "status": "PAID",
+    "items": {
+      "$elemMatch": {
+        "category": "database",
+        "qty": { "$gte": 2 },
+        "unit_price": { "$gte": 200 }
+      }
+    }
+  },
+  "fields": ["_id", "customer_id", "amount", "items"],
+  "use_index": ["ddoc-orders", "idx-type-status-created"],
+  "execution_stats": true
+}

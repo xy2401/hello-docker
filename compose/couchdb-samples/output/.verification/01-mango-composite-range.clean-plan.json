@@ -1,0 +1,80 @@
+{
+  "dbname": "shop_lab",
+  "index": {
+    "ddoc": "_design/ddoc-orders",
+    "name": "idx-type-status-created",
+    "type": "json",
+    "def": {
+      "fields": [
+        {
+          "doc_type": "asc"
+        },
+        {
+          "status": "asc"
+        },
+        {
+          "created_at": "asc"
+        }
+      ]
+    }
+  },
+  "mrargs": {
+    "start_key": [
+      "order",
+      "PAID",
+      "2026-10-01T00:00:00Z"
+    ],
+    "end_key": [
+      "order",
+      "PAID",
+      "2026-10-01T00:45:00Z",
+      "<MAX>"
+    ],
+    "direction": "fwd",
+    "include_docs": true
+  },
+  "selector": {
+    "$and": [
+      {
+        "doc_type": {
+          "$eq": "order"
+        }
+      },
+      {
+        "status": {
+          "$eq": "PAID"
+        }
+      },
+      {
+        "$and": [
+          {
+            "created_at": {
+              "$gte": "2026-10-01T00:00:00Z"
+            }
+          },
+          {
+            "created_at": {
+              "$lt": "2026-10-01T00:45:00Z"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "opts": {
+    "use_index": [
+      "ddoc-orders",
+      "idx-type-status-created"
+    ],
+    "limit": 5,
+    "BookmarkReturned": true
+  },
+  "warning": null,
+  "execution_stats": {
+    "total_keys_examined": 6,
+    "total_docs_examined": 6,
+    "total_quorum_docs_examined": 0,
+    "results_returned": 5,
+    "execution_time_ms": 5.794
+  }
+}

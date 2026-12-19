@@ -1,0 +1,27 @@
+[
+  {
+    "seq": 1,
+    "matched_key": "order:paid:ORD-0001",
+    "next_cursor": "0"
+  },
+  {
+    "seq": 2,
+    "matched_key": "order:paid:ORD-0002",
+    "next_cursor": "0"
+  },
+  {
+    "seq": 3,
+    "matched_key": "order:paid:ORD-0004",
+    "next_cursor": "0"
+  },
+  {
+    "seq": 4,
+    "matched_key": "order:paid:ORD-0006",
+    "next_cursor": "0"
+  },
+  {
+    "seq": 5,
+    "matched_key": "order:paid:ORD-0007",
+    "next_cursor": "0"
+  }
+]

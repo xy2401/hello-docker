@@ -1,0 +1,58 @@
+[
+  {
+    "avg_latency_ms": 114.5,
+    "bucket_utc": "2026-10-01 00:00:00",
+    "error_5xx": 5,
+    "total_requests": 64,
+    "unique_clients": 64
+  },
+  {
+    "avg_latency_ms": 124.4,
+    "bucket_utc": "2026-10-01 00:15:00",
+    "error_5xx": 5,
+    "total_requests": 64,
+    "unique_clients": 64
+  },
+  {
+    "avg_latency_ms": 120.5,
+    "bucket_utc": "2026-10-01 00:30:00",
+    "error_5xx": 6,
+    "total_requests": 64,
+    "unique_clients": 64
+  },
+  {
+    "avg_latency_ms": null,
+    "bucket_utc": "2026-10-01 00:45:00",
+    "error_5xx": 0,
+    "total_requests": 0,
+    "unique_clients": 0
+  },
+  {
+    "avg_latency_ms": 129.1,
+    "bucket_utc": "2026-10-01 01:00:00",
+    "error_5xx": 6,
+    "total_requests": 64,
+    "unique_clients": 64
+  },
+  {
+    "avg_latency_ms": 114.9,
+    "bucket_utc": "2026-10-01 01:15:00",
+    "error_5xx": 6,
+    "total_requests": 64,
+    "unique_clients": 64
+  },
+  {
+    "avg_latency_ms": 124.8,
+    "bucket_utc": "2026-10-01 01:30:00",
+    "error_5xx": 5,
+    "total_requests": 64,
+    "unique_clients": 64
+  },
+  {
+    "avg_latency_ms": 116.4,
+    "bucket_utc": "2026-10-01 01:45:00",
+    "error_5xx": 5,
+    "total_requests": 51,
+    "unique_clients": 51
+  }
+]

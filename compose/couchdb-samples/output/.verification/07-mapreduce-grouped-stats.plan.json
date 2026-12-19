@@ -1,0 +1,7 @@
+{
+  "endpoint": "POST /shop_lab/_design/analytics/_view/sales_by_category_bucket",
+  "engine": "mapreduce_btree_view",
+  "reducer": "_stats (native Erlang)",
+  "elapsed_ms": 9.688,
+  "design_info": {"name":"analytics","view_index":{"updates_pending":{"minimum":0,"preferred":0,"total":0},"waiting_commit":true,"waiting_clients":0,"updater_running":false,"update_seq":17,"sizes":{"file":697,"external":471,"active":595},"signature":"fc350afb6350020b1b5d0cde06ff4c0a","purge_seq":0,"language":"javascript","compact_running":false,"collator_versions":["153.128"]}}
+}

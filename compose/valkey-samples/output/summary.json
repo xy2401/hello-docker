@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 1,
+  "runId": "20261219T082822Z-39",
+  "generatedAt": "2026-12-19T08:28:22.605Z",
+  "status": "completed",
+  "metaSha256": "63d3ac0e00c2ba8675a027400669173c64bf0ca3d2158c04a9f402d2c996d628",
+  "runnerSha256": "40130c1d478976f2af7d443fb7d4352a61b82a7f776a2c5b2a3b2e4301af987d",
+  "seedSha256": "cc42bcfa424a79d2ef8c2d48173a0b4466a37e247c7a0e61315ea013944b3001",
+  "database": {
+    "engine": "Valkey 9.0.5 · Field-TTL & Stream Engine",
+    "version": "9.0.5",
+    "before": {
+      "dbsize": 11,
+      "stream_len": 3,
+      "cust01_otp_httl": -1
+    },
+    "after": {
+      "dbsize": 11,
+      "stream_len": 3,
+      "cust01_otp_httl": -1
+    },
+    "sampleCountsUnchanged": true
+  },
+  "counts": {
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "not-run": 0
+  },
+  "cases": [
+    {
+      "id": "01-scan-prefix-type-cursor",
+      "input": "01-scan-prefix-type-cursor.redis",
+      "status": "passed",
+      "inputSha256": "1adeb720c319445f084c89936a97edecd11feb78d9784d88ee4418fce423fa99",
+      "output": "01-scan-prefix-type-cursor.redis.json",
+      "outputSha256": "930902f135bfb0f9ea248efb8a1cec56bca71919f89fdf9531552c60dd260443",
+      "planOutput": ".verification/01-scan-prefix-type-cursor.redis.plan.json",
+      "planFormat": "json",
+      "planSha256": "34bad7b1c117c54bc5e379efed77e13557c0746ccfb9751a94b7c3f4efe227da",
+      "execution": {
+        "durationMs": 0.023,
+        "summary": "编码 listpack (hash) · COMMANDLOG 23 µs",
+        "metrics": [
+          {
+            "label": "执行指令数",
+            "value": 1,
+            "unit": "cmds"
+          },
+          {
+            "label": "服务端耗时",
+            "value": 23,
+            "unit": "µs"
+          },
+          {
+            "label": "目标键内存",
+            "value": 136,
+            "unit": "B"
+          }
+        ]
+      }
+    },
+    {
+      "id": "02-zrange-byscore-cursor",
+      "input": "02-zrange-byscore-cursor.redis",
+      "status": "passed",
+      "inputSha256": "337e16b3b3de9a1d44069d857a2c3ddaf07a376351f22ad069441a913a8e58c8",
+      "output": "02-zrange-byscore-cursor.redis.json",
+      "outputSha256": "142fd6026beeba795470287b901e677fe87df1646d202cd4237e5d1392a37050",
+      "planOutput": ".verification/02-zrange-byscore-cursor.redis.plan.json",
+      "planFormat": "json",
+      "planSha256": "51a7ed2b804d6c6fdfb820c9a1d42cb111a0ba46d96253a53f8c1df39c5c48fd",
+      "execution": {
+        "durationMs": 0.054,
+        "summary": "编码 listpack (zset) · COMMANDLOG 54 µs",
+        "metrics": [
+          {
+            "label": "执行指令数",
+            "value": 1,
+            "unit": "cmds"
+          },
+          {
+            "label": "服务端耗时",
+            "value": 54,
+            "unit": "µs"
+          },
+          {
+            "label": "目标键内存",
+            "value": 200,
+            "unit": "B"
+          }
+        ]
+      }
+    },
+    {
+      "id": "03-hexpire-field-level-ttl",
+      "input": "03-hexpire-field-level-ttl.redis",
+      "status": "passed",
+      "inputSha256": "777bcf18a30e907c6316d61d2eae8587a9c2f3dade38817dbc5bca669920a89e",
+      "output": "03-hexpire-field-level-ttl.redis.json",
+      "outputSha256": "5e9a2dbb7ced193128a9b9d2babd41d62854112ae1bf679fc343b2918edebc6d",
+      "planOutput": ".verification/03-hexpire-field-level-ttl.redis.plan.json",
+      "planFormat": "json",
+      "planSha256": "43dd40c7271f4cf21d0e28c3e18d47fa22ed0c4b75989e0feaa57d3f85714b47",
+      "execution": {
+        "durationMs": 0.046,
+        "summary": "编码 hashtable (hash) · COMMANDLOG 46 µs",
+        "metrics": [
+          {
+            "label": "执行指令数",
+            "value": 2,
+            "unit": "cmds"
+          },
+          {
+            "label": "服务端耗时",
+            "value": 46,
+            "unit": "µs"
+          },
+          {
+            "label": "目标键内存",
+            "value": 336,
+            "unit": "B"
+          }
+        ]
+      }
+    },
+    {
+      "id": "04-hmget-15m-bucket-gapfill",
+      "input": "04-hmget-15m-bucket-gapfill.redis",
+      "status": "passed",
+      "inputSha256": "8faca6d61ff0dee879cc11ae16a96901ecd797ceef03838011d4cf50d4620438",
+      "output": "04-hmget-15m-bucket-gapfill.redis.json",
+      "outputSha256": "fbb54c7c97dac1930d00efaa5dc07f0bfccc143b4cd72c0923b4ee6d02aba7cb",
+      "planOutput": ".verification/04-hmget-15m-bucket-gapfill.redis.plan.json",
+      "planFormat": "json",
+      "planSha256": "5fc2a83b8a81adac86ca93fcb0b0f8d3b19e76f41f7f98fe5e0f004cfb35da04",
+      "execution": {
+        "durationMs": 0.022,
+        "summary": "编码 listpack (hash) · COMMANDLOG 22 µs",
+        "metrics": [
+          {
+            "label": "执行指令数",
+            "value": 1,
+            "unit": "cmds"
+          },
+          {
+            "label": "服务端耗时",
+            "value": 22,
+            "unit": "µs"
+          },
+          {
+            "label": "目标键内存",
+            "value": 112,
+            "unit": "B"
+          }
+        ]
+      }
+    },
+    {
+      "id": "05-hyperloglog-uv-estimate",
+      "input": "05-hyperloglog-uv-estimate.redis",
+      "status": "passed",
+      "inputSha256": "5481de9547db8e4a6e5a5512ff9aea3a09a8a62b191bbda75c47108a0d515aed",
+      "output": "05-hyperloglog-uv-estimate.redis.json",
+      "outputSha256": "3443537bb610e492d036cb886f94a6e086f59f0893ad19e977b1ffa45f961b73",
+      "planOutput": ".verification/05-hyperloglog-uv-estimate.redis.plan.json",
+      "planFormat": "json",
+      "planSha256": "caaa71b3e83283ac028e8e2beb50210f87799cd96f1cfa47a635f1c7f4068e91",
+      "execution": {
+        "durationMs": 0.081,
+        "summary": "编码 raw (string) · COMMANDLOG 81 µs",
+        "metrics": [
+          {
+            "label": "执行指令数",
+            "value": 3,
+            "unit": "cmds"
+          },
+          {
+            "label": "服务端耗时",
+            "value": 81,
+            "unit": "µs"
+          },
+          {
+            "label": "目标键内存",
+            "value": 88,
+            "unit": "B"
+          }
+        ]
+      }
+    },
+    {
+      "id": "06-zinter-leaderboard-topn",
+      "input": "06-zinter-leaderboard-topn.redis",
+      "status": "passed",
+      "inputSha256": "5616e00f87d93d8490aa2bf2c1d9bef5802b55324f3defecf80a4e6a13cd6751",
+      "output": "06-zinter-leaderboard-topn.redis.json",
+      "outputSha256": "3f28ff38883830b3388c04c72e74bb396463af927e049756d89ea2c397ae880f",
+      "planOutput": ".verification/06-zinter-leaderboard-topn.redis.plan.json",
+      "planFormat": "json",
+      "planSha256": "f18d5272b37b9fe01c3fe1cd9a87cb1600745343f18b8996e50a7f883d7ff534",
+      "execution": {
+        "durationMs": 0.058,
+        "summary": "编码 listpack (zset) · COMMANDLOG 58 µs",
+        "metrics": [
+          {
+            "label": "执行指令数",
+            "value": 1,
+            "unit": "cmds"
+          },
+          {
+            "label": "服务端耗时",
+            "value": 58,
+            "unit": "µs"
+          },
+          {
+            "label": "目标键内存",
+            "value": 136,
+            "unit": "B"
+          }
+        ]
+      }
+    },
+    {
+      "id": "07-set-nx-ex-get-idempotent",
+      "input": "07-set-nx-ex-get-idempotent.redis",
+      "status": "passed",
+      "inputSha256": "37adefa7ed85e0a01854944a8035ae33f498e046060b487744a50bf5db50a51e",
+      "output": "07-set-nx-ex-get-idempotent.redis.json",
+      "outputSha256": "0a99183c07203bd3d91e2d34f0f12d9ed417eb531d883c7927683a51c1a00c25",
+      "planOutput": ".verification/07-set-nx-ex-get-idempotent.redis.plan.json",
+      "planFormat": "json",
+      "planSha256": "5cd2d83e633ca9a2dde5237522463605d61507a38f8ecf207ea722cb1fd60399",
+      "execution": {
+        "durationMs": 0.045,
+        "summary": "编码 embstr (string) · COMMANDLOG 45 µs",
+        "metrics": [
+          {
+            "label": "执行指令数",
+            "value": 2,
+            "unit": "cmds"
+          },
+          {
+            "label": "服务端耗时",
+            "value": 45,
+            "unit": "µs"
+          },
+          {
+            "label": "目标键内存",
+            "value": 64,
+            "unit": "B"
+          }
+        ]
+      }
+    },
+    {
+      "id": "08-xadd-xreadgroup-stream",
+      "input": "08-xadd-xreadgroup-stream.redis",
+      "status": "passed",
+      "inputSha256": "13be4e91e4997553166bfda882d1aa5e756ee3764f32e5a813cfd69eea98b353",
+      "output": "08-xadd-xreadgroup-stream.redis.json",
+      "outputSha256": "e0a48452009e25e08a51cf69eba4c8d986c07104b68ca4697957eb904e7e93ae",
+      "planOutput": ".verification/08-xadd-xreadgroup-stream.redis.plan.json",
+      "planFormat": "json",
+      "planSha256": "13b54614a040da0a565556fde146e19a97f1453b7f69cc174ed14518fa080e0f",
+      "execution": {
+        "durationMs": 0.055,
+        "summary": "编码 stream (stream) · COMMANDLOG 55 µs",
+        "metrics": [
+          {
+            "label": "执行指令数",
+            "value": 2,
+            "unit": "cmds"
+          },
+          {
+            "label": "服务端耗时",
+            "value": 55,
+            "unit": "µs"
+          },
+          {
+            "label": "目标键内存",
+            "value": 4744,
+            "unit": "B"
+          }
+        ]
+      }
+    }
+  ]
+}

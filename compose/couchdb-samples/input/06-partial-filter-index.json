@@ -1,0 +1,19 @@
+{
+  "selector": {
+    "doc_type": "order",
+    "status": "PAID",
+    "amount": {
+      "$gte": 400
+    },
+    "created_at": {
+      "$gte": "2026-10-01T00:00:00Z"
+    }
+  },
+  "fields": ["_id", "customer_id", "category", "amount", "created_at"],
+  "sort": [
+    { "amount": "desc" },
+    { "created_at": "desc" }
+  ],
+  "use_index": ["ddoc-partial-high-value", "idx-paid-high-amount"],
+  "execution_stats": true
+}

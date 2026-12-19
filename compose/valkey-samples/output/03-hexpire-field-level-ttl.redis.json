@@ -1,0 +1,17 @@
+[
+  {
+    "hash_field": "tier",
+    "httl_seconds": -1,
+    "meaning": "-1 表示该 Hash 字段无过期时间（永久保留）"
+  },
+  {
+    "hash_field": "otp_token",
+    "httl_seconds": 1800,
+    "meaning": "正整数表示该 Hash 字段独立剩余存活秒数"
+  },
+  {
+    "hash_field": "nonexistent_field",
+    "httl_seconds": -2,
+    "meaning": "-2 表示该字段在 Hash 中不存在"
+  }
+]

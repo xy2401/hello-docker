@@ -1,0 +1,17 @@
+[
+  {
+    "step": 1,
+    "command": "PFCOUNT hll:uv:cn-east",
+    "reply": 6
+  },
+  {
+    "step": 2,
+    "command": "PFCOUNT hll:uv:cn-south",
+    "reply": 5
+  },
+  {
+    "step": 3,
+    "command": "PFCOUNT hll:uv:cn-east hll:uv:cn-south",
+    "reply": 9
+  }
+]

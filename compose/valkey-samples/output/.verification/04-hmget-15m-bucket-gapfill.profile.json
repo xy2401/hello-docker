@@ -1,0 +1,7 @@
+{
+  "target_key": "metrics:15m:edge-gw-01",
+  "key_type": "hash",
+  "object_encoding": "listpack",
+  "memory_usage_bytes": 112,
+  "commandlog_entries": [[34,1797668902,7,["HELLO","3"],"127.0.0.1:32868",""],[33,1797668902,6,["HMGET","metrics:15m:edge-gw-01","00:00","00:15","00:30","00:45","01:00","01:15"],"127.0.0.1:32858",""],[32,1797668902,9,["HELLO","3"],"127.0.0.1:32858",""],[31,1797668902,5,["COMMANDLOG","RESET","SLOW"],"127.0.0.1:32844",""]]
+}

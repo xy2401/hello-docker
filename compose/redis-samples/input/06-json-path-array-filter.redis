@@ -1,0 +1,2 @@
+# Redis 8.2 原生内置 JSON.MGET + JSONPath 单元素多条件匹配（剔除 ORD-0004 跨元素假阳性）
+JSON.MGET doc:order:ORD-0001 doc:order:ORD-0002 doc:order:ORD-0004 '$.items[?(@.qty>=2 && @.unit_price>=200)]'

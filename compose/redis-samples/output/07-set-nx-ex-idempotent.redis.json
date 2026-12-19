@@ -1,0 +1,17 @@
+[
+  {
+    "step": 1,
+    "command": "SET idem:pay:EVT-9001 APPLIED NX EX 3600",
+    "reply": "OK"
+  },
+  {
+    "step": 2,
+    "command": "SET idem:pay:EVT-9001 DUPLICATE_RETRY NX EX 3600 GET",
+    "reply": "APPLIED"
+  },
+  {
+    "step": 3,
+    "command": "TTL idem:pay:EVT-9001",
+    "reply": 3600
+  }
+]

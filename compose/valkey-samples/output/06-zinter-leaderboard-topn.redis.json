@@ -1,0 +1,17 @@
+[
+  {
+    "rank": 1,
+    "member": "SKU-RDMA-CACHE",
+    "score": 627
+  },
+  {
+    "rank": 2,
+    "member": "SKU-STREAM-BUS",
+    "score": 686
+  },
+  {
+    "rank": 3,
+    "member": "SKU-VALKEY-HA",
+    "score": 767.5
+  }
+]

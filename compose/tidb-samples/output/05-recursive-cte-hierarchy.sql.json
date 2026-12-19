@@ -1,0 +1,32 @@
+[
+  {
+    "node_id": 1,
+    "node_name": "分布式网关层",
+    "depth": 1,
+    "visited_path": "/1/"
+  },
+  {
+    "node_id": 2,
+    "node_name": "TiDB SQL 计算层",
+    "depth": 2,
+    "visited_path": "/1/2/"
+  },
+  {
+    "node_id": 3,
+    "node_name": "PD 调度与 TSO 授时层",
+    "depth": 2,
+    "visited_path": "/1/3/"
+  },
+  {
+    "node_id": 4,
+    "node_name": "TiKV Raft 存储层",
+    "depth": 3,
+    "visited_path": "/1/2/4/"
+  },
+  {
+    "node_id": 5,
+    "node_name": "TiFlash MPP 列存层",
+    "depth": 3,
+    "visited_path": "/1/2/5/"
+  }
+]

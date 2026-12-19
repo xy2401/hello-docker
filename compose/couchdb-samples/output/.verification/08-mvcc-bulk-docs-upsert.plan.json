@@ -1,0 +1,9 @@
+{
+  "endpoint": "POST /shop_lab_tx/_bulk_docs",
+  "concurrency_model": "MVCC _id + _rev optimistic concurrency (non-atomic per-doc conflict isolation)",
+  "elapsed_ms": 25.023,
+  "tx_db_snapshot_before_rollback": {"total_rows":2,"offset":0,"rows":[
+{"id":"TX-IDEMPOTENT-01","key":"TX-IDEMPOTENT-01","value":{"rev":"1-cb8727c33a78e308a1d796a4aaea7811"},"doc":{"_id":"TX-IDEMPOTENT-01","_rev":"1-cb8727c33a78e308a1d796a4aaea7811","event_id":"EVT-9001","tenant":"cn-east","status":"APPLIED","amount":260}},
+{"id":"TX-IDEMPOTENT-02","key":"TX-IDEMPOTENT-02","value":{"rev":"1-67ea7ca2639a4ca423c7911418c2b2ff"},"doc":{"_id":"TX-IDEMPOTENT-02","_rev":"1-67ea7ca2639a4ca423c7911418c2b2ff","event_id":"EVT-9002","tenant":"cn-south","status":"APPLIED","amount":420}}
+]}
+}

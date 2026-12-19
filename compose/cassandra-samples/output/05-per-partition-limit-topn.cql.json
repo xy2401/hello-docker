@@ -1,0 +1,38 @@
+[
+  {
+    "category": "database",
+    "revenue": 19200,
+    "sku": "SKU-CASS-SAI",
+    "title": "Storage-Attached Index Engine"
+  },
+  {
+    "category": "database",
+    "revenue": 15800,
+    "sku": "SKU-PAXOS-KV",
+    "title": "Linearizable LWT Consensus"
+  },
+  {
+    "category": "observability",
+    "revenue": 13400,
+    "sku": "SKU-TRACE-AGENT",
+    "title": "Coordinator Trace Collector"
+  },
+  {
+    "category": "observability",
+    "revenue": 9100,
+    "sku": "SKU-METRIC-EXPORTER",
+    "title": "JMX Prometheus Exporter"
+  },
+  {
+    "category": "security",
+    "revenue": 16100,
+    "sku": "SKU-MTLS-MESH",
+    "title": "Internode mTLS Guard"
+  },
+  {
+    "category": "security",
+    "revenue": 11500,
+    "sku": "SKU-AUDIT-LOG",
+    "title": "CQL Audit Trail Sink"
+  }
+]

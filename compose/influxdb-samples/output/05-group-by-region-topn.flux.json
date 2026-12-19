@@ -1,0 +1,44 @@
+[
+  {
+    "_time": "2026-10-01T00:22:00Z",
+    "_value": 92.8,
+    "host": "edge-gw-02",
+    "region": "cn-east",
+    "route": "/api/v2/payments"
+  },
+  {
+    "_time": "2026-10-01T00:12:00Z",
+    "_value": 65.2,
+    "host": "edge-gw-01",
+    "region": "cn-east",
+    "route": "/api/v2/payments"
+  },
+  {
+    "_time": "2026-10-01T00:14:00Z",
+    "_value": 210,
+    "host": "data-sync-01",
+    "region": "cn-north",
+    "route": "/api/v1/export"
+  },
+  {
+    "_time": "2026-10-01T00:37:00Z",
+    "_value": 175.5,
+    "host": "data-sync-01",
+    "region": "cn-north",
+    "route": "/api/v1/export"
+  },
+  {
+    "_time": "2026-10-01T00:09:00Z",
+    "_value": 118.4,
+    "host": "core-pay-01",
+    "region": "cn-south",
+    "route": "/api/v2/checkout"
+  },
+  {
+    "_time": "2026-10-01T01:07:00Z",
+    "_value": 81,
+    "host": "core-pay-01",
+    "region": "cn-south",
+    "route": "/api/v2/checkout"
+  }
+]

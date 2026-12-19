@@ -1,0 +1,1 @@
+{"command":"SCAN 0 MATCH order:paid:* COUNT 20 TYPE hash","reply":["0",["order:paid:ORD-0001","order:paid:ORD-0002","order:paid:ORD-0004","order:paid:ORD-0007","order:paid:ORD-0006"]]}

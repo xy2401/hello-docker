@@ -1,0 +1,20 @@
+name: hello-docker-neo4j
+
+services:
+  neo4j:
+    image: neo4j:2025.08.0-community@sha256:cb225f5256e8a0c14efd9439cf870346857f1c5a3df1fdd11a3e9c91a857a43f
+    container_name: hello-docker-neo4j
+    environment:
+      NEO4J_AUTH: "neo4j/Hello_sql_2026!"
+      NEO4J_server_memory_heap_initial__size: "512m"
+      NEO4J_server_memory_heap_max__size: "512m"
+      NEO4J_server_memory_pagecache_size: "256m"
+    ports:
+      - "127.0.0.1:27474:7474"
+      - "127.0.0.1:27687:7687"
+    volumes:
+      - neo4j-data:/data
+      - .:/workspace
+
+volumes:
+  neo4j-data:

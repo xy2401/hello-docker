@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "id": "valkey-samples",
+  "title": "Valkey 9.0 字段级 Hash TTL (HEXPIRE)、Stream 消费组与 COMMANDLOG 剖析示例",
+  "description": "覆盖 SCAN 非阻塞类型游标、ZRANGE BYSCORE REV 开区间深分页、Valkey 9.0 标志性 Hash 字段级过期 HEXPIRE / HTTL 三态区分、HMGET 15 分钟分桶与缺桶 null 对齐、PFCOUNT 跨地域 HyperLogLog 并集去重、ZINTER 多维加权排行榜、SET NX EX GET 原子幂等锁以及 Stream 消费组 XREADGROUP + XPENDING 的实测结果与 COMMANDLOG SLOW 微秒耗时 + OBJECT ENCODING / MEMORY USAGE 剖析。",
+  "runtime": "valkey",
+  "language": "redis",
+  "outputFormat": "json",
+  "engineUrl": "https://github.com/xy2401/hello-docker/tree/main/compose/valkey-samples",
+  "compose": "compose.yaml",
+  "importScript": "scripts/seed.sh",
+  "runScript": "scripts/run.sh",
+  "summary": "output/summary.json",
+  "defaultExampleId": "01-scan-prefix-type-cursor",
+  "files": [
+    {
+      "id": "01-scan-prefix-type-cursor",
+      "title": "SCAN 非阻塞前缀与 TYPE hash 游标遍历活跃会话",
+      "category": "筛选与分页",
+      "operation": "SCAN · MATCH · TYPE",
+      "namespace": "db0 (session:vip:*)",
+      "input": "input/01-scan-prefix-type-cursor.redis",
+      "output": "output/01-scan-prefix-type-cursor.redis.json",
+      "notes": [
+        "通过 SCAN 0 MATCH session:vip:* COUNT 20 TYPE hash 渐进式扫描，避免 KEYS * 阻塞单线程/多 I/O 线程命令分发。"
+      ]
+    },
+    {
+      "id": "02-zrange-byscore-cursor",
+      "title": "ZRANGE BYSCORE REV 开区间分数游标翻页",
+      "category": "筛选与分页",
+      "operation": "ZRANGE · BYSCORE · REV · LIMIT",
+      "namespace": "db0 (zset:events:timeline)",
+      "input": "input/02-zrange-byscore-cursor.redis",
+      "output": "output/02-zrange-byscore-cursor.redis.json",
+      "notes": [
+        "使用开区间上限 (1790815200 跳过上一页最后一条时间戳，配合 LIMIT 0 4 稳定拉取下一页事件。"
+      ]
+    },
+    {
+      "id": "03-hexpire-field-level-ttl",
+      "title": "Valkey 9.0 Hash 字段级过期 HEXPIRE 与 HTTL 三态（-1 永不过期 / 正数秒 / -2 缺失）",
+      "category": "筛选与分页",
+      "operation": "HEXPIRE · NX · HTTL",
+      "namespace": "db0 (session:vip:CUST-01)",
+      "input": "input/03-hexpire-field-level-ttl.redis",
+      "output": "output/03-hexpire-field-level-ttl.redis.json",
+      "notes": [
+        "Valkey 9.0 原生支持在同一 Hash 内仅对短期凭证字段（otp_token、temp_ticket）设置独立 TTL，避免拆成大量顶层小键；HTTL 返回 -1（永久字段）、剩余秒数或 -2（字段不存在）。"
+      ]
+    },
+    {
+      "id": "04-hmget-15m-bucket-gapfill",
+      "title": "紧凑 listpack Hash 15 分钟指标分桶批量读取与空桶补零",
+      "category": "聚合与分桶",
+      "operation": "HMGET · listpack bucket",
+      "namespace": "db0 (metrics:15m:edge-gw-01)",
+      "input": "input/04-hmget-15m-bucket-gapfill.redis",
+      "output": "output/04-hmget-15m-bucket-gapfill.redis.json",
+      "notes": [
+        "单实例天级 96 个 15 分钟桶存入单个紧凑 listpack Hash 键，缺失的 00:45 窗口在 HMGET 中精确返回 null，便于网关层统一补 0。"
+      ]
+    },
+    {
+      "id": "05-hyperloglog-uv-estimate",
+      "title": "PFCOUNT 跨地域 HyperLogLog 寄存器并集独立访客统计",
+      "category": "聚合与分桶",
+      "operation": "PFCOUNT · multi-region union",
+      "namespace": "db0 (hll:uv:cn-east ∪ hll:uv:cn-south)",
+      "input": "input/05-hyperloglog-uv-estimate.redis",
+      "output": "output/05-hyperloglog-uv-estimate.redis.json",
+      "notes": [
+        "分别读取华东、华南单区 UV 与两区并集 UV（自动剔除跨区漫游访客 u-01 / u-02），每个 HLL 键最大仅占 12 KB。"
+      ]
+    },
+    {
+      "id": "06-zinter-leaderboard-topn",
+      "title": "ZINTER 加权交集实时生成订单量与复购率综合 Top-N",
+      "category": "关联与窗口",
+      "operation": "ZINTER · WEIGHTS · WITHSCORES",
+      "namespace": "db0 (zset:sku:orders ∩ zset:sku:repurchase)",
+      "input": "input/06-zinter-leaderboard-topn.redis",
+      "output": "output/06-zinter-leaderboard-topn.redis.json",
+      "notes": [
+        "直接在内存中按权重 1 与 15 聚合双榜交集成员并携带分数输出，零临时键污染。"
+      ]
+    },
+    {
+      "id": "07-set-nx-ex-get-idempotent",
+      "title": "SET NX EX GET Webhook 投递原子去重锁",
+      "category": "幂等写入与并发",
+      "operation": "SET · NX · EX · GET",
+      "namespace": "db0 (lock:webhook:WH-2026-09)",
+      "input": "input/07-set-nx-ex-get-idempotent.redis",
+      "output": "output/07-set-nx-ex-get-idempotent.redis.json",
+      "notes": [
+        "首次投递原子写入处理批次号并设 900 秒过期；上游重复投递时 NX 阻止覆写并通过 GET 返回首次接管的 worker 标识。"
+      ]
+    },
+    {
+      "id": "08-xadd-xreadgroup-stream",
+      "title": "Stream 消费组 XREADGROUP 拉取未投递消息与 XPENDING 待确认队列巡检",
+      "category": "关联与窗口",
+      "operation": "XREADGROUP · XPENDING",
+      "namespace": "db0 (stream:orders:events / cg-billing)",
+      "input": "input/08-xadd-xreadgroup-stream.redis",
+      "output": "output/08-xadd-xreadgroup-stream.redis.json",
+      "notes": [
+        "使用特殊游标 > 让消费组 cg-billing 向 worker-1 分发尚未消费的事件并记入 PEL（Pending Entries List），配合 XPENDING 巡检未 XACK 消息数防积压泄漏。"
+      ]
+    }
+  ]
+}

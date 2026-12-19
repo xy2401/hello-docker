@@ -1,0 +1,14 @@
+[
+  {
+    "tenant_id": "cn-east",
+    "route": "/api/v2/orders",
+    "allowed_calls": 1420,
+    "throttled_calls": 12
+  },
+  {
+    "tenant_id": "cn-east",
+    "route": "/api/v2/payments",
+    "allowed_calls": 890,
+    "throttled_calls": 3
+  }
+]

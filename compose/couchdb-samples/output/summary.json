@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 1,
+  "runId": "20261219T081606Z-97",
+  "generatedAt": "2026-12-19T08:16:07.575Z",
+  "status": "completed",
+  "metaSha256": "67257b673c7da90c9f82a4d3fb527bba50c670e38f05849746bb247ef3b159cc",
+  "runnerSha256": "cb45149a0881a2bfb63a61b3c4f78a8bbcbae3d4746308beafdf6bd05a8f3102",
+  "seedSha256": "bd6005ec68db5c980cc961e509d2268072f1bb4f322eb4fc51c0e11d5262666b",
+  "database": {
+    "engine": "Apache CouchDB 3.5.2 · Mango & MapReduce REST",
+    "version": "3.5.2",
+    "before": {
+      "shop_lab_doc_count": 17,
+      "shop_lab_del_count": 0,
+      "shop_lab_tx_doc_count": 1
+    },
+    "after": {
+      "shop_lab_doc_count": 17,
+      "shop_lab_del_count": 0,
+      "shop_lab_tx_doc_count": 1
+    },
+    "sampleCountsUnchanged": true
+  },
+  "counts": {
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "not-run": 0
+  },
+  "cases": [
+    {
+      "id": "01-mango-composite-range",
+      "input": "01-mango-composite-range.json",
+      "status": "passed",
+      "inputSha256": "ab305e675123be8e37a3ff4af0a45cebaf0353d7ce7000dbdf7e4092667655b8",
+      "output": "01-mango-composite-range.json",
+      "outputSha256": "fb4dc757f301c330dd57b05e8a8dca3feff7be740481d4126b0fd2397a2426bd",
+      "planOutput": ".verification/01-mango-composite-range.clean-plan.json",
+      "planFormat": "json",
+      "planSha256": "082ccf1258b7676d802a5eb9a419885118b7d1d6b0d4edb81d6898cb99731056",
+      "execution": {
+        "durationMs": 5.794,
+        "summary": "Mango 索引 _design/ddoc-orders/idx-type-status-created · 扫描键 6 / 读文档 6",
+        "metrics": [
+          {
+            "label": "返回文档数",
+            "value": 5,
+            "unit": "docs"
+          },
+          {
+            "label": "扫描索引键",
+            "value": 6,
+            "unit": "keys"
+          },
+          {
+            "label": "读取完整文档",
+            "value": 6,
+            "unit": "docs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "02-mango-keyset-cursor",
+      "input": "02-mango-keyset-cursor.json",
+      "status": "passed",
+      "inputSha256": "9562af177e04b1a503b7f78dfda3b6aa05be2c5917839db6448e1c5a9e42e255",
+      "output": "02-mango-keyset-cursor.json",
+      "outputSha256": "9f5e679206570f82e8dbb1d43cbbde183f5e1153eae2fcb5e8c566cd5500edcd",
+      "planOutput": ".verification/02-mango-keyset-cursor.clean-plan.json",
+      "planFormat": "json",
+      "planSha256": "a8163129dbe4e68642220f53a448b836f82836bf7e3d9a8928ab7eaa4cb1ed5a",
+      "execution": {
+        "durationMs": 1.51,
+        "summary": "Mango 索引 _design/ddoc-orders/idx-type-status-created · 扫描键 5 / 读文档 5",
+        "metrics": [
+          {
+            "label": "返回文档数",
+            "value": 4,
+            "unit": "docs"
+          },
+          {
+            "label": "扫描索引键",
+            "value": 5,
+            "unit": "keys"
+          },
+          {
+            "label": "读取完整文档",
+            "value": 5,
+            "unit": "docs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "03-null-vs-missing-exists",
+      "input": "03-null-vs-missing-exists.json",
+      "status": "passed",
+      "inputSha256": "f5adf0e0589ad1842a1dcb62ec475585881094b4798208f12a621c6c26bf670a",
+      "output": "03-null-vs-missing-exists.json",
+      "outputSha256": "271e8ce0296e1c4beb532e7e30060049ea7332c73dd999246954ed2b02ef96a2",
+      "planOutput": ".verification/03-null-vs-missing-exists.clean-plan.json",
+      "planFormat": "json",
+      "planSha256": "f29c9e11b29793a5419d9619949d12218ecddd564267ceb188b052c32e301552",
+      "execution": {
+        "durationMs": 2.096,
+        "summary": "Mango 索引 _all_docs/_all_docs · 扫描键 17 / 读文档 17",
+        "metrics": [
+          {
+            "label": "返回文档数",
+            "value": 2,
+            "unit": "docs"
+          },
+          {
+            "label": "扫描索引键",
+            "value": 17,
+            "unit": "keys"
+          },
+          {
+            "label": "读取完整文档",
+            "value": 17,
+            "unit": "docs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "04-array-all-and-in",
+      "input": "04-array-all-and-in.json",
+      "status": "passed",
+      "inputSha256": "187a33c0491d774acdbb659d09a76429b184b8a2bb28bb3c77a87ba061c7c4fb",
+      "output": "04-array-all-and-in.json",
+      "outputSha256": "b5a9933a255ae266da1aeafe65b53178e890b4c3e7a4e60b37c1ed39a08bd541",
+      "planOutput": ".verification/04-array-all-and-in.clean-plan.json",
+      "planFormat": "json",
+      "planSha256": "180a414870d7e91cf94cea678657256328aef6a1dcf00624672958f03a5f14c1",
+      "execution": {
+        "durationMs": 1.67,
+        "summary": "Mango 索引 _all_docs/_all_docs · 扫描键 17 / 读文档 17",
+        "metrics": [
+          {
+            "label": "返回文档数",
+            "value": 4,
+            "unit": "docs"
+          },
+          {
+            "label": "扫描索引键",
+            "value": 17,
+            "unit": "keys"
+          },
+          {
+            "label": "读取完整文档",
+            "value": 17,
+            "unit": "docs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "05-elem-match-object-array",
+      "input": "05-elem-match-object-array.json",
+      "status": "passed",
+      "inputSha256": "4a257d682cb40e227846186a3796ce666b17f0bc5910f308300c20b417385462",
+      "output": "05-elem-match-object-array.json",
+      "outputSha256": "fd74cb40552563acc49b1c42b8fafb57e0b0ec225dfb07b6f17f9b514504d506",
+      "planOutput": ".verification/05-elem-match-object-array.clean-plan.json",
+      "planFormat": "json",
+      "planSha256": "3160f1210641a322dd01333949f6a99d9b108630d99712f60fb99a407ef4d0b5",
+      "execution": {
+        "durationMs": 2.081,
+        "summary": "Mango 索引 _all_docs/_all_docs · 扫描键 17 / 读文档 17",
+        "metrics": [
+          {
+            "label": "返回文档数",
+            "value": 4,
+            "unit": "docs"
+          },
+          {
+            "label": "扫描索引键",
+            "value": 17,
+            "unit": "keys"
+          },
+          {
+            "label": "读取完整文档",
+            "value": 17,
+            "unit": "docs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "06-partial-filter-index",
+      "input": "06-partial-filter-index.json",
+      "status": "passed",
+      "inputSha256": "cac555dab35b9d441f302b478b3cd65bf34332ea9601d51ae82b75908be7a532",
+      "output": "06-partial-filter-index.json",
+      "outputSha256": "ea975e6133a29fc8150625b8abfdb97f290bf8e1b4470b4f06ea698b8d1a769e",
+      "planOutput": ".verification/06-partial-filter-index.clean-plan.json",
+      "planFormat": "json",
+      "planSha256": "dc21a18192b5b36912658145988b248294eb18feed1cd4dac166a236188f2d78",
+      "execution": {
+        "durationMs": 3.099,
+        "summary": "Mango 索引 _design/ddoc-partial-high-value/idx-paid-high-amount · 扫描键 5 / 读文档 5",
+        "metrics": [
+          {
+            "label": "返回文档数",
+            "value": 5,
+            "unit": "docs"
+          },
+          {
+            "label": "扫描索引键",
+            "value": 5,
+            "unit": "keys"
+          },
+          {
+            "label": "读取完整文档",
+            "value": 5,
+            "unit": "docs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "07-mapreduce-grouped-stats",
+      "input": "07-mapreduce-grouped-stats.json",
+      "status": "passed",
+      "inputSha256": "0905c1e2f24f31bef2833a841f0e456daf7df05f6b5e3e8e7a3ea566c1d08512",
+      "output": "07-mapreduce-grouped-stats.json",
+      "outputSha256": "781bd9fc6c5cb7753487fc2b200ee5819500f206afbf75296ca4847d11b596b8",
+      "planOutput": ".verification/07-mapreduce-grouped-stats.clean-plan.json",
+      "planFormat": "json",
+      "planSha256": "17f4336e494d11864d201f680642f6838ee2be4105b128a71482a4f63ddc1a6c",
+      "execution": {
+        "durationMs": 9.688,
+        "summary": "MapReduce B-Tree View (_stats) · 返回 7 个分组桶",
+        "metrics": [
+          {
+            "label": "返回分组数",
+            "value": 7,
+            "unit": "groups"
+          },
+          {
+            "label": "活跃视图体积",
+            "value": 595,
+            "unit": "B"
+          },
+          {
+            "label": "请求耗时",
+            "value": 9.688,
+            "unit": "ms"
+          }
+        ]
+      }
+    },
+    {
+      "id": "08-mvcc-bulk-docs-upsert",
+      "input": "08-mvcc-bulk-docs-upsert.json",
+      "status": "passed",
+      "inputSha256": "a02e7370732369e02b3cb676a06b2443f58f27542fe98e471ea426efccf1a76b",
+      "output": "08-mvcc-bulk-docs-upsert.json",
+      "outputSha256": "e031d926a98b8a3e53c39dad200d5e89c1f9f1ec1708f3a0636bc14022ad64c3",
+      "planOutput": ".verification/08-mvcc-bulk-docs-upsert.clean-plan.json",
+      "planFormat": "json",
+      "planSha256": "f11353edba3b1b0cade7907a2dc8fae68df5c7c64d3031ffcc2ded976c80a376",
+      "execution": {
+        "durationMs": 25.023,
+        "summary": "_bulk_docs MVCC 校验：成功写入 1 条，拦截冲突 1 条",
+        "metrics": [
+          {
+            "label": "提交批次条数",
+            "value": 2,
+            "unit": "docs"
+          },
+          {
+            "label": "成功写入",
+            "value": 1,
+            "unit": "docs"
+          },
+          {
+            "label": "MVCC 冲突拦截",
+            "value": 1,
+            "unit": "docs"
+          }
+        ]
+      }
+    }
+  ]
+}

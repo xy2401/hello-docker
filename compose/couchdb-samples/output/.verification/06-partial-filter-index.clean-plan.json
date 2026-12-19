@@ -1,0 +1,88 @@
+{
+  "dbname": "shop_lab",
+  "index": {
+    "ddoc": "_design/ddoc-partial-high-value",
+    "name": "idx-paid-high-amount",
+    "type": "json",
+    "def": {
+      "fields": [
+        {
+          "amount": "asc"
+        },
+        {
+          "created_at": "asc"
+        }
+      ],
+      "partial_filter_selector": {
+        "$and": [
+          {
+            "doc_type": {
+              "$eq": "order"
+            }
+          },
+          {
+            "status": {
+              "$eq": "PAID"
+            }
+          },
+          {
+            "amount": {
+              "$gte": 300
+            }
+          }
+        ]
+      }
+    }
+  },
+  "mrargs": {
+    "start_key": [
+      "<MAX>"
+    ],
+    "end_key": [
+      400,
+      "2026-10-01T00:00:00Z"
+    ],
+    "direction": "rev",
+    "include_docs": true
+  },
+  "selector": {
+    "$and": [
+      {
+        "doc_type": {
+          "$eq": "order"
+        }
+      },
+      {
+        "status": {
+          "$eq": "PAID"
+        }
+      },
+      {
+        "amount": {
+          "$gte": 400
+        }
+      },
+      {
+        "created_at": {
+          "$gte": "2026-10-01T00:00:00Z"
+        }
+      }
+    ]
+  },
+  "opts": {
+    "use_index": [
+      "ddoc-partial-high-value",
+      "idx-paid-high-amount"
+    ],
+    "limit": 25,
+    "BookmarkReturned": true
+  },
+  "warning": null,
+  "execution_stats": {
+    "total_keys_examined": 5,
+    "total_docs_examined": 5,
+    "total_quorum_docs_examined": 0,
+    "results_returned": 5,
+    "execution_time_ms": 3.099
+  }
+}

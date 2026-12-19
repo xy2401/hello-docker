@@ -1,0 +1,197 @@
+{
+  "took_ms": 9,
+  "lucene_shard_time_ms": 2.797,
+  "total_hits": 4,
+  "shards": [
+    {
+      "id": "[SWU4hfdXR_awVPfe1-OTxw][catalog_orders][0]",
+      "searches": [
+        {
+          "query": [
+            {
+              "type": "ConstantScoreQuery",
+              "description": "ConstantScore(ToParentBlockJoinQuery (#IndexOrDocValuesQuery(indexQuery=reviews.rating:[5 TO 2147483647], dvQuery=reviews.rating:[5 TO 2147483647]) #reviews.verified:T))",
+              "time_in_nanos": 847172,
+              "breakdown": {
+                "advance": 0,
+                "advance_count": 0,
+                "build_scorer": 655585,
+                "build_scorer_count": 2,
+                "compute_max_score": 0,
+                "compute_max_score_count": 0,
+                "create_weight": 141733,
+                "create_weight_count": 1,
+                "match": 0,
+                "match_count": 0,
+                "next_doc": 49854,
+                "next_doc_count": 5,
+                "score": 0,
+                "score_count": 0,
+                "set_min_competitive_score": 0,
+                "set_min_competitive_score_count": 0,
+                "shallow_advance": 0,
+                "shallow_advance_count": 0
+              },
+              "children": [
+                {
+                  "type": "OpenSearchToParentBlockJoinQuery",
+                  "description": "ToParentBlockJoinQuery (#IndexOrDocValuesQuery(indexQuery=reviews.rating:[5 TO 2147483647], dvQuery=reviews.rating:[5 TO 2147483647]) #reviews.verified:T)",
+                  "time_in_nanos": 828677
+                }
+              ]
+            },
+            {
+              "type": "BooleanQuery",
+              "description": "#IndexOrDocValuesQuery(indexQuery=reviews.rating:[5 TO 2147483647], dvQuery=reviews.rating:[5 TO 2147483647]) #reviews.verified:T",
+              "time_in_nanos": 1287616,
+              "breakdown": {
+                "advance": 20974,
+                "advance_count": 9,
+                "build_scorer": 1211648,
+                "build_scorer_count": 8,
+                "compute_max_score": 0,
+                "compute_max_score_count": 0,
+                "create_weight": 50441,
+                "create_weight_count": 1,
+                "match": 0,
+                "match_count": 0,
+                "next_doc": 0,
+                "next_doc_count": 0,
+                "score": 4553,
+                "score_count": 4,
+                "set_min_competitive_score": 0,
+                "set_min_competitive_score_count": 0,
+                "shallow_advance": 0,
+                "shallow_advance_count": 0
+              },
+              "children": [
+                {
+                  "type": "IndexOrDocValuesQuery",
+                  "description": "IndexOrDocValuesQuery(indexQuery=reviews.rating:[5 TO 2147483647], dvQuery=reviews.rating:[5 TO 2147483647])",
+                  "time_in_nanos": 494290
+                },
+                {
+                  "type": "TermQuery",
+                  "description": "reviews.verified:T",
+                  "time_in_nanos": 184935
+                }
+              ]
+            },
+            {
+              "type": "ParentChildrenBlockJoinQuery",
+              "description": "ParentChildrenBlockJoinQuery (_nested_path:reviews)",
+              "time_in_nanos": 336390,
+              "breakdown": {
+                "advance": 284,
+                "advance_count": 1,
+                "build_scorer": 245880,
+                "build_scorer_count": 2,
+                "compute_max_score": 0,
+                "compute_max_score_count": 0,
+                "create_weight": 66966,
+                "create_weight_count": 1,
+                "match": 0,
+                "match_count": 0,
+                "next_doc": 23260,
+                "next_doc_count": 2,
+                "score": 0,
+                "score_count": 0,
+                "set_min_competitive_score": 0,
+                "set_min_competitive_score_count": 0,
+                "shallow_advance": 0,
+                "shallow_advance_count": 0
+              },
+              "children": []
+            },
+            {
+              "type": "ParentChildrenBlockJoinQuery",
+              "description": "ParentChildrenBlockJoinQuery (_nested_path:reviews)",
+              "time_in_nanos": 94923,
+              "breakdown": {
+                "advance": 0,
+                "advance_count": 0,
+                "build_scorer": 74242,
+                "build_scorer_count": 2,
+                "compute_max_score": 0,
+                "compute_max_score_count": 0,
+                "create_weight": 6656,
+                "create_weight_count": 1,
+                "match": 0,
+                "match_count": 0,
+                "next_doc": 14025,
+                "next_doc_count": 2,
+                "score": 0,
+                "score_count": 0,
+                "set_min_competitive_score": 0,
+                "set_min_competitive_score_count": 0,
+                "shallow_advance": 0,
+                "shallow_advance_count": 0
+              },
+              "children": []
+            },
+            {
+              "type": "ParentChildrenBlockJoinQuery",
+              "description": "ParentChildrenBlockJoinQuery (_nested_path:reviews)",
+              "time_in_nanos": 92983,
+              "breakdown": {
+                "advance": 0,
+                "advance_count": 0,
+                "build_scorer": 73005,
+                "build_scorer_count": 2,
+                "compute_max_score": 0,
+                "compute_max_score_count": 0,
+                "create_weight": 6648,
+                "create_weight_count": 1,
+                "match": 0,
+                "match_count": 0,
+                "next_doc": 13330,
+                "next_doc_count": 2,
+                "score": 0,
+                "score_count": 0,
+                "set_min_competitive_score": 0,
+                "set_min_competitive_score_count": 0,
+                "shallow_advance": 0,
+                "shallow_advance_count": 0
+              },
+              "children": []
+            },
+            {
+              "type": "ParentChildrenBlockJoinQuery",
+              "description": "ParentChildrenBlockJoinQuery (_nested_path:reviews)",
+              "time_in_nanos": 138407,
+              "breakdown": {
+                "advance": 0,
+                "advance_count": 0,
+                "build_scorer": 114910,
+                "build_scorer_count": 2,
+                "compute_max_score": 0,
+                "compute_max_score_count": 0,
+                "create_weight": 8533,
+                "create_weight_count": 1,
+                "match": 0,
+                "match_count": 0,
+                "next_doc": 14964,
+                "next_doc_count": 2,
+                "score": 0,
+                "score_count": 0,
+                "set_min_competitive_score": 0,
+                "set_min_competitive_score_count": 0,
+                "shallow_advance": 0,
+                "shallow_advance_count": 0
+              },
+              "children": []
+            }
+          ],
+          "collector": [
+            {
+              "name": "SimpleFieldCollector",
+              "reason": "search_top_hits",
+              "time_in_nanos": 163190
+            }
+          ]
+        }
+      ],
+      "aggregations": []
+    }
+  ]
+}

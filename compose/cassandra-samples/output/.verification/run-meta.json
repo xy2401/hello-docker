@@ -1,0 +1,6 @@
+{
+  "runId": "20261219T083201Z-635",
+  "version": "5.0.9",
+  "before": {"orders_by_tenant":8,"telemetry_by_device_day":5,"metrics_by_region_bucket":5,"customer_order_timeline":4,"top_products_by_category":7,"payment_idempotency":1},
+  "after": {"orders_by_tenant":8,"telemetry_by_device_day":5,"metrics_by_region_bucket":5,"customer_order_timeline":4,"top_products_by_category":7,"payment_idempotency":1}
+}

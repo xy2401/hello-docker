@@ -1,0 +1,7 @@
+{
+  "target_key": "order:paid:ORD-0001",
+  "key_type": "hash",
+  "object_encoding": "listpack",
+  "memory_usage_bytes": 120,
+  "slowlog_entries": [[21,1797668780,10,["HELLO","3"],"127.0.0.1:43236",""],[20,1797668780,9,["SCAN","0","MATCH","order:paid:*","COUNT","20","TYPE","hash"],"127.0.0.1:43228",""],[19,1797668780,14,["HELLO","3"],"127.0.0.1:43228",""],[18,1797668780,5,["SLOWLOG","RESET"],"127.0.0.1:43226",""]]
+}

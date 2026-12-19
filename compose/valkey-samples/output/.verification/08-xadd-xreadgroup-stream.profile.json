@@ -1,0 +1,7 @@
+{
+  "target_key": "stream:orders:events",
+  "key_type": "stream",
+  "object_encoding": "stream",
+  "memory_usage_bytes": 4744,
+  "commandlog_entries": [[78,1797668902,6,["HELLO","3"],"127.0.0.1:33162",""],[77,1797668902,11,["XPENDING","stream:orders:events","cg-billing"],"127.0.0.1:33150",""],[76,1797668902,8,["HELLO","3"],"127.0.0.1:33150",""],[75,1797668902,23,["XREADGROUP","GROUP","cg-billing","worker-1","COUNT","2","STREAMS","stream:orders:events",">"],"127.0.0.1:33140",""],[74,1797668902,7,["HELLO","3"],"127.0.0.1:33140",""],[73,1797668902,7,["COMMANDLOG","RESET","SLOW"],"127.0.0.1:33136",""]]
+}

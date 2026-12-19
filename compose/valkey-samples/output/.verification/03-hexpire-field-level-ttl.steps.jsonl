@@ -1,0 +1,2 @@
+{"command":"HEXPIRE session:vip:CUST-01 1800 NX FIELDS 2 otp_token temp_ticket","reply":[1,1]}
+{"command":"HTTL session:vip:CUST-01 FIELDS 3 tier otp_token nonexistent_field","reply":[-1,1800,-2]}

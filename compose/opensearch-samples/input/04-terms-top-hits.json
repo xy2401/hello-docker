@@ -1,0 +1,26 @@
+{
+  "size": 0,
+  "query": {
+    "term": { "status": "PAID" }
+  },
+  "aggs": {
+    "by_category": {
+      "terms": {
+        "field": "category",
+        "size": 5
+      },
+      "aggs": {
+        "top_2_orders": {
+          "top_hits": {
+            "size": 2,
+            "sort": [
+              { "price": "desc" },
+              { "order_id": "asc" }
+            ],
+            "_source": ["order_id", "title", "price"]
+          }
+        }
+      }
+    }
+  }
+}

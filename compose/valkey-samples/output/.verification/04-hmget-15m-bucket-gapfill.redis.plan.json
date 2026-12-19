@@ -1,0 +1,37 @@
+{
+  "profiler": "Valkey 9.0 COMMANDLOG SLOW (0 µs threshold) + OBJECT ENCODING + MEMORY USAGE",
+  "target_key": "metrics:15m:edge-gw-01",
+  "key_type": "hash",
+  "object_encoding": "listpack",
+  "memory_usage_bytes": 112,
+  "total_server_exec_us": 22,
+  "commands_profiled": [
+    {
+      "duration_us": 9,
+      "argv": [
+        "HELLO",
+        "3"
+      ]
+    },
+    {
+      "duration_us": 6,
+      "argv": [
+        "HMGET",
+        "metrics:15m:edge-gw-01",
+        "00:00",
+        "00:15",
+        "00:30",
+        "00:45",
+        "01:00",
+        "01:15"
+      ]
+    },
+    {
+      "duration_us": 7,
+      "argv": [
+        "HELLO",
+        "3"
+      ]
+    }
+  ]
+}

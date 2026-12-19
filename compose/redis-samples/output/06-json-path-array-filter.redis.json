@@ -1,0 +1,29 @@
+[
+  {
+    "document_key": "doc:order:ORD-0001",
+    "matched_count": 1,
+    "matched_items": [
+      {
+        "sku": "DB-RAFT-01",
+        "qty": 2,
+        "unit_price": 260
+      }
+    ]
+  },
+  {
+    "document_key": "doc:order:ORD-0002",
+    "matched_count": 1,
+    "matched_items": [
+      {
+        "sku": "DB-MVCC-02",
+        "qty": 2,
+        "unit_price": 340
+      }
+    ]
+  },
+  {
+    "document_key": "doc:order:ORD-0004",
+    "matched_count": 0,
+    "matched_items": []
+  }
+]

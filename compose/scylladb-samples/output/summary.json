@@ -1,0 +1,294 @@
+{
+  "schemaVersion": 1,
+  "runId": "20261219T083722Z-1181",
+  "generatedAt": "2026-12-19T08:37:28.108Z",
+  "status": "completed",
+  "metaSha256": "44dd8cba960774b6a489130e592e0b7ae03f9cafedf6ab316db9d72106a54495",
+  "runnerSha256": "6a7025c486dca0e9a4b642f9a5829bb7c067a8750c1fa5ae9d37d6df7fe56a8d",
+  "seedSha256": "af097f037dc4dd60844dfaac0debd18904d04eaefcfa1dfea35e513a1f2e25ac",
+  "database": {
+    "engine": "ScyllaDB 2025.2.5-0.20251209.104cad142440 · Seastar Shard-per-Core CQL",
+    "version": "2025.2.5-0.20251209.104cad142440",
+    "before": {
+      "orders_by_tenant": 7,
+      "telemetry_by_device_day": 4,
+      "metrics_by_region_bucket": 5,
+      "customer_order_timeline": 4,
+      "top_products_by_category": 7,
+      "payment_idempotency": 1
+    },
+    "after": {
+      "orders_by_tenant": 7,
+      "telemetry_by_device_day": 4,
+      "metrics_by_region_bucket": 5,
+      "customer_order_timeline": 4,
+      "top_products_by_category": 7,
+      "payment_idempotency": 1
+    },
+    "sampleCountsUnchanged": true
+  },
+  "counts": {
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "not-run": 0
+  },
+  "cases": [
+    {
+      "id": "01-shard-aware-clustering-cursor",
+      "input": "01-shard-aware-clustering-cursor.cql",
+      "status": "passed",
+      "inputSha256": "f3fe84facd39203a69f3c3002e2ff9d854f3c7f15a856a2acb0bd9bd31012729",
+      "output": "01-shard-aware-clustering-cursor.cql.json",
+      "outputSha256": "d7b233730adf8395adc206eff9aa3fc2323e51864b97be624f1dccde1ead0757",
+      "planOutput": ".verification/01-shard-aware-clustering-cursor.cql.trace.txt",
+      "planFormat": "text",
+      "planSha256": "3bd8c022cfd203c5bf3f2158c4c192ba7d62a819d398444257b0578cc8a3ffc4",
+      "execution": {
+        "durationMs": 0.586,
+        "summary": "[shard 0/sl:default] · 16 步事件 · 586 µs",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 4,
+            "unit": "rows"
+          },
+          {
+            "label": "Trace 事件步数",
+            "value": 16,
+            "unit": "steps"
+          },
+          {
+            "label": "链路耗时",
+            "value": 586,
+            "unit": "µs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "02-time-bucketed-bypass-cache",
+      "input": "02-time-bucketed-bypass-cache.cql",
+      "status": "passed",
+      "inputSha256": "50fd468631a3348f1499843425bf4d10c93253e287f774321fc1d362544a794d",
+      "output": "02-time-bucketed-bypass-cache.cql.json",
+      "outputSha256": "7415e659be2648017147eb5a92be7d32a051659e5eeccfdda063faeec8520866",
+      "planOutput": ".verification/02-time-bucketed-bypass-cache.cql.trace.txt",
+      "planFormat": "text",
+      "planSha256": "5fee7f0f6ac2f698f3b051ea20e147f62f180739b4dc679b8b22981f28bbde58",
+      "execution": {
+        "durationMs": 0.558,
+        "summary": "[shard 0/sl:default] · 14 步事件 · 558 µs",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 4,
+            "unit": "rows"
+          },
+          {
+            "label": "Trace 事件步数",
+            "value": 14,
+            "unit": "steps"
+          },
+          {
+            "label": "链路耗时",
+            "value": 558,
+            "unit": "µs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "03-single-partition-group-by",
+      "input": "03-single-partition-group-by.cql",
+      "status": "passed",
+      "inputSha256": "9c66595ec7dfb034a10b8a02721eba1d6cddbec61a45ddab5df9449f54286544",
+      "output": "03-single-partition-group-by.cql.json",
+      "outputSha256": "e0e1264e93a9a4784d94fb72837e3d50e54f3eecb32844171e1a7486bfc2cd7a",
+      "planOutput": ".verification/03-single-partition-group-by.cql.trace.txt",
+      "planFormat": "text",
+      "planSha256": "e17b3732ddc9d4d6880047a5530e5a1ab10874a30d256c2b03a46c3ff4cad521",
+      "execution": {
+        "durationMs": 0.376,
+        "summary": "[shard 0/sl:default] · 15 步事件 · 376 µs",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 3,
+            "unit": "rows"
+          },
+          {
+            "label": "Trace 事件步数",
+            "value": 15,
+            "unit": "steps"
+          },
+          {
+            "label": "链路耗时",
+            "value": 376,
+            "unit": "µs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "04-static-column-parent-child",
+      "input": "04-static-column-parent-child.cql",
+      "status": "passed",
+      "inputSha256": "8c5f59c5a8dcd9c24e9d275fe4562bcb40260f553af61b95ff8596df36b6e63f",
+      "output": "04-static-column-parent-child.cql.json",
+      "outputSha256": "faec9402e66a446e00295c6b452c0c8a97fb0dd897d0db9960fe780b69f789f2",
+      "planOutput": ".verification/04-static-column-parent-child.cql.trace.txt",
+      "planFormat": "text",
+      "planSha256": "a14b52836c0ccb9d7489e60968f83ceda97e5b2a547dbaa06caea1891054b3eb",
+      "execution": {
+        "durationMs": 0.219,
+        "summary": "[shard 0/sl:default] · 16 步事件 · 219 µs",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 3,
+            "unit": "rows"
+          },
+          {
+            "label": "Trace 事件步数",
+            "value": 16,
+            "unit": "steps"
+          },
+          {
+            "label": "链路耗时",
+            "value": 219,
+            "unit": "µs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "05-per-partition-limit-topn",
+      "input": "05-per-partition-limit-topn.cql",
+      "status": "passed",
+      "inputSha256": "3ef73cc67098171d4e5c7eaba1693d16d9870a67fcd0dc757a0260e0f47a93b3",
+      "output": "05-per-partition-limit-topn.cql.json",
+      "outputSha256": "da6964c2c437083245f0adfd69240c8ab64b83d85d8fda83ea5d31e20ae31e84",
+      "planOutput": ".verification/05-per-partition-limit-topn.cql.trace.txt",
+      "planFormat": "text",
+      "planSha256": "17f06a82e5aba54b49dd638e4047080029218a008150842139d6aa52fc220e31",
+      "execution": {
+        "durationMs": 0.326,
+        "summary": "[shard 0/sl:default] · 33 步事件 · 326 µs",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 6,
+            "unit": "rows"
+          },
+          {
+            "label": "Trace 事件步数",
+            "value": 33,
+            "unit": "steps"
+          },
+          {
+            "label": "链路耗时",
+            "value": 326,
+            "unit": "µs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "06-local-secondary-index-lookup",
+      "input": "06-local-secondary-index-lookup.cql",
+      "status": "passed",
+      "inputSha256": "46d3cae200466637e9e8a542c4f3b574987ad3c72db8c73202e2a91c2be67c45",
+      "output": "06-local-secondary-index-lookup.cql.json",
+      "outputSha256": "14d09e40706071ba3b05b12a8615506d90842e3b4d2fc2d98adfa18f3ec9e52b",
+      "planOutput": ".verification/06-local-secondary-index-lookup.cql.trace.txt",
+      "planFormat": "text",
+      "planSha256": "698471030d033634cd3434c41ec04b1a430999219a1ef2fca4f80736f6a6b3c7",
+      "execution": {
+        "durationMs": 0.329,
+        "summary": "[shard 0/sl:default] · 24 步事件 · 329 µs",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 1,
+            "unit": "rows"
+          },
+          {
+            "label": "Trace 事件步数",
+            "value": 24,
+            "unit": "steps"
+          },
+          {
+            "label": "链路耗时",
+            "value": 329,
+            "unit": "µs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "07-writetime-and-collection-meta",
+      "input": "07-writetime-and-collection-meta.cql",
+      "status": "passed",
+      "inputSha256": "20c5999bd0bb7c596e463cbf539892a92d0418f019e4f57740a014af5e2f4fa3",
+      "output": "07-writetime-and-collection-meta.cql.json",
+      "outputSha256": "0eafeaf79034502d3b9fc1a4e4319823c84f85ff03778b6b1c8d53adc36a50f0",
+      "planOutput": ".verification/07-writetime-and-collection-meta.cql.trace.txt",
+      "planFormat": "text",
+      "planSha256": "f34f3a059d5d4071968dbf945b96c531ee8e2776fd078e62c92452d542c9a8b3",
+      "execution": {
+        "durationMs": 0.339,
+        "summary": "[shard 0/sl:default] · 16 步事件 · 339 µs",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 4,
+            "unit": "rows"
+          },
+          {
+            "label": "Trace 事件步数",
+            "value": 16,
+            "unit": "steps"
+          },
+          {
+            "label": "链路耗时",
+            "value": 339,
+            "unit": "µs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "08-lwt-if-not-exists-idempotent",
+      "input": "08-lwt-if-not-exists-idempotent.cql",
+      "status": "passed",
+      "inputSha256": "cdffad8b954a0ba46092f1eb5ab8b19bc90ae070569b1f0a5b07a5534f67ebae",
+      "output": "08-lwt-if-not-exists-idempotent.cql.json",
+      "outputSha256": "a5f1797bac5739f1b91216af80f8915e8724cbdab91f56239ac7ebe379a4fe48",
+      "planOutput": ".verification/08-lwt-if-not-exists-idempotent.cql.trace.txt",
+      "planFormat": "text",
+      "planSha256": "8955650fbdb15f7c46fb306c49fb6e7bfbc36deb2ca5b51b374cbd3b5963901f",
+      "execution": {
+        "durationMs": 10.779,
+        "summary": "[shard 0/sl:default] · 32 步事件 · 10779 µs",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 1,
+            "unit": "rows"
+          },
+          {
+            "label": "Trace 事件步数",
+            "value": 32,
+            "unit": "steps"
+          },
+          {
+            "label": "链路耗时",
+            "value": 10779,
+            "unit": "µs"
+          }
+        ]
+      }
+    }
+  ]
+}

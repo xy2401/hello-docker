@@ -1,0 +1,84 @@
+{
+  "profiler": "SLOWLOG (0 µs threshold) + OBJECT ENCODING + MEMORY USAGE",
+  "target_key": "quota:tenant:cn-east",
+  "key_type": "hash",
+  "object_encoding": "listpack",
+  "memory_usage_bytes": 72,
+  "total_server_exec_us": 237,
+  "commands_profiled": [
+    {
+      "duration_us": 11,
+      "argv": [
+        "HELLO",
+        "3"
+      ]
+    },
+    {
+      "duration_us": 7,
+      "argv": [
+        "HGET",
+        "quota:tenant:cn-east",
+        "remaining"
+      ]
+    },
+    {
+      "duration_us": 6,
+      "argv": [
+        "HINCRBY",
+        "quota:tenant:cn-east",
+        "remaining",
+        "-50"
+      ]
+    },
+    {
+      "duration_us": 18,
+      "argv": [
+        "XADD",
+        "stream:audit:quota",
+        "MAXLEN",
+        "~",
+        "1000",
+        "1790816700000-0",
+        "tenant",
+        "cn-east",
+        "cost",
+        "50",
+        "remaining",
+        "450"
+      ]
+    },
+    {
+      "duration_us": 174,
+      "argv": [
+        "EVAL",
+        "local rem = tonumber(redis.call(\"HGET\", KEYS[1], \"remaining\") or \"0\"); local cost = tonumber(ARGV[1]); if rem < cost then return... (261 more bytes)",
+        "2",
+        "quota:tenant:cn-east",
+        "stream:audit:quota",
+        "50",
+        "cn-east"
+      ]
+    },
+    {
+      "duration_us": 10,
+      "argv": [
+        "HELLO",
+        "3"
+      ]
+    },
+    {
+      "duration_us": 3,
+      "argv": [
+        "XLEN",
+        "stream:audit:quota"
+      ]
+    },
+    {
+      "duration_us": 8,
+      "argv": [
+        "HELLO",
+        "3"
+      ]
+    }
+  ]
+}

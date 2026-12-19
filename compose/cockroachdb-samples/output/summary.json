@@ -1,0 +1,296 @@
+{
+  "schemaVersion": 1,
+  "runId": "20261219T081137Z-519",
+  "generatedAt": "2026-12-19T08:11:45.600Z",
+  "status": "completed",
+  "metaSha256": "40fe60cae1b2ccb57edd1e19770849dec1463bc329895b282395d079f45dd51a",
+  "runnerSha256": "4d87f42ecab2148533033179fe6366fb50980b16e42e73aeb32795fb7d1eddcf",
+  "seedSha256": "f74fbd38b437ef67a4e2e796444feb70730251ddbd7bccfb23ee4a1362476a7a",
+  "database": {
+    "engine": "CockroachDB CCL v25.2.0 (x86_64-pc-linux-gnu, built 2025/05/15 21:07:44, go1.23.7 X:nocoverageredesign) · cockroach sql",
+    "version": "CockroachDB CCL v25.2.0 (x86_64-pc-linux-gnu, built 2025/05/15 21:07:44, go1.23.7 X:nocoverageredesign)",
+    "before": {
+      "api_logs": 435,
+      "api_quotas": 2,
+      "category_edges": 5,
+      "customers": 60,
+      "orders": 1200,
+      "product_sales": 6,
+      "quotas_sum": 1750
+    },
+    "after": {
+      "api_logs": 435,
+      "api_quotas": 2,
+      "category_edges": 5,
+      "customers": 60,
+      "orders": 1200,
+      "product_sales": 6,
+      "quotas_sum": 1750
+    },
+    "sampleCountsUnchanged": true
+  },
+  "counts": {
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "not-run": 0
+  },
+  "cases": [
+    {
+      "id": "01-covering-storing-keyset",
+      "input": "01-covering-storing-keyset.sql",
+      "status": "passed",
+      "inputSha256": "aec66be439529532e95002f6d40e8223bca31ce6a190a281c8abcfcb6f7f593b",
+      "output": "01-covering-storing-keyset.sql.json",
+      "outputSha256": "17e5d436cd746f1a59293424512c2afcf2b46d70e5535c7cf5d160e1e81a27f0",
+      "planOutput": ".verification/01-covering-storing-keyset.sql.plan.txt",
+      "planFormat": "text",
+      "planSha256": "41848891f1f3d339a440d0dee94c2ec1eb32edf31123482e28737f12b65b4aa7",
+      "execution": {
+        "durationMs": 1,
+        "summary": "render ← limit ← filter ← scan · spans: [/'PAID'/'2026-10-01 07:00:00+00'/839 - /'PAID']",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 6,
+            "unit": "rows"
+          },
+          {
+            "label": "KV 解码行数",
+            "value": 11,
+            "unit": "rows"
+          },
+          {
+            "label": "物理算子数",
+            "value": 4,
+            "unit": "ops"
+          }
+        ]
+      }
+    },
+    {
+      "id": "02-null-order-divergence",
+      "input": "02-null-order-divergence.sql",
+      "status": "passed",
+      "inputSha256": "f6a3a06a114a2046c47882b8d9d1fc731aa32822fe5285f7178d1e333ae86739",
+      "output": "02-null-order-divergence.sql.json",
+      "outputSha256": "c5cf06c80dbdbdf0f56e0a4ac08c00619ad90e329ad51dbdb2c5b617dafbacf4",
+      "planOutput": ".verification/02-null-order-divergence.sql.plan.txt",
+      "planFormat": "text",
+      "planSha256": "19134b0bf4562495c762fe8e3e0713041f1e4ecd3c3320c09d3463ff02841bd1",
+      "execution": {
+        "durationMs": 0.943,
+        "summary": "sort ← render ← scan · spans: [/1 - /8]",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 8,
+            "unit": "rows"
+          },
+          {
+            "label": "KV 解码行数",
+            "value": 8,
+            "unit": "rows"
+          },
+          {
+            "label": "物理算子数",
+            "value": 3,
+            "unit": "ops"
+          }
+        ]
+      }
+    },
+    {
+      "id": "03-filter-gapfill-series",
+      "input": "03-filter-gapfill-series.sql",
+      "status": "passed",
+      "inputSha256": "96c60b6771c3eefe7ae6c4e0fc5e9ad1eea46edc7fdcadc916742aee672afa9d",
+      "output": "03-filter-gapfill-series.sql.json",
+      "outputSha256": "b9ccb807298f80dc91563a15d52e93aaa3994edb8243c2afed73f3a3fd17b713",
+      "planOutput": ".verification/03-filter-gapfill-series.sql.plan.txt",
+      "planFormat": "text",
+      "planSha256": "58ba6673c8cd4f60153cfcbd7a62cfa3da4c1ad774cd60626fd4dfd2702040d5",
+      "execution": {
+        "durationMs": 2,
+        "summary": "render ← sort ← render ← hash join · spans: FULL SCAN",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 8,
+            "unit": "rows"
+          },
+          {
+            "label": "KV 解码行数",
+            "value": 435,
+            "unit": "rows"
+          },
+          {
+            "label": "物理算子数",
+            "value": 4,
+            "unit": "ops"
+          }
+        ]
+      }
+    },
+    {
+      "id": "04-lateral-top-orders",
+      "input": "04-lateral-top-orders.sql",
+      "status": "passed",
+      "inputSha256": "ed0bb791a97f0a98855064291d0a0b3860ae4bf7b86bccc132adc34a17aa48ff",
+      "output": "04-lateral-top-orders.sql.json",
+      "outputSha256": "ab8cda24081cc5ead92e60b3b7dd628d5ddb3ad1dba210adfd713f9d09affdc2",
+      "planOutput": ".verification/04-lateral-top-orders.sql.plan.txt",
+      "planFormat": "text",
+      "planSha256": "426805a4cc1f80810c57d501c54a6f8f5eb409261a9426c46b14be6dc86bdd8a",
+      "execution": {
+        "durationMs": 5,
+        "summary": "sort ← render ← apply join ← filter · spans: FULL SCAN",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 7,
+            "unit": "rows"
+          },
+          {
+            "label": "KV 解码行数",
+            "value": 60,
+            "unit": "rows"
+          },
+          {
+            "label": "物理算子数",
+            "value": 4,
+            "unit": "ops"
+          }
+        ]
+      }
+    },
+    {
+      "id": "05-recursive-cte-hierarchy",
+      "input": "05-recursive-cte-hierarchy.sql",
+      "status": "passed",
+      "inputSha256": "bfcfef402c8f8e0db41e7540a6b6ded5f1ee6f5b307c3066fcd28cb5c6789e7b",
+      "output": "05-recursive-cte-hierarchy.sql.json",
+      "outputSha256": "3a6383bfd325fd04acd71b8c5b2ba1355f250df62b5c34d21cbedf25a8bd73bd",
+      "planOutput": ".verification/05-recursive-cte-hierarchy.sql.plan.txt",
+      "planFormat": "text",
+      "planSha256": "b0213983ce5dfcd86724c3ded6b67f06c6613a05b5a11a6050e588ffb92d4031",
+      "execution": {
+        "durationMs": 3,
+        "summary": "sort ← render ← recursive cte ← values",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 5,
+            "unit": "rows"
+          },
+          {
+            "label": "KV 解码行数",
+            "value": 0,
+            "unit": "rows"
+          },
+          {
+            "label": "物理算子数",
+            "value": 4,
+            "unit": "ops"
+          }
+        ]
+      }
+    },
+    {
+      "id": "06-as-of-system-time-topn",
+      "input": "06-as-of-system-time-topn.sql",
+      "status": "passed",
+      "inputSha256": "1985f2d9a9a6819c6d573a8d3d929b018a3766f2e7821b5475ecf9958c390afb",
+      "output": "06-as-of-system-time-topn.sql.json",
+      "outputSha256": "8c644fbc4514fc7a7c4ead8f0bf5562e24c55dd6a22e1a2a7007178c20ad0280",
+      "planOutput": ".verification/06-as-of-system-time-topn.sql.plan.txt",
+      "planFormat": "text",
+      "planSha256": "6263c12293d1d9dac08d5edecf79107a22e05210b2f44f331a316d64f361f446",
+      "execution": {
+        "durationMs": 0.981,
+        "summary": "sort ← filter ← window ← scan · spans: FULL SCAN",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 4,
+            "unit": "rows"
+          },
+          {
+            "label": "KV 解码行数",
+            "value": 6,
+            "unit": "rows"
+          },
+          {
+            "label": "物理算子数",
+            "value": 4,
+            "unit": "ops"
+          }
+        ]
+      }
+    },
+    {
+      "id": "07-jsonb-inverted-index",
+      "input": "07-jsonb-inverted-index.sql",
+      "status": "passed",
+      "inputSha256": "d4fac96aafe27cfbd4f39e14193f6771f51d028f829e111b9d037a254d3837b6",
+      "output": "07-jsonb-inverted-index.sql.json",
+      "outputSha256": "f2dc9faadabb9b25f3f98592a7aadd8280d6aa8bb862cca878e385b16ba6f29d",
+      "planOutput": ".verification/07-jsonb-inverted-index.sql.plan.txt",
+      "planFormat": "text",
+      "planSha256": "60452d068e654f9842bcc953abf170f24646358f3e8fe64560e4aa444a8599cf",
+      "execution": {
+        "durationMs": 1,
+        "summary": "render ← top-k ← filter ← index join · spans: 1 span",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 6,
+            "unit": "rows"
+          },
+          {
+            "label": "KV 解码行数",
+            "value": 30,
+            "unit": "rows"
+          },
+          {
+            "label": "物理算子数",
+            "value": 4,
+            "unit": "ops"
+          }
+        ]
+      }
+    },
+    {
+      "id": "08-native-upsert-returning",
+      "input": "08-native-upsert-returning.sql",
+      "status": "passed",
+      "inputSha256": "fcbbbd74754c7a0e503633f87e4ea7ac7a588f676366f0a0c45511bf46049d84",
+      "output": "08-native-upsert-returning.sql.json",
+      "outputSha256": "349f0d040868ab7abdf6336a20983dd5864c7527e61f0230444a53aab3475c38",
+      "planOutput": ".verification/08-native-upsert-returning.sql.plan.txt",
+      "planFormat": "text",
+      "planSha256": "e0b13f6bdcb952b66faa035c7dda2d78fe00b8e14bb7cdabda7e6471c8257f1e",
+      "execution": {
+        "durationMs": 1,
+        "summary": "render ← upsert ← values",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 2,
+            "unit": "rows"
+          },
+          {
+            "label": "KV 解码行数",
+            "value": 0,
+            "unit": "rows"
+          },
+          {
+            "label": "物理算子数",
+            "value": 3,
+            "unit": "ops"
+          }
+        ]
+      }
+    }
+  ]
+}

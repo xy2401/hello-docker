@@ -1,0 +1,7 @@
+{
+  "target_key": "quota:tenant:cn-east",
+  "key_type": "hash",
+  "object_encoding": "listpack",
+  "memory_usage_bytes": 72,
+  "slowlog_entries": [[90,1797668780,8,["HELLO","3"],"127.0.0.1:43616",""],[89,1797668780,3,["XLEN","stream:audit:quota"],"127.0.0.1:43602",""],[88,1797668780,10,["HELLO","3"],"127.0.0.1:43602",""],[87,1797668780,174,["EVAL","local rem = tonumber(redis.call(\"HGET\", KEYS[1], \"remaining\") or \"0\"); local cost = tonumber(ARGV[1]); if rem < cost then return... (261 more bytes)","2","quota:tenant:cn-east","stream:audit:quota","50","cn-east"],"127.0.0.1:43600",""],[86,1797668780,18,["XADD","stream:audit:quota","MAXLEN","~","1000","1790816700000-0","tenant","cn-east","cost","50","remaining","450"],"",""],[85,1797668780,6,["HINCRBY","quota:tenant:cn-east","remaining","-50"],"",""],[84,1797668780,7,["HGET","quota:tenant:cn-east","remaining"],"",""],[83,1797668780,11,["HELLO","3"],"127.0.0.1:43600",""],[82,1797668780,7,["SLOWLOG","RESET"],"127.0.0.1:43590",""]]
+}

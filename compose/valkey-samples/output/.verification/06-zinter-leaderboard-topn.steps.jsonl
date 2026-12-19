@@ -1,0 +1,1 @@
+{"command":"ZINTER 2 zset:sku:orders zset:sku:repurchase WEIGHTS 1 15 WITHSCORES","reply":[["SKU-RDMA-CACHE",627],["SKU-STREAM-BUS",686],["SKU-VALKEY-HA",767.5]]}

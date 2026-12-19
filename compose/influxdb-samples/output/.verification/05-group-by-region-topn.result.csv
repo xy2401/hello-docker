@@ -1,0 +1,11 @@
+#group,false,false,false,false,false,true,false
+#datatype,string,long,dateTime:RFC3339,double,string,string,string
+#default,_result,,,,,,
+,result,table,_time,_value,host,region,route
+,,0,2026-10-01T00:22:00Z,92.8,edge-gw-02,cn-east,/api/v2/payments
+,,0,2026-10-01T00:12:00Z,65.2,edge-gw-01,cn-east,/api/v2/payments
+,,1,2026-10-01T00:14:00Z,210,data-sync-01,cn-north,/api/v1/export
+,,1,2026-10-01T00:37:00Z,175.5,data-sync-01,cn-north,/api/v1/export
+,,2,2026-10-01T00:09:00Z,118.4,core-pay-01,cn-south,/api/v2/checkout
+,,2,2026-10-01T01:07:00Z,81,core-pay-01,cn-south,/api/v2/checkout
+

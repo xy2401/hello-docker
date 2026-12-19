@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "id": "redis-samples",
+  "title": "Redis 8.2 数据结构查询、原生 JSONPath、Lua 原子脚本与 SLOWLOG 剖析示例",
+  "description": "覆盖 SCAN 非阻塞类型游标遍历、统一 ZRANGE BYSCORE REV 开区间深分页、listpack 紧凑 Hash 15 分钟分桶与缺桶 null 识别、HyperLogLog 跨时段并集基数估计、ZINTER 多维加权排行榜内存交集、Redis 8.2 内置 JSON.MGET JSONPath 同元素过滤、SET NX EX GET 原子幂等锁以及 EVAL Lua 原子扣减配额追加 Stream 的实测结果与 SLOWLOG 微秒耗时 + OBJECT ENCODING / MEMORY USAGE 内存剖析。",
+  "runtime": "redis",
+  "language": "redis",
+  "outputFormat": "json",
+  "engineUrl": "https://github.com/xy2401/hello-docker/tree/main/compose/redis-samples",
+  "compose": "compose.yaml",
+  "importScript": "scripts/seed.sh",
+  "runScript": "scripts/run.sh",
+  "summary": "output/summary.json",
+  "defaultExampleId": "01-scan-prefix-type-cursor",
+  "files": [
+    {
+      "id": "01-scan-prefix-type-cursor",
+      "title": "SCAN 非阻塞前缀与 TYPE hash 游标迭代（禁用阻塞式 KEYS *）",
+      "category": "筛选与分页",
+      "operation": "SCAN · MATCH · TYPE",
+      "namespace": "db0 (order:paid:*)",
+      "input": "input/01-scan-prefix-type-cursor.redis",
+      "output": "output/01-scan-prefix-type-cursor.redis.json",
+      "notes": [
+        "生产严禁 KEYS * 阻塞主事件循环；SCAN 配合 MATCH 与 TYPE hash 按渐进式字典槽位迭代，直到返回游标 \"0\" 表示一轮完整遍历结束。"
+      ]
+    },
+    {
+      "id": "02-zrange-byscore-cursor",
+      "title": "统一 ZRANGE BYSCORE REV 开区间游标分页（替代弃用 ZREVRANGEBYSCORE）",
+      "category": "筛选与分页",
+      "operation": "ZRANGE · BYSCORE · REV · LIMIT",
+      "namespace": "db0 (zset:orders:timeline)",
+      "input": "input/02-zrange-byscore-cursor.redis",
+      "output": "output/02-zrange-byscore-cursor.redis.json",
+      "notes": [
+        "Redis 6.2+/8.2 统一使用 ZRANGE 配合 BYSCORE REV；使用左圆括号 (1790815200 排除上一页末尾时间戳，实现 O(log N + M) 跳表游标翻页。"
+      ]
+    },
+    {
+      "id": "03-hash-15m-bucket-gapfill",
+      "title": "Hash 15 分钟时间桶 HMGET 批量拉取与空桶 null 识别（紧凑 listpack 编码）",
+      "category": "聚合与分桶",
+      "operation": "HMGET · listpack bucket",
+      "namespace": "db0 (stats:req:20261001)",
+      "input": "input/03-hash-15m-bucket-gapfill.redis",
+      "output": "output/03-hash-15m-bucket-gapfill.redis.json",
+      "notes": [
+        "按天聚合键内使用 HH:mm 作为 Hash 字段名可保持极小内存开销（OBJECT ENCODING 为紧凑 listpack）；未发生流量的 00:45 字段返回 null，调用端直接补 0 即可完成对齐。"
+      ]
+    },
+    {
+      "id": "04-hyperloglog-uv-merge",
+      "title": "HyperLogLog 多窗口联合去重 PFCOUNT（单键上限 12 KB 恒定内存）",
+      "category": "聚合与分桶",
+      "operation": "PFCOUNT · multi-key HLL union",
+      "namespace": "db0 (hll:uv:20261001:*)",
+      "input": "input/04-hyperloglog-uv-merge.redis",
+      "output": "output/04-hyperloglog-uv-merge.redis.json",
+      "notes": [
+        "PFCOUNT 传入多个 15 分钟窗口 HLL 键时会在服务端临时合并寄存器返回并集独立访客近似值（标准误差 0.81%），避免大基数 SMEMBERS / SINTER 撑爆内存。"
+      ]
+    },
+    {
+      "id": "05-zinter-weighted-topn",
+      "title": "ZINTER 多维加权交集实时计算综合排行榜（免落盘临时键）",
+      "category": "关联与窗口",
+      "operation": "ZINTER · WEIGHTS · WITHSCORES",
+      "namespace": "db0 (zset:rank:sales ∩ zset:rank:rating)",
+      "input": "input/05-zinter-weighted-topn.redis",
+      "output": "output/05-zinter-weighted-topn.redis.json",
+      "notes": [
+        "ZINTER 直接在内存计算销量分（权重 1）与口碑分（权重 20）的加权总分并返回有序列表，无需像 ZINTERSTORE 那样额外写入并清理临时键。"
+      ]
+    },
+    {
+      "id": "06-json-path-array-filter",
+      "title": "Redis 8.2 原生内置 JSON.MGET + JSONPath 对象数组同元素多条件过滤",
+      "category": "JSON 与全文检索",
+      "operation": "JSON.MGET · JSONPath filter",
+      "namespace": "db0 (doc:order:ORD-0001 / ORD-0004)",
+      "input": "input/06-json-path-array-filter.redis",
+      "output": "output/06-json-path-array-filter.redis.json",
+      "notes": [
+        "Redis 8 原生内置 JSON 引擎；JSONPath $.items[?(@.qty>=2 && @.unit_price>=200)] 精准提取 ORD-0001 符合单元素双条件的明细，而跨明细凑条件的 ORD-0004 返回空数组 []。"
+      ]
+    },
+    {
+      "id": "07-set-nx-ex-idempotent",
+      "title": "SET NX EX 单指令原子幂等占坑与重复请求 GET 返回既有状态",
+      "category": "幂等写入与并发",
+      "operation": "SET · NX · EX · GET",
+      "namespace": "db0 (idem:pay:EVT-9001)",
+      "input": "input/07-set-nx-ex-idempotent.redis",
+      "output": "output/07-set-nx-ex-idempotent.redis.json",
+      "notes": [
+        "严禁拆成 SETNX + EXPIRE 两条非原子指令；SET key val NX EX ttl GET 在键已存在时不仅拒绝覆盖且不重置剩余 TTL，同时一次往返带回首次写入的状态值。"
+      ]
+    },
+    {
+      "id": "08-eval-lua-quota-stream",
+      "title": "EVAL Lua 脚本单线程原子校验扣减配额并追加 Stream 审计事件",
+      "category": "幂等写入与并发",
+      "operation": "EVAL · HINCRBY · XADD MAXLEN ~",
+      "namespace": "db0 (quota:tenant:cn-east + stream:audit:quota)",
+      "input": "input/08-eval-lua-quota-stream.redis",
+      "output": "output/08-eval-lua-quota-stream.redis.json",
+      "notes": [
+        "通过 Lua 脚本将“读取剩余额度 → 判断是否充足 → HINCRBY 扣减 → XADD MAXLEN ~ 1000 写入有界审计流”封装为单次原子执行，所有动态键必须通过 KEYS[] 传入以兼容集群槽位校验。"
+      ]
+    }
+  ]
+}

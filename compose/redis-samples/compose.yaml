@@ -1,0 +1,11 @@
+name: hello-docker-redis
+
+services:
+  redis:
+    image: redis:8.2@sha256:69549d08c5a19b8c28214dea5dfe3b6afa7ac1ad7ea61d66c29a8454b875df40
+    container_name: hello-docker-redis
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--loglevel", "warning"]
+    ports:
+      - "127.0.0.1:26379:6379"
+    volumes:
+      - .:/workspace

@@ -1,0 +1,7 @@
+{
+  "target_key": "zset:sku:orders",
+  "key_type": "zset",
+  "object_encoding": "listpack",
+  "memory_usage_bytes": 136,
+  "commandlog_entries": [[54,1797668902,6,["HELLO","3"],"127.0.0.1:33010",""],[53,1797668902,37,["ZINTER","2","zset:sku:orders","zset:sku:repurchase","WEIGHTS","1","15","WITHSCORES"],"127.0.0.1:32998",""],[52,1797668902,15,["HELLO","3"],"127.0.0.1:32998",""],[51,1797668902,6,["COMMANDLOG","RESET","SLOW"],"127.0.0.1:32984",""]]
+}

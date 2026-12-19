@@ -1,0 +1,34 @@
+#group,false,false,false,false,true
+#datatype,string,long,dateTime:RFC3339,double,string
+#default,_result,,,,
+,result,table,_time,_value,host
+,,0,2026-10-01T00:00:00Z,41.2,edge-gw-01
+,,0,2026-10-01T00:15:00Z,46.8,edge-gw-01
+,,0,2026-10-01T00:30:00Z,52.5,edge-gw-01
+,,0,2026-10-01T00:45:00Z,52.5,edge-gw-01
+,,0,2026-10-01T01:00:00Z,48,edge-gw-01
+,,0,2026-10-01T01:15:00Z,44.6,edge-gw-01
+
+#group,false,false,true,false,false,false,false,false,false,false,false,false,false,false,false,false
+#datatype,string,long,string,long,long,long,long,long,long,long,long,long,string,long,long,string
+#default,_profiler,,,,,,,,,,,,,,,
+,result,table,_measurement,TotalDuration,CompileDuration,QueueDuration,PlanDuration,RequeueDuration,ExecuteDuration,Concurrency,MaxAllocated,TotalAllocated,RuntimeErrors,influxdb/scanned-bytes,influxdb/scanned-values,flux/query-plan
+,,0,profiler/query,4652944,310905,24666,0,0,4292823,0,832,0,,0,0,"digraph {
+  ""ReadWindowAggregateByTime12""
+  // every = 15m, aggregates = [mean], createEmpty = true, timeColumn = ""_start"", forceAggregate = true
+  ""fill8""
+  ""keep9""
+
+  ""ReadWindowAggregateByTime12"" -> ""fill8""
+  ""fill8"" -> ""keep9""
+}
+
+"
+
+#group,false,false,true,false,false,false,false,false,false,false
+#datatype,string,long,string,string,string,long,long,long,long,double
+#default,_profiler,,,,,,,,,
+,result,table,_measurement,Type,Label,Count,MinDuration,MaxDuration,DurationSum,MeanDuration
+,,1,profiler/operator,*influxdb.readWindowAggregateSource,ReadWindowAggregateByTime12,1,396083,396083,396083,396083
+,,1,profiler/operator,*universe.fillTransformation,fill8,3,1545,91087,94578,31526
+

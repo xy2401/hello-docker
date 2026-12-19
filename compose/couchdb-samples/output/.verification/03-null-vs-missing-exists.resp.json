@@ -1,0 +1,8 @@
+{"docs":[
+{"_id":"CUST-02","name":"周叙白","tier":"vip","coupon_code":null,"null_semantics_note":"显式写入 JSON null"},
+{"_id":"CUST-04","name":"许清嘉","tier":"vip","null_semantics_note":"完全省略 coupon_code 字段（$exists: false）"}
+],
+"bookmark": "g1AAAAA-eJzLYWBgYMpgSmHgKy5JLCrJTq2MT8lPzkzJBYqzO4cGh-gamICkOWDSyBJZAP8xEGM",
+"execution_stats": {"total_keys_examined":17,"total_docs_examined":17,"total_quorum_docs_examined":0,"results_returned":2,"execution_time_ms":2.096},
+"warning": "No matching index found, create an index to optimize query time."}
+

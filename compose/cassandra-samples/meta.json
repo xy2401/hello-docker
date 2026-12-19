@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "id": "cassandra-samples",
+  "title": "Apache Cassandra 5.0 宽列分区建模、SAI 索引、LWT 与 TRACING 剖析示例",
+  "description": "覆盖单分区复合聚簇键元组游标分页、按天时间分桶复合分区键防大分区膨胀、单分区聚簇前缀 GROUP BY 聚合、STATIC 静态列单分区同读父级摘要与子明细、PER PARTITION LIMIT 分组 Top-2、Cassandra 5.0 原生 SAI (Storage-Attached Indexing) 标量与集合 CONTAINS 联合检索、独立 COUNTER 计数表以及 Paxos LWT (IF NOT EXISTS) 轻量级事务幂等写入的实测结果与 TRACING ON 微秒级链路剖析。",
+  "runtime": "cassandra",
+  "language": "cql",
+  "outputFormat": "json",
+  "engineUrl": "https://github.com/xy2401/hello-docker/tree/main/compose/cassandra-samples",
+  "compose": "compose.yaml",
+  "importScript": "scripts/seed.sh",
+  "runScript": "scripts/run.sh",
+  "summary": "output/summary.json",
+  "defaultExampleId": "01-partition-clustering-cursor",
+  "files": [
+    {
+      "id": "01-partition-clustering-cursor",
+      "title": "单分区键锚定 + 复合聚簇键元组 (created_at, order_id) 游标翻页",
+      "category": "筛选与分页",
+      "operation": "Partition Key + Tuple Cursor",
+      "namespace": "shop_lab.orders_by_tenant",
+      "input": "input/01-partition-clustering-cursor.cql",
+      "output": "output/01-partition-clustering-cursor.cql.json",
+      "notes": [
+        "CQL 不提供 OFFSET（跳行仍需顺序扫过 SSTable 与墓碑）；在固定 tenant_id 分区内按预排序聚簇列 (created_at, order_id) < (...) 推进游标或使用驱动 paging_state，严禁常规业务依赖 ALLOW FILTERING。"
+      ]
+    },
+    {
+      "id": "02-time-bucketed-partition",
+      "title": "复合时间桶分区键 ((device_id, day_bucket)) 范围读取（防单分区无限膨胀）",
+      "category": "聚合与分桶",
+      "operation": "Composite Time-Bucket Partition",
+      "namespace": "shop_lab.telemetry_by_device_day",
+      "input": "input/02-time-bucketed-partition.cql",
+      "output": "output/02-time-bucketed-partition.cql.json",
+      "notes": [
+        "时序写入若仅以 device_id 作分区键会导致单分区超过 100 MB 红线；将 day_bucket 拼入复合分区键 ((device_id, day_bucket)) 可把每个物理分区严格限制在单天窗口。"
+      ]
+    },
+    {
+      "id": "03-single-partition-group-by",
+      "title": "单分区内按聚簇键左前缀 bucket_15m 执行 GROUP BY 统计",
+      "category": "聚合与分桶",
+      "operation": "GROUP BY clustering prefix",
+      "namespace": "shop_lab.metrics_by_region_bucket",
+      "input": "input/03-single-partition-group-by.cql",
+      "output": "output/03-single-partition-group-by.cql.json",
+      "notes": [
+        "Cassandra 的 GROUP BY 仅允许在已通过 WHERE 等值锁定完整分区键的前提下，严格沿聚簇键从左到右的顺序分组聚合，从而免除跨节点 Shuffle。"
+      ]
+    },
+    {
+      "id": "04-static-column-parent-child",
+      "title": "STATIC 静态列一次读取同分区客户头部资料与最新订单明细（替代 JOIN）",
+      "category": "关联与窗口",
+      "operation": "STATIC columns · denormalized read",
+      "namespace": "shop_lab.customer_order_timeline",
+      "input": "input/04-static-column-parent-child.cql",
+      "output": "output/04-static-column-parent-child.cql.json",
+      "notes": [
+        "CQL 不支持 JOIN；利用与分区键绑定而非聚簇行绑定的 STATIC 列存储 customer_name 与 customer_tier，单次分区顺序读即可同时带回主实体属性与前 N 条子事件。"
+      ]
+    },
+    {
+      "id": "05-per-partition-limit-topn",
+      "title": "PER PARTITION LIMIT 2 一次取回多个品类各自的销量 Top-2 商品",
+      "category": "关联与窗口",
+      "operation": "IN (...) · PER PARTITION LIMIT 2",
+      "namespace": "shop_lab.top_products_by_category",
+      "input": "input/05-per-partition-limit-topn.cql",
+      "output": "output/05-per-partition-limit-topn.cql.json",
+      "notes": [
+        "建表时以 WITH CLUSTERING ORDER BY (revenue DESC, sku ASC) 物理预排好序，查询时使用 PER PARTITION LIMIT 2 让存储引擎在每个分区读满前 2 行即刻短路返回。"
+      ]
+    },
+    {
+      "id": "06-sai-index-and-collection",
+      "title": "Cassandra 5.0 原生 SAI 索引同时加速状态过滤与标签集合 CONTAINS",
+      "category": "JSON 与全文检索",
+      "operation": "SAI (USING 'sai') · CONTAINS",
+      "namespace": "shop_lab.orders_by_tenant",
+      "input": "input/06-sai-index-and-collection.cql",
+      "output": "output/06-sai-index-and-collection.cql.json",
+      "notes": [
+        "Cassandra 5.0 正式引入 Storage-Attached Indexing (USING 'sai') 取代旧 2i/SASI；优先在 WHERE 中锚定分区键 tenant_id 后叠加 SAI 二级索引列与 SET<TEXT> CONTAINS，避免全环散射。"
+      ]
+    },
+    {
+      "id": "07-counter-table-quota-stats",
+      "title": "专用 COUNTER 计数表读取各接口累计调用量与限流拒绝次数",
+      "category": "聚合与分桶",
+      "operation": "COUNTER table lookup",
+      "namespace": "shop_lab.api_gateway_counters",
+      "input": "input/07-counter-table-quota-stats.cql",
+      "output": "output/07-counter-table-quota-stats.cql.json",
+      "notes": [
+        "CQL 规定含 COUNTER 列的表除主键外不得包含任何普通列，且更新只支持 SET col = col + N（网络超时重试非幂等，高精度扣费需改用 LWT）。"
+      ]
+    },
+    {
+      "id": "08-lwt-if-not-exists-idempotent",
+      "title": "Paxos 轻量级事务 INSERT ... IF NOT EXISTS 幂等防重与 [applied] 核验",
+      "category": "幂等写入与并发",
+      "operation": "LWT · IF NOT EXISTS",
+      "namespace": "shop_lab.payment_idempotency",
+      "input": "input/08-lwt-if-not-exists-idempotent.cql",
+      "output": "output/08-lwt-if-not-exists-idempotent.cql.json",
+      "notes": [
+        "常规 CQL INSERT 本质是不检查旧值的盲写 Upsert；需要严格唯一防重时使用 IF NOT EXISTS 触发单分区 Paxos 协议：已存在键返回 [applied] = False 并附带当前已生效行快照。"
+      ]
+    }
+  ]
+}

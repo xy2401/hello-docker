@@ -1,0 +1,11 @@
+#group,false,false,false,false,false,false,false,false
+#datatype,string,long,string,long,long,double,dateTime:RFC3339,string
+#default,_result,,,,,,,
+,result,table,host,req_count,err_count,error_rate_pct,_time,region
+,,0,edge-gw-02,110,9,8.181818181818182,2026-10-01T00:22:00Z,cn-east
+,,0,core-pay-01,80,6,7.5,2026-10-01T00:09:00Z,cn-south
+,,0,edge-gw-01,140,7,5,2026-10-01T00:12:00Z,cn-east
+,,0,data-sync-01,50,2,4,2026-10-01T00:14:00Z,cn-north
+,,0,edge-gw-01,185,5,2.7027027027027026,2026-10-01T00:32:00Z,cn-east
+,,0,edge-gw-01,160,4,2.5,2026-10-01T00:17:00Z,cn-east
+

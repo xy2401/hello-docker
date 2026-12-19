@@ -1,0 +1,46 @@
+Consistency level set to ONE.
+EXPAND set to ON
+TRACING set to ON
+
+@ Row 1
+----------------+---------------------------------
+ region         | cn-east
+ bucket_15m     | 2026-10-01 00:00:00.000000+0000
+ sample_rows    | 2
+ total_requests | 455
+ peak_p99_ms    | 48
+
+@ Row 2
+----------------+---------------------------------
+ region         | cn-east
+ bucket_15m     | 2026-10-01 00:15:00.000000+0000
+ sample_rows    | 2
+ total_requests | 530
+ peak_p99_ms    | 61
+
+@ Row 3
+----------------+---------------------------------
+ region         | cn-east
+ bucket_15m     | 2026-10-01 00:30:00.000000+0000
+ sample_rows    | 1
+ total_requests | 340
+ peak_p99_ms    | 74
+
+
+(3 rows)
+
+Tracing session: acda67a0-fb86-11f1-b467-ad725b353d6a
+
+ activity                                                                                                                                                                                                                                       | timestamp                  | source     | source_elapsed | client
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------------+------------+----------------+-----------
+                                                                                                                                                                                                                             Execute CQL3 query | 2026-12-19 08:32:06.938000 | 172.18.0.2 |              0 | 127.0.0.1
+ Parsing SELECT region, bucket_15m, count(*) AS sample_rows, sum(req_count) AS total_requests, max(p99_ms) AS peak_p99_ms\nFROM shop_lab.metrics_by_region_bucket\nWHERE region = 'cn-east'\nGROUP BY bucket_15m; [Native-Transport-Requests-6] | 2026-12-19 08:32:06.939000 | 172.18.0.2 |            478 | 127.0.0.1
+                                                                                                                                                                                              Preparing statement [Native-Transport-Requests-6] | 2026-12-19 08:32:06.939001 | 172.18.0.2 |           1121 | 127.0.0.1
+                                                                                                                                                                     Executing single-partition query on metrics_by_region_bucket [ReadStage-1] | 2026-12-19 08:32:06.960000 | 172.18.0.2 |          22200 | 127.0.0.1
+                                                                                                                                                                                                     Acquiring sstable references [ReadStage-1] | 2026-12-19 08:32:06.960001 | 172.18.0.2 |          22441 | 127.0.0.1
+                                                                                                                                                        Skipped 0/1 non-slice-intersecting sstables, included 0 due to tombstones [ReadStage-1] | 2026-12-19 08:32:06.961000 | 172.18.0.2 |          22537 | 127.0.0.1
+                                                                                                                                                                                    Partition index found for sstable 1, size = 0 [ReadStage-1] | 2026-12-19 08:32:06.961001 | 172.18.0.2 |          22792 | 127.0.0.1
+                                                                                                                                                                                        Merged data from memtables and 1 sstables [ReadStage-1] | 2026-12-19 08:32:06.961002 | 172.18.0.2 |          23361 | 127.0.0.1
+                                                                                                                                                                                           Read 5 live rows and 0 tombstone cells [ReadStage-1] | 2026-12-19 08:32:06.962000 | 172.18.0.2 |          23530 | 127.0.0.1
+                                                                                                                                                                                                                               Request complete | 2026-12-19 08:32:06.962846 | 172.18.0.2 |          24846 | 127.0.0.1
+

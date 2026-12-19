@@ -1,0 +1,11 @@
+#group,false,false,false,false,true
+#datatype,string,long,dateTime:RFC3339,double,string
+#default,_result,,,,
+,result,table,_time,_value,host
+,,0,2026-10-01T00:00:00Z,41.2,edge-gw-01
+,,0,2026-10-01T00:15:00Z,46.8,edge-gw-01
+,,0,2026-10-01T00:30:00Z,52.5,edge-gw-01
+,,0,2026-10-01T00:45:00Z,52.5,edge-gw-01
+,,0,2026-10-01T01:00:00Z,48,edge-gw-01
+,,0,2026-10-01T01:15:00Z,44.6,edge-gw-01
+

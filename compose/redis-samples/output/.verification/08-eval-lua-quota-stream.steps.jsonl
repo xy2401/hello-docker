@@ -1,0 +1,2 @@
+{"command":"EVAL 'local rem = tonumber(redis.call(\"HGET\", KEYS[1], \"remaining\") or \"0\"); local cost = tonumber(ARGV[1]); if rem < cost then return {0, rem, \"INSUFFICIENT\"} end; local after = redis.call(\"HINCRBY\", KEYS[1], \"remaining\", -cost); redis.call(\"XADD\", KEYS[2], \"MAXLEN\", \"~\", 1000, \"1790816700000-0\", \"tenant\", ARGV[2], \"cost\", ARGV[1], \"remaining\", tostring(after)); return {1, after, \"DEDUCTED\"}' 2 quota:tenant:cn-east stream:audit:quota 50 cn-east","reply":[1,450,"DEDUCTED"]}
+{"command":"XLEN stream:audit:quota","reply":1}

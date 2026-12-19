@@ -1,0 +1,56 @@
+{
+  "profiler": "Valkey 9.0 COMMANDLOG SLOW (0 µs threshold) + OBJECT ENCODING + MEMORY USAGE",
+  "target_key": "session:vip:CUST-01",
+  "key_type": "hash",
+  "object_encoding": "hashtable",
+  "memory_usage_bytes": 336,
+  "total_server_exec_us": 46,
+  "commands_profiled": [
+    {
+      "duration_us": 8,
+      "argv": [
+        "HELLO",
+        "3"
+      ]
+    },
+    {
+      "duration_us": 22,
+      "argv": [
+        "HEXPIRE",
+        "session:vip:CUST-01",
+        "1800",
+        "NX",
+        "FIELDS",
+        "2",
+        "otp_token",
+        "temp_ticket"
+      ]
+    },
+    {
+      "duration_us": 7,
+      "argv": [
+        "HELLO",
+        "3"
+      ]
+    },
+    {
+      "duration_us": 4,
+      "argv": [
+        "HTTL",
+        "session:vip:CUST-01",
+        "FIELDS",
+        "3",
+        "tier",
+        "otp_token",
+        "nonexistent_field"
+      ]
+    },
+    {
+      "duration_us": 5,
+      "argv": [
+        "HELLO",
+        "3"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "endpoint": "POST /shop_lab/_design/analytics/_view/sales_by_category_bucket",
+  "engine": "mapreduce_btree_view",
+  "reducer": "_stats (native Erlang)",
+  "elapsed_ms": 9.688,
+  "view_index": {
+    "language": "javascript",
+    "signature": "fc350afb6350020b1b5d0cde06ff4c0a",
+    "disk_size": 697,
+    "active_size": 595,
+    "update_seq": 17
+  }
+}

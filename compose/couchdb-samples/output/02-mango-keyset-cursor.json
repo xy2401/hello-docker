@@ -1,0 +1,30 @@
+[
+  {
+    "_id": "ORD-0006",
+    "customer_id": "CUST-02",
+    "category": "security",
+    "amount": 860,
+    "created_at": "2026-10-01T00:31:00Z"
+  },
+  {
+    "_id": "ORD-0007",
+    "customer_id": "CUST-04",
+    "category": "database",
+    "amount": 750,
+    "created_at": "2026-10-01T00:38:00Z"
+  },
+  {
+    "_id": "ORD-0008",
+    "customer_id": "CUST-03",
+    "category": "observability",
+    "amount": 190,
+    "created_at": "2026-10-01T00:49:00Z"
+  },
+  {
+    "_id": "ORD-0010",
+    "customer_id": "CUST-02",
+    "category": "database",
+    "amount": 920,
+    "created_at": "2026-10-01T01:04:00Z"
+  }
+]

@@ -1,0 +1,21 @@
+name: hello-docker-influxdb
+
+services:
+  influxdb:
+    image: influxdb:2.7@sha256:b8d940ca9376f85118260f5b6bd236b8a00b1749c3350c5578d4cde8e27f31f2
+    container_name: hello-docker-influxdb
+    environment:
+      DOCKER_INFLUXDB_INIT_MODE: setup
+      DOCKER_INFLUXDB_INIT_USERNAME: hello
+      DOCKER_INFLUXDB_INIT_PASSWORD: "Hello_sql_2026!"
+      DOCKER_INFLUXDB_INIT_ORG: hello
+      DOCKER_INFLUXDB_INIT_BUCKET: telemetry_lab
+      DOCKER_INFLUXDB_INIT_ADMIN_TOKEN: hello-sql-token
+    ports:
+      - "127.0.0.1:28086:8086"
+    volumes:
+      - influxdb-data:/var/lib/influxdb2
+      - .:/workspace
+
+volumes:
+  influxdb-data:

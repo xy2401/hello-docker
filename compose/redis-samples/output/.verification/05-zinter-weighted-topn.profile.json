@@ -1,0 +1,7 @@
+{
+  "target_key": "zset:rank:sales",
+  "key_type": "zset",
+  "object_encoding": "listpack",
+  "memory_usage_bytes": 120,
+  "slowlog_entries": [[55,1797668780,9,["HELLO","3"],"127.0.0.1:43412",""],[54,1797668780,28,["ZINTER","2","zset:rank:sales","zset:rank:rating","WEIGHTS","1","20","WITHSCORES"],"127.0.0.1:43410",""],[53,1797668780,9,["HELLO","3"],"127.0.0.1:43410",""],[52,1797668780,4,["SLOWLOG","RESET"],"127.0.0.1:43394",""]]
+}

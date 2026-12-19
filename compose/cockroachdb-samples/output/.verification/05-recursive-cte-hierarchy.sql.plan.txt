@@ -1,0 +1,36 @@
+info
+--------------------------------------------
+  planning time: 271µs
+  execution time: 3ms
+  distribution: local
+  vectorized: true
+  plan type: generic, reused
+  maximum memory usage: 30 KiB
+  DistSQL network usage: 0 B (0 messages)
+  sql cpu time: 2ms
+  isolation level: serializable
+  priority: normal
+  quality of service: regular
+
+  • sort
+  │ sql nodes: n1
+  │ actual row count: 5
+  │ execution time: 42µs
+  │ estimated max memory allocated: 10 KiB
+  │ sql cpu time: 42µs
+  │ order: +depth,+node_id
+  │
+  └── • render
+      │
+      └── • recursive cte
+          │ sql nodes: n1
+          │ actual row count: 5
+          │ execution time: 2ms
+          │ sql cpu time: 2ms
+          │
+          └── • values
+                sql nodes: n1
+                actual row count: 1
+                execution time: 75µs
+                sql cpu time: 75µs
+                size: 4 columns, 1 row

@@ -1,0 +1,40 @@
+info
+-----------------------------------------------------------------------------------------
+  planning time: 317µs
+  execution time: 943µs
+  distribution: local
+  vectorized: true
+  plan type: generic, reused
+  rows decoded from KV: 8 (937 B, 1 gRPC calls)
+  cumulative time spent in KV: 535µs
+  maximum memory usage: 40 KiB
+  DistSQL network usage: 0 B (0 messages)
+  sql cpu time: 190µs
+  isolation level: serializable
+  priority: normal
+  quality of service: regular
+
+  • sort
+  │ sql nodes: n1
+  │ actual row count: 8
+  │ execution time: 100µs
+  │ estimated max memory allocated: 10 KiB
+  │ sql cpu time: 100µs
+  │ estimated row count: 8
+  │ order: +nulls_ordering_shipped_at,+shipped_at,+id
+  │
+  └── • render
+      │
+      └── • scan
+            sql nodes: n1
+            kv nodes: n1
+            actual row count: 8
+            KV time: 535µs
+            KV rows decoded: 8
+            KV bytes read: 937 B
+            KV gRPC calls: 1
+            estimated max memory allocated: 20 KiB
+            sql cpu time: 90µs
+            estimated row count: 8 (0.67% of the table; stats collected 39 seconds ago)
+            table: orders@orders_pkey
+            spans: [/1 - /8]

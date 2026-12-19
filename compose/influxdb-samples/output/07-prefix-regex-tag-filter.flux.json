@@ -1,0 +1,37 @@
+[
+  {
+    "_time": "2026-10-01T00:05:00Z",
+    "_value": 42.5,
+    "host": "edge-gw-01",
+    "region": "cn-east",
+    "route": "/api/v2/orders"
+  },
+  {
+    "_time": "2026-10-01T00:07:00Z",
+    "_value": 38,
+    "host": "edge-gw-02",
+    "region": "cn-east",
+    "route": "/api/v2/orders"
+  },
+  {
+    "_time": "2026-10-01T00:12:00Z",
+    "_value": 65.2,
+    "host": "edge-gw-01",
+    "region": "cn-east",
+    "route": "/api/v2/payments"
+  },
+  {
+    "_time": "2026-10-01T00:17:00Z",
+    "_value": 54,
+    "host": "edge-gw-01",
+    "region": "cn-east",
+    "route": "/api/v2/orders"
+  },
+  {
+    "_time": "2026-10-01T00:22:00Z",
+    "_value": 92.8,
+    "host": "edge-gw-02",
+    "region": "cn-east",
+    "route": "/api/v2/payments"
+  }
+]

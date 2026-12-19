@@ -1,0 +1,11 @@
+[
+  {
+    "hop_count": 2,
+    "route_nodes": [
+      "svc-checkout",
+      "svc-payment",
+      "svc-ledger-db"
+    ],
+    "cumulative_p99_ms": 18
+  }
+]

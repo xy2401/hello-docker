@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "id": "neo4j-samples",
+  "title": "Neo4j 2025.08 Cypher 图查询、路径遍历与 PROFILE 剖析示例",
+  "description": "覆盖复合 RANGE 索引游标深分页与属性缺失 (IS NULL) 语义、UNWIND 时间轴生成与 15 分钟空桶补零、Cypher 2025 作用域 CALL (c) { ... LIMIT 2 } 横向关联 Top-N、有界变长路径 *1..4 微服务依赖防环遍历、shortestPath 最短调用链、品类分组 Top-2、TEXT 索引加速 CONTAINS 子串检索以及分步 MERGE 幂等写入（防整模式重复建点）的实测结果与 PROFILE (DbHits) 算子树剖析。",
+  "runtime": "neo4j",
+  "language": "cypher",
+  "outputFormat": "json",
+  "engineUrl": "https://github.com/xy2401/hello-docker/tree/main/compose/neo4j-samples",
+  "compose": "compose.yaml",
+  "importScript": "scripts/seed.sh",
+  "runScript": "scripts/run.sh",
+  "summary": "output/summary.json",
+  "defaultExampleId": "01-range-index-keyset-cursor",
+  "files": [
+    {
+      "id": "01-range-index-keyset-cursor",
+      "title": "复合 RANGE 索引游标深分页与属性缺失语义",
+      "category": "筛选与分页",
+      "operation": "MATCH · RANGE INDEX · keyset",
+      "namespace": "neo4j (:Order)",
+      "input": "input/01-range-index-keyset-cursor.cypher",
+      "output": "output/01-range-index-keyset-cursor.cypher.json",
+      "notes": [
+        "Neo4j 中属性设为 null 等同于物理移除该属性；通过 (status, created_at, order_id) 复合 RANGE 索引配合确定性双键游标翻页，避免大 SKIP 线性丢弃开销。"
+      ]
+    },
+    {
+      "id": "02-unwind-time-bucket-gapfill",
+      "title": "UNWIND 构造 15 分钟时间轴、空桶补零与条件计数",
+      "category": "聚合与分桶",
+      "operation": "UNWIND · OPTIONAL MATCH · CASE",
+      "namespace": "neo4j (:ApiEvent)",
+      "input": "input/02-unwind-time-bucket-gapfill.cypher",
+      "output": "output/02-unwind-time-bucket-gapfill.cypher.json",
+      "notes": [
+        "利用 UNWIND range(0, 5) 生成连续 15 分钟窗口并 OPTIONAL MATCH 事件节点，对 00:45 空白桶自动输出 0（count(e) 自动忽略 null 匹配）。"
+      ]
+    },
+    {
+      "id": "03-scoped-call-lateral-topn",
+      "title": "作用域 CALL (c) 子查询获取每位 VIP 客户金额最高前 2 笔订单",
+      "category": "关联与窗口",
+      "operation": "CALL (c) { ... LIMIT 2 }",
+      "namespace": "neo4j (:Customer)-[:PLACED]->(:Order)",
+      "input": "input/03-scoped-call-lateral-topn.cypher",
+      "output": "output/03-scoped-call-lateral-topn.cypher.json",
+      "notes": [
+        "使用 Cypher 5/2025 推荐的显式变量作用域 CALL (c) { ... } 替代已弃用的隐式 WITH c 导入，相当于 SQL 的 LATERAL JOIN Top-N。"
+      ]
+    },
+    {
+      "id": "04-bounded-varlen-dependency",
+      "title": "有界变长路径 *1..4 微服务下游依赖拓扑防环遍历",
+      "category": "关联与窗口",
+      "operation": "[:DEPENDS_ON*1..4]",
+      "namespace": "neo4j (:Service)-[:DEPENDS_ON]->(:Service)",
+      "input": "input/04-bounded-varlen-dependency.cypher",
+      "output": "output/04-bounded-varlen-dependency.cypher.json",
+      "notes": [
+        "严禁无上界 [*]，显式限定 *1..4 跳并利用 Cypher 默认关系唯一性自动阻断环路，按目标服务汇总最短可达跳数与示例调用链。"
+      ]
+    },
+    {
+      "id": "05-shortest-path-routing",
+      "title": "shortestPath 求解跨层服务最短依赖链与累计 P99 延迟",
+      "category": "关联与窗口",
+      "operation": "shortestPath · reduce",
+      "namespace": "neo4j (:Service)-[:DEPENDS_ON]->(:Service)",
+      "input": "input/05-shortest-path-routing.cypher",
+      "output": "output/05-shortest-path-routing.cypher.json",
+      "notes": [
+        "使用双向 BFS 的 shortestPath 算子快速定位结账服务到底层账本库的最短调用路径，并用 reduce 累加链路上每跳的 P99 毫秒预算。"
+      ]
+    },
+    {
+      "id": "06-category-collect-topn",
+      "title": "品类分组 Top-2 热销产品（子查询限界排序优于全量 collect 切片）",
+      "category": "关联与窗口",
+      "operation": "CALL (cat) · Top-N",
+      "namespace": "neo4j (:Product)-[:IN_CATEGORY]->(:Category)",
+      "input": "input/06-category-collect-topn.cypher",
+      "output": "output/06-category-collect-topn.cypher.json",
+      "notes": [
+        "在 CALL (cat) 内部直接 ORDER BY prod.revenue DESC LIMIT 2，只需维护长度为 2 的TopK 堆，避免先 collect 全量产品再 [0..2] 切片导致的堆内存膨胀。"
+      ]
+    },
+    {
+      "id": "07-text-index-contains-search",
+      "title": "TEXT 索引加速 CONTAINS 子串检索（规避全标签扫描）",
+      "category": "JSON 与全文检索",
+      "operation": "TEXT INDEX · CONTAINS",
+      "namespace": "neo4j (:Product)",
+      "input": "input/07-text-index-contains-search.cypher",
+      "output": "output/07-text-index-contains-search.cypher.json",
+      "notes": [
+        "常规 RANGE 索引仅加速等值与前缀 STARTS WITH；对高频子串 CONTAINS / ENDS WITH 谓词需建立专用 TEXT INDEX 以命中 NodeIndexContainsScan。"
+      ]
+    },
+    {
+      "id": "08-two-step-merge-idempotent",
+      "title": "分步 MERGE 先锚定端点再合并关系（防整条模式重复建点）",
+      "category": "幂等写入与并发",
+      "operation": "MERGE · ON CREATE / ON MATCH",
+      "namespace": "neo4j (:Customer)-[:SUBSCRIBED]->(:Product)",
+      "input": "input/08-two-step-merge-idempotent.cypher",
+      "output": "output/08-two-step-merge-idempotent.cypher.json",
+      "notes": [
+        "若写成单句 MERGE (c:Customer {...})-[:SUBSCRIBED]->(p:Product {...})，一旦关系不存在会连同端点一并重复新建；务必先分别 MERGE 具有唯一约束的节点再 MERGE 关系（实测包在回滚事务中保持种子不变）。"
+      ]
+    }
+  ]
+}

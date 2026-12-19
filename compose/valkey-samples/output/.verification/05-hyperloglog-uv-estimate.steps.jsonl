@@ -1,0 +1,3 @@
+{"command":"PFCOUNT hll:uv:cn-east","reply":6}
+{"command":"PFCOUNT hll:uv:cn-south","reply":5}
+{"command":"PFCOUNT hll:uv:cn-east hll:uv:cn-south","reply":9}

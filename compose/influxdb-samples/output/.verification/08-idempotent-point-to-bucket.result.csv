@@ -1,0 +1,9 @@
+#group,false,false,false,false,true,true,true,true
+#datatype,string,long,dateTime:RFC3339,long,string,string,string,string
+#default,_result,,,,,,,
+,result,table,_time,_value,_field,_measurement,host,region
+,,0,2026-10-01T00:00:00Z,120,req_count,api_metrics_15m,edge-gw-01,cn-east
+,,0,2026-10-01T00:15:00Z,160,req_count,api_metrics_15m,edge-gw-01,cn-east
+,,0,2026-10-01T00:30:00Z,185,req_count,api_metrics_15m,edge-gw-01,cn-east
+,,0,2026-10-01T00:00:00Z,140,req_count,api_metrics_15m,edge-gw-01,cn-east
+

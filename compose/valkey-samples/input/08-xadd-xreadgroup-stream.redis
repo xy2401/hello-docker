@@ -1,0 +1,3 @@
+# Stream 消费组拉取新事件并检查 PEL 待确认摘要（消费后在企业代码中务必 XACK）
+XREADGROUP GROUP cg-billing worker-1 COUNT 2 STREAMS stream:orders:events >
+XPENDING stream:orders:events cg-billing

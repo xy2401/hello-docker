@@ -1,0 +1,15 @@
+[
+  {
+    "_id": "CUST-02",
+    "name": "周叙白",
+    "tier": "vip",
+    "coupon_code": null,
+    "null_semantics_note": "显式写入 JSON null"
+  },
+  {
+    "_id": "CUST-04",
+    "name": "许清嘉",
+    "tier": "vip",
+    "null_semantics_note": "完全省略 coupon_code 字段（$exists: false）"
+  }
+]

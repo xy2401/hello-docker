@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "id": "cockroachdb-samples",
+  "title": "CockroachDB 25.2 分布式强一致 SQL 与 EXPLAIN ANALYZE 示例",
+  "description": "覆盖 STORING 覆盖索引免回表行值游标深分页、与单机 PG 分叉的默认 ASC NULLS FIRST 排序规则、generate_series + FILTER 空桶补零、LEFT JOIN LATERAL 横向 Top-N、防环递归 CTE、AS OF SYSTEM TIME 免锁历史快照窗口 Top-N、JSONB INVERTED INDEX 倒排包含检索以及原生免读盲写 UPSERT ... RETURNING 的实测结果与 EXPLAIN ANALYZE (KV spans / rows decoded) 执行计划。",
+  "runtime": "cockroachdb",
+  "outputFormat": "json",
+  "engineUrl": "https://github.com/xy2401/hello-docker/tree/main/compose/cockroachdb-samples",
+  "compose": "compose.yaml",
+  "importScript": "scripts/seed.sh",
+  "runScript": "scripts/run.sh",
+  "summary": "output/summary.json",
+  "defaultExampleId": "01-covering-storing-keyset",
+  "files": [
+    {
+      "id": "01-covering-storing-keyset",
+      "title": "STORING 覆盖索引免回表 RPC 与行值游标深分页",
+      "category": "筛选与分页",
+      "operation": "STORING Index · Keyset",
+      "namespace": "shop_lab.public.orders",
+      "input": "input/01-covering-storing-keyset.sql",
+      "output": "output/01-covering-storing-keyset.sql.json",
+      "notes": [
+        "通过 INDEX idx_orders_cursor (...) STORING (customer_id, coupon_code, total_cents) 将投影列内联到二级索引 KV 值中，在 EXPLAIN ANALYZE 中可确认直接 LIMITED SCAN 而无额外 index join 回表 RPC。"
+      ]
+    },
+    {
+      "id": "02-null-order-divergence",
+      "title": "验证与 PostgreSQL 的关键分叉：ASC 默认 NULLS FIRST",
+      "category": "筛选与分页",
+      "operation": "ORDER BY · NULLS LAST",
+      "namespace": "shop_lab.public.orders",
+      "input": "input/02-null-order-divergence.sql",
+      "output": "output/02-null-order-divergence.sql.json",
+      "notes": [
+        "不同于单机 PostgreSQL（ASC 默认 NULL 置底），CockroachDB 底层按 KV 字节序将 NULL 编码为最小值（ASC 默认 NULLS FIRST）；迁移时须显式声明 NULLS LAST 将未发货订单排在末尾。"
+      ]
+    },
+    {
+      "id": "03-filter-gapfill-series",
+      "title": "generate_series 时间轴 + FILTER 条件聚合空桶补零",
+      "category": "聚合与分桶",
+      "operation": "FILTER · generate_series",
+      "namespace": "shop_lab.public.api_logs",
+      "input": "input/03-filter-gapfill-series.sql",
+      "output": "output/03-filter-gapfill-series.sql.json",
+      "notes": [
+        "利用 generate_series 构造连续 15 分钟刻度轴左连接业务聚合，对 00:45 空白窗口自动补 0。"
+      ]
+    },
+    {
+      "id": "04-lateral-top-orders",
+      "title": "LEFT JOIN LATERAL 横向获取每位 VIP 客户前 2 笔高额订单",
+      "category": "关联与窗口",
+      "operation": "LEFT JOIN LATERAL",
+      "namespace": "shop_lab.public.customers ⋈ orders",
+      "input": "input/04-lateral-top-orders.sql",
+      "output": "output/04-lateral-top-orders.sql.json",
+      "notes": [
+        "优化器自动将 LATERAL Top-N 子查询改写为高效的分布式索引前缀扫描，并保留无订单的 Customer-004。"
+      ]
+    },
+    {
+      "id": "05-recursive-cte-hierarchy",
+      "title": "递归 CTE 数组路径追踪与有向图防环遍历",
+      "category": "关联与窗口",
+      "operation": "WITH RECURSIVE · ANY(visited)",
+      "namespace": "shop_lab.public.category_edges",
+      "input": "input/05-recursive-cte-hierarchy.sql",
+      "output": "output/05-recursive-cte-hierarchy.sql.json",
+      "notes": [
+        "利用强类型 INT8[] 数组列 visited 与 NOT (e.child_id = ANY(w.visited)) 精确阻断 4 -> 2 环路。"
+      ]
+    },
+    {
+      "id": "06-as-of-system-time-topn",
+      "title": "AS OF SYSTEM TIME 免锁历史快照读与窗口分组 Top-N",
+      "category": "关联与窗口",
+      "operation": "AS OF SYSTEM TIME · ROW_NUMBER()",
+      "namespace": "shop_lab.public.product_sales",
+      "input": "input/06-as-of-system-time-topn.sql",
+      "output": "output/06-as-of-system-time-topn.sql.json",
+      "notes": [
+        "在 SERIALIZABLE 强一致集群中，分析查询附加 AS OF SYSTEM TIME '-1s' 可直接无锁读取 MVCC 历史版本，避免阻塞在线高频写入事务。"
+      ]
+    },
+    {
+      "id": "07-jsonb-inverted-index",
+      "title": "INVERTED INDEX 倒排索引加速 JSONB 对象与数组包含查询",
+      "category": "JSON 与检索",
+      "operation": "INVERTED INDEX · @>",
+      "namespace": "shop_lab.public.orders",
+      "input": "input/07-jsonb-inverted-index.sql",
+      "output": "output/07-jsonb-inverted-index.sql.json",
+      "notes": [
+        "命中 idx_orders_payload_inv 倒排索引执行 payload @> '{...}' 包含检索，在执行计划中可观察到 inverted filter 与受限 KV spans。"
+      ]
+    },
+    {
+      "id": "08-native-upsert-returning",
+      "title": "原生 UPSERT 免读盲写覆盖并 RETURNING 最新行",
+      "category": "幂等写入",
+      "operation": "UPSERT · RETURNING",
+      "namespace": "shop_lab.public.api_quotas（事务回滚隔离）",
+      "mode": "rollback-dml",
+      "input": "input/08-native-upsert-returning.sql",
+      "output": "output/08-native-upsert-returning.sql.json",
+      "notes": [
+        "提供完整主键与表列时，CockroachDB 专有的 UPSERT INTO 无需先读取旧行检查冲突，直接下发单趟 KV Put 批次并原子 RETURNING（回滚事务隔离采集）。"
+      ]
+    }
+  ]
+}

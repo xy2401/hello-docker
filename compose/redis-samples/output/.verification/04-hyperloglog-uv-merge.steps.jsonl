@@ -1,0 +1,2 @@
+{"command":"PFCOUNT hll:uv:20261001:0000","reply":5}
+{"command":"PFCOUNT hll:uv:20261001:0000 hll:uv:20261001:0015 hll:uv:20261001:0030","reply":10}

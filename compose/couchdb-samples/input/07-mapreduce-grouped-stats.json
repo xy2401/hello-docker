@@ -1,0 +1,6 @@
+{
+  "group": true,
+  "group_level": 2,
+  "startkey": ["database"],
+  "endkey": ["security", {}]
+}

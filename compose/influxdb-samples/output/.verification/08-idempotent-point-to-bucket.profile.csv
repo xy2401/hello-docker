@@ -1,0 +1,36 @@
+#group,false,false,false,false,true,true,true,true
+#datatype,string,long,dateTime:RFC3339,long,string,string,string,string
+#default,_result,,,,,,,
+,result,table,_time,_value,_field,_measurement,host,region
+,,0,2026-10-01T00:00:00Z,120,req_count,api_metrics_15m,edge-gw-01,cn-east
+,,0,2026-10-01T00:15:00Z,160,req_count,api_metrics_15m,edge-gw-01,cn-east
+,,0,2026-10-01T00:30:00Z,185,req_count,api_metrics_15m,edge-gw-01,cn-east
+,,0,2026-10-01T00:00:00Z,140,req_count,api_metrics_15m,edge-gw-01,cn-east
+
+#group,false,false,true,false,false,false,false,false,false,false,false,false,false,false,false,false
+#datatype,string,long,string,long,long,long,long,long,long,long,long,long,string,string,long,long
+#default,_profiler,,,,,,,,,,,,,,,
+,result,table,_measurement,TotalDuration,CompileDuration,QueueDuration,PlanDuration,RequeueDuration,ExecuteDuration,Concurrency,MaxAllocated,TotalAllocated,RuntimeErrors,flux/query-plan,influxdb/scanned-bytes,influxdb/scanned-values
+,,0,profiler/query,12111793,411251,26705,0,0,11649002,0,1776,0,,"digraph {
+  ""ReadWindowAggregateByTime12""
+  // every = 15m, aggregates = [sum], createEmpty = false, timeColumn = ""_start"", forceAggregate = false
+  ""set7""
+  ""to8""
+  ""keep9""
+
+  ""ReadWindowAggregateByTime12"" -> ""set7""
+  ""set7"" -> ""to8""
+  ""to8"" -> ""keep9""
+}
+
+",0,0
+
+#group,false,false,true,false,false,false,false,false,false,false
+#datatype,string,long,string,string,string,long,long,long,long,double
+#default,_profiler,,,,,,,,,
+,result,table,_measurement,Type,Label,Count,MinDuration,MaxDuration,DurationSum,MeanDuration
+,,1,profiler/operator,*influxdb.readWindowAggregateSource,ReadWindowAggregateByTime12,1,514857,514857,514857,514857
+,,1,profiler/operator,*universe.setTransformation,set7,4,2633,115394,206312,51578
+,,1,profiler/operator,*influxdb.toTransformation,to8,4,1114,6654775,6725278,1681319.5
+,,1,profiler/operator,*universe.schemaMutationTransformation,keep9,5,2311,52348,80348,16069.6
+

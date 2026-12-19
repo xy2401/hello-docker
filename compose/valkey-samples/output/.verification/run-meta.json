@@ -1,0 +1,6 @@
+{
+  "runId": "20261219T082822Z-39",
+  "version": "9.0.5",
+  "before": {"dbsize":11,"stream_len":3,"cust01_otp_httl":-1},
+  "after": {"dbsize":11,"stream_len":3,"cust01_otp_httl":-1}
+}

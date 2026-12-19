@@ -1,0 +1,62 @@
+[
+  {
+    "id": 80,
+    "customer_id": 22,
+    "channel": "enterprise_api",
+    "tags": [
+      "flash_sale",
+      "featured"
+    ],
+    "total_cents": 40020
+  },
+  {
+    "id": 160,
+    "customer_id": 43,
+    "channel": "enterprise_api",
+    "tags": [
+      "flash_sale",
+      "featured"
+    ],
+    "total_cents": 78540
+  },
+  {
+    "id": 240,
+    "customer_id": 5,
+    "channel": "enterprise_api",
+    "tags": [
+      "flash_sale",
+      "featured"
+    ],
+    "total_cents": 32060
+  },
+  {
+    "id": 320,
+    "customer_id": 26,
+    "channel": "enterprise_api",
+    "tags": [
+      "flash_sale",
+      "featured"
+    ],
+    "total_cents": 70580
+  },
+  {
+    "id": 400,
+    "customer_id": 47,
+    "channel": "enterprise_api",
+    "tags": [
+      "flash_sale",
+      "featured"
+    ],
+    "total_cents": 24100
+  },
+  {
+    "id": 480,
+    "customer_id": 9,
+    "channel": "enterprise_api",
+    "tags": [
+      "flash_sale",
+      "featured"
+    ],
+    "total_cents": 62620
+  }
+]

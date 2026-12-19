@@ -1,0 +1,17 @@
+[
+  {
+    "price_tier": "budget (<200)",
+    "doc_count": 4,
+    "avg_price": 153.75
+  },
+  {
+    "price_tier": "standard (200-500)",
+    "doc_count": 5,
+    "avg_price": 326
+  },
+  {
+    "price_tier": "enterprise (>=500)",
+    "doc_count": 7,
+    "avg_price": 675.71
+  }
+]

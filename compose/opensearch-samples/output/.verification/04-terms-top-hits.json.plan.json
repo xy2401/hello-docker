@@ -1,0 +1,175 @@
+{
+  "took_ms": 8,
+  "lucene_shard_time_ms": 2.979,
+  "total_hits": 13,
+  "shards": [
+    {
+      "id": "[SWU4hfdXR_awVPfe1-OTxw][catalog_orders][0]",
+      "searches": [
+        {
+          "query": [
+            {
+              "type": "ConstantScoreQuery",
+              "description": "ConstantScore(status:PAID)",
+              "time_in_nanos": 413312,
+              "breakdown": {
+                "advance": 0,
+                "advance_count": 0,
+                "avg_advance": 0,
+                "avg_advance_count": 0,
+                "avg_build_scorer": 101444,
+                "avg_build_scorer_count": 2,
+                "avg_compute_max_score": 0,
+                "avg_compute_max_score_count": 0,
+                "avg_match": 0,
+                "avg_match_count": 0,
+                "avg_next_doc": 29578,
+                "avg_next_doc_count": 14,
+                "avg_score": 0,
+                "avg_score_count": 0,
+                "avg_set_min_competitive_score": 0,
+                "avg_set_min_competitive_score_count": 0,
+                "avg_shallow_advance": 0,
+                "avg_shallow_advance_count": 0,
+                "build_scorer": 101444,
+                "build_scorer_count": 2,
+                "compute_max_score": 0,
+                "compute_max_score_count": 0,
+                "create_weight": 32455,
+                "create_weight_count": 1,
+                "match": 0,
+                "match_count": 0,
+                "max_advance": 0,
+                "max_advance_count": 0,
+                "max_build_scorer": 101444,
+                "max_build_scorer_count": 2,
+                "max_compute_max_score": 0,
+                "max_compute_max_score_count": 0,
+                "max_match": 0,
+                "max_match_count": 0,
+                "max_next_doc": 29578,
+                "max_next_doc_count": 14,
+                "max_score": 0,
+                "max_score_count": 0,
+                "max_set_min_competitive_score": 0,
+                "max_set_min_competitive_score_count": 0,
+                "max_shallow_advance": 0,
+                "max_shallow_advance_count": 0,
+                "min_advance": 0,
+                "min_advance_count": 0,
+                "min_build_scorer": 101444,
+                "min_build_scorer_count": 2,
+                "min_compute_max_score": 0,
+                "min_compute_max_score_count": 0,
+                "min_match": 0,
+                "min_match_count": 0,
+                "min_next_doc": 29578,
+                "min_next_doc_count": 14,
+                "min_score": 0,
+                "min_score_count": 0,
+                "min_set_min_competitive_score": 0,
+                "min_set_min_competitive_score_count": 0,
+                "min_shallow_advance": 0,
+                "min_shallow_advance_count": 0,
+                "next_doc": 29578,
+                "next_doc_count": 14,
+                "score": 0,
+                "score_count": 0,
+                "set_min_competitive_score": 0,
+                "set_min_competitive_score_count": 0,
+                "shallow_advance": 0,
+                "shallow_advance_count": 0
+              },
+              "children": [
+                {
+                  "type": "TermQuery",
+                  "description": "status:PAID",
+                  "time_in_nanos": 395409
+                }
+              ]
+            }
+          ],
+          "collector": [
+            {
+              "name": "QueryCollectorManager",
+              "reason": "search_multi",
+              "time_in_nanos": 576318,
+              "reduce_time_in_nanos": 202289,
+              "max_slice_time_in_nanos": 576318,
+              "min_slice_time_in_nanos": 576318,
+              "avg_slice_time_in_nanos": 576318,
+              "slice_count": 1,
+              "children": [
+                {
+                  "name": "EarlyTerminatingCollectorManager",
+                  "reason": "search_count",
+                  "time_in_nanos": 10603,
+                  "reduce_time_in_nanos": 9560,
+                  "max_slice_time_in_nanos": 10603,
+                  "min_slice_time_in_nanos": 10603,
+                  "avg_slice_time_in_nanos": 10603,
+                  "slice_count": 1
+                },
+                {
+                  "name": "NonGlobalAggCollectorManager: [by_category]",
+                  "reason": "aggregation",
+                  "time_in_nanos": 555224,
+                  "reduce_time_in_nanos": 179328,
+                  "max_slice_time_in_nanos": 555224,
+                  "min_slice_time_in_nanos": 555224,
+                  "avg_slice_time_in_nanos": 555224,
+                  "slice_count": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "aggregations": [
+        {
+          "type": "GlobalOrdinalsStringTermsAggregator",
+          "description": "by_category",
+          "time_in_nanos": 2565759,
+          "breakdown": {
+            "min_build_leaf_collector": 101887,
+            "build_aggregation_count": 1,
+            "post_collection": 2619,
+            "max_collect_count": 13,
+            "initialize_count": 1,
+            "reduce_count": 0,
+            "avg_collect": 435701,
+            "max_build_aggregation": 2007561,
+            "avg_collect_count": 13,
+            "max_build_leaf_collector": 101887,
+            "min_build_leaf_collector_count": 1,
+            "build_aggregation": 2007561,
+            "min_initialize": 17991,
+            "max_reduce": 0,
+            "build_leaf_collector_count": 1,
+            "avg_reduce": 0,
+            "min_collect_count": 13,
+            "avg_build_leaf_collector_count": 1,
+            "avg_build_leaf_collector": 101887,
+            "max_collect": 435701,
+            "reduce": 0,
+            "avg_build_aggregation": 2007561,
+            "min_post_collection": 2619,
+            "max_initialize": 17991,
+            "max_post_collection": 2619,
+            "collect_count": 13,
+            "avg_post_collection": 2619,
+            "avg_initialize": 17991,
+            "post_collection_count": 1,
+            "build_leaf_collector": 101887,
+            "min_collect": 435701,
+            "min_build_aggregation": 2007561,
+            "initialize": 17991,
+            "max_build_leaf_collector_count": 1,
+            "min_reduce": 0,
+            "collect": 435701
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "id": "couchdb-samples",
+  "title": "Apache CouchDB 3.5 Mango 查询、MapReduce 视图与 MVCC 示例",
+  "description": "覆盖 Mango 复合 JSON 索引与左闭右开范围过滤、确定性复合键深分页游标、显式 null 与字段缺失 ($exists) 语义区分、数组 $all/$in 匹配、对象数组 $elemMatch 同元素约束、partial_filter_selector 部分索引裁剪、Design Document MapReduce 视图内置 Erlang _stats 聚合以及 _bulk_docs MVCC _rev 乐观并发写入的实测结果与 _explain / execution_stats 剖析。",
+  "runtime": "couchdb",
+  "language": "json",
+  "outputFormat": "json",
+  "engineUrl": "https://github.com/xy2401/hello-docker/tree/main/compose/couchdb-samples",
+  "compose": "compose.yaml",
+  "importScript": "scripts/seed.sh",
+  "runScript": "scripts/run.sh",
+  "summary": "output/summary.json",
+  "defaultExampleId": "01-mango-composite-range",
+  "files": [
+    {
+      "id": "01-mango-composite-range",
+      "title": "Mango 复合索引精确匹配与时间范围过滤",
+      "category": "筛选与分页",
+      "operation": "_find · use_index",
+      "namespace": "POST /shop_lab/_find",
+      "input": "input/01-mango-composite-range.json",
+      "output": "output/01-mango-composite-range.json",
+      "notes": [
+        "显式绑定 use_index: [\"ddoc-orders\", \"idx-type-status-created\"]，按最左前缀 (doc_type, status, created_at) 顺序扫描 B-Tree 索引并开启 execution_stats 核验零多余回表。"
+      ]
+    },
+    {
+      "id": "02-mango-keyset-cursor",
+      "title": "复合排序键确定性游标深分页（替代高偏移 skip）",
+      "category": "筛选与分页",
+      "operation": "_find · keyset cursor",
+      "namespace": "POST /shop_lab/_find",
+      "input": "input/02-mango-keyset-cursor.json",
+      "output": "output/02-mango-keyset-cursor.json",
+      "notes": [
+        "CouchDB 的 skip 仍需在分片层线性遍历跳过前序键；使用复合索引范围锚点 (created_at > 上页末尾时间) 或响应返回的 bookmark 令牌可保持恒定延迟。"
+      ]
+    },
+    {
+      "id": "03-null-vs-missing-exists",
+      "title": "区分显式 JSON null、空字符串与字段缺失 ($exists)",
+      "category": "筛选与分页",
+      "operation": "_find · $eq null · $exists",
+      "namespace": "POST /shop_lab/_find",
+      "input": "input/03-null-vs-missing-exists.json",
+      "output": "output/03-null-vs-missing-exists.json",
+      "notes": [
+        "与 MongoDB { f: null } 同时命中缺失字段不同，CouchDB Mango 中 { \"coupon_code\": null } 仅匹配显式写入 null 的文档，不含缺失字段或空字符串文档。"
+      ]
+    },
+    {
+      "id": "04-array-all-and-in",
+      "title": "标签数组 $all 全包含与枚举字段 $in 联合筛选",
+      "category": "JSON 与全文检索",
+      "operation": "_find · $all · $in",
+      "namespace": "POST /shop_lab/_find",
+      "input": "input/04-array-all-and-in.json",
+      "output": "output/04-array-all-and-in.json",
+      "notes": [
+        "利用复合索引先收窄 doc_type 与 status，再在内存选择器阶段执行 tags 数组的 $all 全包含及 region 的 $in 集合过滤。"
+      ]
+    },
+    {
+      "id": "05-elem-match-object-array",
+      "title": "对象数组 $elemMatch 单元素多条件匹配（防跨元素误命中）",
+      "category": "JSON 与全文检索",
+      "operation": "_find · $elemMatch",
+      "namespace": "POST /shop_lab/_find",
+      "input": "input/05-elem-match-object-array.json",
+      "output": "output/05-elem-match-object-array.json",
+      "notes": [
+        "要求同一条订单明细元素同时满足 category = \"database\"、qty >= 2 且 unit_price >= 200，精准剔除 ORD-0004 跨明细凑条件假阳性文档。"
+      ]
+    },
+    {
+      "id": "06-partial-filter-index",
+      "title": "partial_filter_selector 部分索引只收录高价值已支付订单",
+      "category": "执行计划与校验",
+      "operation": "_find · partial_filter_selector",
+      "namespace": "POST /shop_lab/_find",
+      "input": "input/06-partial-filter-index.json",
+      "output": "output/06-partial-filter-index.json",
+      "notes": [
+        "通过创建带 partial_filter_selector (status = PAID 且 amount >= 300) 的稀疏 Mango 索引并显式指定 use_index，避免低价值与失败订单写入二级索引。"
+      ]
+    },
+    {
+      "id": "07-mapreduce-grouped-stats",
+      "title": "MapReduce 视图按品类与 15 分钟桶预聚合（内置 Erlang _stats）",
+      "category": "聚合与分桶",
+      "operation": "_view · group_level · _stats",
+      "namespace": "POST /shop_lab/_design/analytics/_view/sales_by_category_bucket",
+      "input": "input/07-mapreduce-grouped-stats.json",
+      "output": "output/07-mapreduce-grouped-stats.json",
+      "notes": [
+        "CouchDB Mango /_find 不提供原生 GROUP BY；生产统计应使用 Design Document MapReduce 视图配合原生 C/Erlang 实现的 _stats 归约器增量维护 sum/count/min/max。"
+      ]
+    },
+    {
+      "id": "08-mvcc-bulk-docs-upsert",
+      "title": "_bulk_docs 批量原子提交与 MVCC _rev 乐观并发冲突检测",
+      "category": "幂等写入与并发",
+      "operation": "_bulk_docs · MVCC _rev",
+      "namespace": "POST /shop_lab_tx/_bulk_docs",
+      "input": "input/08-mvcc-bulk-docs-upsert.json",
+      "output": "output/08-mvcc-bulk-docs-upsert.json",
+      "notes": [
+        "CouchDB 所有更新必须携带当前最新 _rev；_bulk_docs 对携带正确 _rev 的更新推进到 2-... 版本，对缺失或过期 _rev 的并发写单条返回 error: \"conflict\" 而不中断整批其他文档。"
+      ]
+    }
+  ]
+}

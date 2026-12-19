@@ -1,0 +1,47 @@
+[
+  {
+    "step": 1,
+    "command": "XREADGROUP GROUP cg-billing worker-1 COUNT 2 STREAMS stream:orders:events >",
+    "reply": {
+      "stream:orders:events": [
+        [
+          "1790813100000-0",
+          [
+            "order_id",
+            "ORD-0001",
+            "status",
+            "PAID",
+            "amount",
+            "520"
+          ]
+        ],
+        [
+          "1790813520000-0",
+          [
+            "order_id",
+            "ORD-0002",
+            "status",
+            "PAID",
+            "amount",
+            "680"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "step": 2,
+    "command": "XPENDING stream:orders:events cg-billing",
+    "reply": [
+      2,
+      "1790813100000-0",
+      "1790813520000-0",
+      [
+        [
+          "worker-1",
+          "2"
+        ]
+      ]
+    ]
+  }
+]

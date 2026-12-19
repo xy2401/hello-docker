@@ -1,0 +1,42 @@
+info
+--------------------------------------------------------------------------------------------------
+  planning time: 308µs
+  execution time: 1ms
+  distribution: local
+  vectorized: true
+  plan type: generic, reused
+  rows decoded from KV: 11 (595 B, 1 gRPC calls)
+  cumulative time spent in KV: 426µs
+  maximum memory usage: 30 KiB
+  DistSQL network usage: 0 B (0 messages)
+  sql cpu time: 85µs
+  isolation level: serializable
+  priority: normal
+  quality of service: regular
+
+  • render
+  │
+  └── • limit
+      │ count: 6
+      │
+      └── • filter
+          │ sql nodes: n1
+          │ actual row count: 6
+          │ execution time: 42µs
+          │ sql cpu time: 42µs
+          │ estimated row count: 381
+          │ filter: coupon_code IS NULL
+          │
+          └── • scan
+                sql nodes: n1
+                kv nodes: n1
+                actual row count: 11
+                KV time: 426µs
+                KV rows decoded: 11
+                KV bytes read: 595 B
+                KV gRPC calls: 1
+                estimated max memory allocated: 20 KiB
+                sql cpu time: 38µs
+                estimated row count: 11 - 654 (54% of the table; stats collected 38 seconds ago)
+                table: orders@idx_orders_cursor
+                spans: [/'PAID'/'2026-10-01 07:00:00+00'/839 - /'PAID']

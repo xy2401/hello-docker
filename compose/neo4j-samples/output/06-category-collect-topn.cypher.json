@@ -1,0 +1,38 @@
+[
+  {
+    "category": "database",
+    "sku": "PRD-DB-01",
+    "title": "Distributed Graph Engine",
+    "revenue": 18500
+  },
+  {
+    "category": "database",
+    "sku": "PRD-DB-02",
+    "title": "Distributed Consensus KV",
+    "revenue": 14200
+  },
+  {
+    "category": "observability",
+    "sku": "PRD-OBS-01",
+    "title": "Distributed Trace Collector",
+    "revenue": 12600
+  },
+  {
+    "category": "observability",
+    "sku": "PRD-OBS-02",
+    "title": "Log Pipeline Router",
+    "revenue": 8900
+  },
+  {
+    "category": "security",
+    "sku": "PRD-SEC-01",
+    "title": "ZeroTrust Identity Mesh",
+    "revenue": 15400
+  },
+  {
+    "category": "security",
+    "sku": "PRD-SEC-02",
+    "title": "Hardware KMS Vault",
+    "revenue": 11300
+  }
+]

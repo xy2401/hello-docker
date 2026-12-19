@@ -1,0 +1,14 @@
+Tracing session: ae124b60-fb86-11f1-b467-ad725b353d6a
+
+ activity                                                                                                                                                         | timestamp                  | source     | source_elapsed | client
+------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------------+------------+----------------+-----------
+                                                                                                                                               Execute CQL3 query | 2026-12-19 08:32:08.982000 | 172.18.0.2 |              0 | 127.0.0.1
+ Parsing SELECT tenant_id, route, allowed_calls, throttled_calls\nFROM shop_lab.api_gateway_counters\nWHERE tenant_id = 'cn-east'; [Native-Transport-Requests-14] | 2026-12-19 08:32:08.982001 | 172.18.0.2 |            380 | 127.0.0.1
+                                                                                                               Preparing statement [Native-Transport-Requests-14] | 2026-12-19 08:32:08.983000 | 172.18.0.2 |           1213 | 127.0.0.1
+                                                                                           Executing single-partition query on api_gateway_counters [ReadStage-1] | 2026-12-19 08:32:08.984000 | 172.18.0.2 |           2325 | 127.0.0.1
+                                                                                                                       Acquiring sstable references [ReadStage-1] | 2026-12-19 08:32:08.984001 | 172.18.0.2 |           2437 | 127.0.0.1
+                                                                          Skipped 0/1 non-slice-intersecting sstables, included 0 due to tombstones [ReadStage-1] | 2026-12-19 08:32:08.984002 | 172.18.0.2 |           2582 | 127.0.0.1
+                                                                                                      Partition index found for sstable 1, size = 0 [ReadStage-1] | 2026-12-19 08:32:08.985000 | 172.18.0.2 |           2839 | 127.0.0.1
+                                                                                                          Merged data from memtables and 1 sstables [ReadStage-1] | 2026-12-19 08:32:08.985001 | 172.18.0.2 |           3318 | 127.0.0.1
+                                                                                                             Read 2 live rows and 0 tombstone cells [ReadStage-1] | 2026-12-19 08:32:08.985002 | 172.18.0.2 |           3430 | 127.0.0.1
+                                                                                                                                                 Request complete | 2026-12-19 08:32:08.985907 | 172.18.0.2 |           3907 | 127.0.0.1

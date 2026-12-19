@@ -1,0 +1,34 @@
+#group,false,false,false,false,false,false,false
+#datatype,string,long,dateTime:RFC3339,double,string,string,string
+#default,_result,,,,,,
+,result,table,_time,_value,host,region,route
+,,0,2026-10-01T01:17:00Z,51.6,edge-gw-01,cn-east,/api/v2/payments
+,,0,2026-10-01T01:02:00Z,44.2,edge-gw-01,cn-east,/api/v2/orders
+,,0,2026-10-01T00:32:00Z,49,edge-gw-01,cn-east,/api/v2/orders
+,,0,2026-10-01T00:22:00Z,92.8,edge-gw-02,cn-east,/api/v2/payments
+,,0,2026-10-01T00:17:00Z,54,edge-gw-01,cn-east,/api/v2/orders
+
+#group,false,false,true,false,false,false,false,false,false,false,false,false,false,false,false,false
+#datatype,string,long,string,long,long,long,long,long,long,long,long,long,string,string,long,long
+#default,_profiler,,,,,,,,,,,,,,,
+,result,table,_measurement,TotalDuration,CompileDuration,QueueDuration,PlanDuration,RequeueDuration,ExecuteDuration,Concurrency,MaxAllocated,TotalAllocated,RuntimeErrors,flux/query-plan,influxdb/scanned-bytes,influxdb/scanned-values
+,,0,profiler/query,5397019,329268,50523,0,0,4997176,0,3712,0,,"digraph {
+  ""ReadGroup8""
+  // GroupMode: 2, GroupKeys: [], AggregateMethod: """"
+  ""merged_sort4_limit5""
+  ""keep6""
+
+  ""ReadGroup8"" -> ""merged_sort4_limit5""
+  ""merged_sort4_limit5"" -> ""keep6""
+}
+
+",0,0
+
+#group,false,false,true,false,false,false,false,false,false,false
+#datatype,string,long,string,string,string,long,long,long,long,double
+#default,_profiler,,,,,,,,,
+,result,table,_measurement,Type,Label,Count,MinDuration,MaxDuration,DurationSum,MeanDuration
+,,1,profiler/operator,*influxdb.readGroupSource,ReadGroup8,1,764449,764449,764449,764449
+,,1,profiler/operator,*universe.sortLimitTransformation,merged_sort4_limit5,3,908,296815,299743,99914.33333333333
+,,1,profiler/operator,*universe.schemaMutationTransformation,keep6,3,3242,21496,28592,9530.666666666666
+

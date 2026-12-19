@@ -1,0 +1,38 @@
+[
+  {
+    "category": "database",
+    "revenue": 21400,
+    "sku": "SKU-SEASTAR-CORE",
+    "title": "Shard-per-Core C++ Storage Engine"
+  },
+  {
+    "category": "database",
+    "revenue": 17600,
+    "sku": "SKU-RAFT-TABLETS",
+    "title": "Raft Schema & Tablet Scheduler"
+  },
+  {
+    "category": "observability",
+    "revenue": 14100,
+    "sku": "SKU-SHARD-TRACER",
+    "title": "Per-Shard Latency Histogram"
+  },
+  {
+    "category": "observability",
+    "revenue": 9500,
+    "sku": "SKU-CACHE-AUDITOR",
+    "title": "Row Cache Hit-Rate Inspector"
+  },
+  {
+    "category": "security",
+    "revenue": 16800,
+    "sku": "SKU-RBAC-AUTH",
+    "title": "Salted Challenge Response Auth"
+  },
+  {
+    "category": "security",
+    "revenue": 11900,
+    "sku": "SKU-KMS-ENCRYPT",
+    "title": "SSTable At-Rest Encryption"
+  }
+]

@@ -1,0 +1,10 @@
+{"docs":[
+{"_id":"ORD-0001","customer_id":"CUST-01","category":"database","region":"cn-east","amount":520,"created_at":"2026-10-01T00:05:00Z"},
+{"_id":"ORD-0002","customer_id":"CUST-02","category":"database","region":"cn-south","amount":680,"created_at":"2026-10-01T00:12:00Z"},
+{"_id":"ORD-0004","customer_id":"CUST-04","category":"database","region":"cn-east","amount":390,"created_at":"2026-10-01T00:22:00Z"},
+{"_id":"ORD-0005","customer_id":"CUST-01","category":"observability","region":"cn-east","amount":240,"created_at":"2026-10-01T00:25:00Z"},
+{"_id":"ORD-0006","customer_id":"CUST-02","category":"security","region":"cn-south","amount":860,"created_at":"2026-10-01T00:31:00Z"}
+],
+"bookmark": "g1AAAABleJzLYWBgYMpgSmHgKy5JLCrJTq2MT8lPzkzJBYpz-Ae56BoYGJiB5Dlg8jlAGWaQNGt-UUpqEYjFEuDo6QJiiBgZGJnpGhroGhiGGBhYGRtaGRhEZWUBAPHeF8s",
+"execution_stats": {"total_keys_examined":6,"total_docs_examined":6,"total_quorum_docs_examined":0,"results_returned":5,"execution_time_ms":5.794}}
+

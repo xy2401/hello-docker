@@ -1,0 +1,37 @@
+{
+  "profiler": "Valkey 9.0 COMMANDLOG SLOW (0 µs threshold) + OBJECT ENCODING + MEMORY USAGE",
+  "target_key": "zset:sku:orders",
+  "key_type": "zset",
+  "object_encoding": "listpack",
+  "memory_usage_bytes": 136,
+  "total_server_exec_us": 58,
+  "commands_profiled": [
+    {
+      "duration_us": 15,
+      "argv": [
+        "HELLO",
+        "3"
+      ]
+    },
+    {
+      "duration_us": 37,
+      "argv": [
+        "ZINTER",
+        "2",
+        "zset:sku:orders",
+        "zset:sku:repurchase",
+        "WEIGHTS",
+        "1",
+        "15",
+        "WITHSCORES"
+      ]
+    },
+    {
+      "duration_us": 6,
+      "argv": [
+        "HELLO",
+        "3"
+      ]
+    }
+  ]
+}

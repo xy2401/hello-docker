@@ -1,0 +1,296 @@
+{
+  "schemaVersion": 1,
+  "runId": "20261219T080624Z-18",
+  "generatedAt": "2026-12-19T08:06:26.181Z",
+  "status": "completed",
+  "metaSha256": "c48a69d9c1867bed946b132ca1f31833becd82bb7fae2da63f785724f47d246a",
+  "runnerSha256": "e2bd19cd2a85898a8f300cac6223d7c5f47384e1cb91895c90c35bf6ba350037",
+  "seedSha256": "1f37257027c119f59e788134b35353ff6a1cc004d302972b9d64f3eb5594eb29",
+  "database": {
+    "engine": "TiDB 8.0.11-TiDB-v8.5.0 · MySQL Protocol",
+    "version": "8.0.11-TiDB-v8.5.0",
+    "before": {
+      "api_logs": 435,
+      "api_quotas": 2,
+      "category_edges": 5,
+      "customers": 60,
+      "orders": 1200,
+      "product_sales": 6,
+      "quotas_sum": 1750
+    },
+    "after": {
+      "api_logs": 435,
+      "api_quotas": 2,
+      "category_edges": 5,
+      "customers": 60,
+      "orders": 1200,
+      "product_sales": 6,
+      "quotas_sum": 1750
+    },
+    "sampleCountsUnchanged": true
+  },
+  "counts": {
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "not-run": 0
+  },
+  "cases": [
+    {
+      "id": "01-null-safe-keyset",
+      "input": "01-null-safe-keyset.sql",
+      "status": "passed",
+      "inputSha256": "1c5a42be4f63ebaf260fd74820705fe24ad9c77c1817f780e50a4868a57109e4",
+      "output": "01-null-safe-keyset.sql.json",
+      "outputSha256": "f3dfa67b8810cfb60d187f01f4396ae9e9011d1622db9096a7b29fd09e6a3d32",
+      "planOutput": ".verification/01-null-safe-keyset.sql.plan.txt",
+      "planFormat": "text",
+      "planSha256": "7f1dceef8a3286eec0c8315b8287b68f023c5d6bafba8f6336c96c53c547e026",
+      "execution": {
+        "durationMs": 1.77,
+        "summary": "TopN[root] ← TableReader[root] ← TopN[cop[tikv]]",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 6,
+            "unit": "rows"
+          },
+          {
+            "label": "Coprocessor 下推算子",
+            "value": 3,
+            "unit": "ops"
+          },
+          {
+            "label": "计划算子总数",
+            "value": 5,
+            "unit": "ops"
+          }
+        ]
+      }
+    },
+    {
+      "id": "02-nulls-last-ordering",
+      "input": "02-nulls-last-ordering.sql",
+      "status": "passed",
+      "inputSha256": "4930162605cb7da51d4a3bae15feae355c162bb00f4cbbd6ba3545e5ddf3b7d0",
+      "output": "02-nulls-last-ordering.sql.json",
+      "outputSha256": "4d1ed1ffac91ee6b9032d083e067fc0a760e4db8ec100ff7d1ccd5637cde107b",
+      "planOutput": ".verification/02-nulls-last-ordering.sql.plan.txt",
+      "planFormat": "text",
+      "planSha256": "0ea9e6b5baa13f0a730b285f3da1feb04ee2a8bb7538f07742c2cd97016d767e",
+      "execution": {
+        "durationMs": 0.479,
+        "summary": "Projection[root] ← Sort[root] ← Projection[root]",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 8,
+            "unit": "rows"
+          },
+          {
+            "label": "Coprocessor 下推算子",
+            "value": 1,
+            "unit": "ops"
+          },
+          {
+            "label": "计划算子总数",
+            "value": 6,
+            "unit": "ops"
+          }
+        ]
+      }
+    },
+    {
+      "id": "03-conditional-agg-gapfill",
+      "input": "03-conditional-agg-gapfill.sql",
+      "status": "passed",
+      "inputSha256": "f495363020fe6a472b97b0f3c94edf90082fe6f4e599bc4288f2e002c3ae7dd7",
+      "output": "03-conditional-agg-gapfill.sql.json",
+      "outputSha256": "b312ff4d4c3b9a3ae72fad609361117e2d2093c9cce4a0e716e70de97f49b775",
+      "planOutput": ".verification/03-conditional-agg-gapfill.sql.plan.txt",
+      "planFormat": "text",
+      "planSha256": "b5ab1b9eb9001db2c985e83115f0e3c644232a7a7c96da3454dcf511006b5d0a",
+      "execution": {
+        "durationMs": 1.4,
+        "summary": "Sort[root] ← Projection[root] ← HashJoin[root]",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 8,
+            "unit": "rows"
+          },
+          {
+            "label": "Coprocessor 下推算子",
+            "value": 2,
+            "unit": "ops"
+          },
+          {
+            "label": "计划算子总数",
+            "value": 17,
+            "unit": "ops"
+          }
+        ]
+      }
+    },
+    {
+      "id": "04-window-topn-orders",
+      "input": "04-window-topn-orders.sql",
+      "status": "passed",
+      "inputSha256": "10a4b2bca015a972d42a341f1707be67aafa0c678bcda719a3511b268a35d36b",
+      "output": "04-window-topn-orders.sql.json",
+      "outputSha256": "5466fef81cd8102b9f351261c61732c9bfaa7e9f74a3e72c0df02a71fe6a745a",
+      "planOutput": ".verification/04-window-topn-orders.sql.plan.txt",
+      "planFormat": "text",
+      "planSha256": "7d300f5308ec099eca89e84d4138611041c2ce8b373118398e00a4d78189fca2",
+      "execution": {
+        "durationMs": 2.34,
+        "summary": "Sort[root] ← MergeJoin[root] ← Selection_23(Build)[root]",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 7,
+            "unit": "rows"
+          },
+          {
+            "label": "Coprocessor 下推算子",
+            "value": 4,
+            "unit": "ops"
+          },
+          {
+            "label": "计划算子总数",
+            "value": 11,
+            "unit": "ops"
+          }
+        ]
+      }
+    },
+    {
+      "id": "05-recursive-cte-hierarchy",
+      "input": "05-recursive-cte-hierarchy.sql",
+      "status": "passed",
+      "inputSha256": "ab600b731d251002031426c172951d7f692d944ef67f8e3d88e21a25c0980ce2",
+      "output": "05-recursive-cte-hierarchy.sql.json",
+      "outputSha256": "5170339af1cae732abf991e3ae6f317130161b13481cb5776bf293f16a1dfb61",
+      "planOutput": ".verification/05-recursive-cte-hierarchy.sql.plan.txt",
+      "planFormat": "text",
+      "planSha256": "54e1746ae8dee55361af5054a86795be44bedbc2e73df7c31d66ab69c5623d8d",
+      "execution": {
+        "durationMs": 2.45,
+        "summary": "Sort[root] ← CTEFullScan[root] ← CTE[root]",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 5,
+            "unit": "rows"
+          },
+          {
+            "label": "Coprocessor 下推算子",
+            "value": 1,
+            "unit": "ops"
+          },
+          {
+            "label": "计划算子总数",
+            "value": 12,
+            "unit": "ops"
+          }
+        ]
+      }
+    },
+    {
+      "id": "06-window-moving-frame",
+      "input": "06-window-moving-frame.sql",
+      "status": "passed",
+      "inputSha256": "200b4f35f59d3353fe1cf8ddc898654793997379d6e85d02227a7bbe321b283d",
+      "output": "06-window-moving-frame.sql.json",
+      "outputSha256": "ea850c5af318564cebd7228e831125c6fdf8dcb775df7e49d11b334706185525",
+      "planOutput": ".verification/06-window-moving-frame.sql.plan.txt",
+      "planFormat": "text",
+      "planSha256": "4357d2ac2f18db20d1adaf865683a2f6c808f30c5f40c798085ea16826d89459",
+      "execution": {
+        "durationMs": 0.442,
+        "summary": "Sort[root] ← Projection[root] ← Selection[root]",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 4,
+            "unit": "rows"
+          },
+          {
+            "label": "Coprocessor 下推算子",
+            "value": 1,
+            "unit": "ops"
+          },
+          {
+            "label": "计划算子总数",
+            "value": 8,
+            "unit": "ops"
+          }
+        ]
+      }
+    },
+    {
+      "id": "07-json-multivalued-index",
+      "input": "07-json-multivalued-index.sql",
+      "status": "passed",
+      "inputSha256": "e9b6de5d90681e3d74674e211658f247424e1e29517ef31d11f7527a07dfa8b0",
+      "output": "07-json-multivalued-index.sql.json",
+      "outputSha256": "a8298972489779d751dab67f6e95db46d599f08a44d3b1f68f3d5c70032dc588",
+      "planOutput": ".verification/07-json-multivalued-index.sql.plan.txt",
+      "planFormat": "text",
+      "planSha256": "8100cc1b24c6ab1355e6e6100a445d06e4857515879028d26db3ab37c02abe89",
+      "execution": {
+        "durationMs": 1.52,
+        "summary": "Projection[root] ← Limit[root] ← TableReader[root]",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 6,
+            "unit": "rows"
+          },
+          {
+            "label": "Coprocessor 下推算子",
+            "value": 3,
+            "unit": "ops"
+          },
+          {
+            "label": "计划算子总数",
+            "value": 6,
+            "unit": "ops"
+          }
+        ]
+      }
+    },
+    {
+      "id": "08-upsert-pessimistic-txn",
+      "input": "08-upsert-pessimistic-txn.sql",
+      "status": "passed",
+      "inputSha256": "c65685ffb67d2811fff0be818d8817682714cc25e6ed7bcd1aa418673442b660",
+      "output": "08-upsert-pessimistic-txn.sql.json",
+      "outputSha256": "a32a9cfdd390a8faf86b0887b1266ba5e476e2d93f9feeeb3f24893e9e4be4ac",
+      "planOutput": ".verification/08-upsert-pessimistic-txn.sql.plan.txt",
+      "planFormat": "text",
+      "planSha256": "b32e51b86e7812fe8e074b82e2f2bf855a0e182888e84b359cec301622b37089",
+      "execution": {
+        "durationMs": 0.428,
+        "summary": "Insert[root]",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 3,
+            "unit": "rows"
+          },
+          {
+            "label": "Coprocessor 下推算子",
+            "value": 0,
+            "unit": "ops"
+          },
+          {
+            "label": "计划算子总数",
+            "value": 1,
+            "unit": "ops"
+          }
+        ]
+      }
+    }
+  ]
+}

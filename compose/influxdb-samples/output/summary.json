@@ -1,0 +1,286 @@
+{
+  "schemaVersion": 1,
+  "runId": "20261219T082302Z-539",
+  "generatedAt": "2026-12-19T08:23:02.894Z",
+  "status": "completed",
+  "metaSha256": "ae2c436eda43e7d92224e2c756b800e71a2c6015683faf83e27003194bbc59fb",
+  "runnerSha256": "e9a5f7df2ea93df7a4a3bedce2ebe28a9121cf6d1f6fac7ea355919f570eacec",
+  "seedSha256": "304159e452686d128b4b65190974a1dec801afd9bd34bcd9a1220a373499c3b2",
+  "database": {
+    "engine": "InfluxDB v2.7.12 · Flux TSM Engine",
+    "version": "v2.7.12",
+    "before": {
+      "telemetry_lab_points": 44,
+      "telemetry_rollup_points": 0
+    },
+    "after": {
+      "telemetry_lab_points": 44,
+      "telemetry_rollup_points": 0
+    },
+    "sampleCountsUnchanged": true
+  },
+  "counts": {
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "not-run": 0
+  },
+  "cases": [
+    {
+      "id": "01-tag-prune-sort-limit",
+      "input": "01-tag-prune-sort-limit.flux",
+      "status": "passed",
+      "inputSha256": "0778a3cc816b2e9c0f971d8ec6c6904d27f9d1eb0aa89bafd7ff6672e60431b8",
+      "output": "01-tag-prune-sort-limit.flux.json",
+      "outputSha256": "1d7638ad5b898a5dcd77577db296b813cf9bc34120b8f7e0da7a2730f88776ba",
+      "planOutput": ".verification/01-tag-prune-sort-limit.flux.plan.json",
+      "planFormat": "json",
+      "planSha256": "b16b95524e569d091944f3b6322c1fc1eedde16f826cca20e757cb6023dbfb14",
+      "execution": {
+        "durationMs": 5.397,
+        "summary": "*influxdb.readGroupSource → *universe.sortLimitTransformation → *universe.schemaMutationTransformation · 执行 5.00 ms",
+        "metrics": [
+          {
+            "label": "输出时序点",
+            "value": 5,
+            "unit": "pts"
+          },
+          {
+            "label": "算子总数",
+            "value": 3,
+            "unit": "ops"
+          },
+          {
+            "label": "峰值分配内存",
+            "value": 3712,
+            "unit": "B"
+          }
+        ]
+      }
+    },
+    {
+      "id": "02-aggregate-window-gapfill-zero",
+      "input": "02-aggregate-window-gapfill-zero.flux",
+      "status": "passed",
+      "inputSha256": "d664e12e07485be2891feecea107df1c18222987f82674834816c8aaca486f8d",
+      "output": "02-aggregate-window-gapfill-zero.flux.json",
+      "outputSha256": "61dd7961674d9304ab491e0804a338033f12afc1f176719f4995dfe95f3e9327",
+      "planOutput": ".verification/02-aggregate-window-gapfill-zero.flux.plan.json",
+      "planFormat": "json",
+      "planSha256": "1a735cc2900fb7d0f3e7ae6cd547bf4865315b98ffda5dfa20b6c6c9181e3a82",
+      "execution": {
+        "durationMs": 4.21,
+        "summary": "*influxdb.readWindowAggregateSource → *universe.fillTransformation → *universe.schemaMutationTransformation · 执行 3.94 ms",
+        "metrics": [
+          {
+            "label": "输出时序点",
+            "value": 12,
+            "unit": "pts"
+          },
+          {
+            "label": "算子总数",
+            "value": 3,
+            "unit": "ops"
+          },
+          {
+            "label": "峰值分配内存",
+            "value": 1088,
+            "unit": "B"
+          }
+        ]
+      }
+    },
+    {
+      "id": "03-aggregate-window-locf",
+      "input": "03-aggregate-window-locf.flux",
+      "status": "passed",
+      "inputSha256": "da84a9721ad6968a4b4d098fdc7dbe6c46620f4c8d2f4acbd0151e60efe2e006",
+      "output": "03-aggregate-window-locf.flux.json",
+      "outputSha256": "b23fbd02002d4b0c4c8bb38fec4275c5c4d2e9fcaf29f684551643a8142c1c21",
+      "planOutput": ".verification/03-aggregate-window-locf.flux.plan.json",
+      "planFormat": "json",
+      "planSha256": "6848160b0591490794b2aef9ccda8935c778e60984be4668ca20363347f8393e",
+      "execution": {
+        "durationMs": 4.653,
+        "summary": "*influxdb.readWindowAggregateSource → *universe.fillTransformation · 执行 4.29 ms",
+        "metrics": [
+          {
+            "label": "输出时序点",
+            "value": 6,
+            "unit": "pts"
+          },
+          {
+            "label": "算子总数",
+            "value": 2,
+            "unit": "ops"
+          },
+          {
+            "label": "峰值分配内存",
+            "value": 832,
+            "unit": "B"
+          }
+        ]
+      }
+    },
+    {
+      "id": "04-fields-as-cols-error-rate",
+      "input": "04-fields-as-cols-error-rate.flux",
+      "status": "passed",
+      "inputSha256": "9d4c7afedbfe018b0de47e64907b974848dd5de58a777cf6458181cfe3f182a9",
+      "output": "04-fields-as-cols-error-rate.flux.json",
+      "outputSha256": "bb69e755e75a866c0cae11be3d9ea165c05b10e7f5ba5190dc59ff5943713d37",
+      "planOutput": ".verification/04-fields-as-cols-error-rate.flux.plan.json",
+      "planFormat": "json",
+      "planSha256": "8d79f8aa5d2a76a3d18382757b5b769debf6abcbd674919353096c74172052fa",
+      "execution": {
+        "durationMs": 7.011,
+        "summary": "*influxdb.readFilterSource → *universe.pivotTransformation → *universe.mapTransformation → *universe.groupTransformationAdapter · 执行 6.64 ms",
+        "metrics": [
+          {
+            "label": "输出时序点",
+            "value": 6,
+            "unit": "pts"
+          },
+          {
+            "label": "算子总数",
+            "value": 5,
+            "unit": "ops"
+          },
+          {
+            "label": "峰值分配内存",
+            "value": 5952,
+            "unit": "B"
+          }
+        ]
+      }
+    },
+    {
+      "id": "05-group-by-region-topn",
+      "input": "05-group-by-region-topn.flux",
+      "status": "passed",
+      "inputSha256": "53a8e88f4e681e05928d328e7c6193168b32ca72b37890d2d98511d1ad5fd12b",
+      "output": "05-group-by-region-topn.flux.json",
+      "outputSha256": "88159692d73c5660cd78d4fb7815851a90d623623f93ea08c94896d5c8814a69",
+      "planOutput": ".verification/05-group-by-region-topn.flux.plan.json",
+      "planFormat": "json",
+      "planSha256": "d574981f6a7c362405b052f672e47fc4ad9d9ff00e0b0795ba6abd1ca74848c6",
+      "execution": {
+        "durationMs": 5.586,
+        "summary": "*influxdb.readGroupSource → *universe.sortLimitTransformation → *universe.schemaMutationTransformation · 执行 5.20 ms",
+        "metrics": [
+          {
+            "label": "输出时序点",
+            "value": 6,
+            "unit": "pts"
+          },
+          {
+            "label": "算子总数",
+            "value": 3,
+            "unit": "ops"
+          },
+          {
+            "label": "峰值分配内存",
+            "value": 3776,
+            "unit": "B"
+          }
+        ]
+      }
+    },
+    {
+      "id": "06-moving-average-and-spread",
+      "input": "06-moving-average-and-spread.flux",
+      "status": "passed",
+      "inputSha256": "dc71bfdf83aded625fc9a2ad9b90e55c96b0b3bb9d0bac6f385868ec3dd3f3e0",
+      "output": "06-moving-average-and-spread.flux.json",
+      "outputSha256": "9827db2a93fc0658b16b9c27aff352d0b75c2e07f49080622b7b4f240ae34aa9",
+      "planOutput": ".verification/06-moving-average-and-spread.flux.plan.json",
+      "planFormat": "json",
+      "planSha256": "18b134016b2ee788a5766314a4b59031da58adcc5958a4c936f6f9888af5eb26",
+      "execution": {
+        "durationMs": 5.151,
+        "summary": "*influxdb.readWindowAggregateSource → *universe.aggregateWindowTransformation → *universe.schemaMutationTransformation · 执行 4.83 ms",
+        "metrics": [
+          {
+            "label": "输出时序点",
+            "value": 10,
+            "unit": "pts"
+          },
+          {
+            "label": "算子总数",
+            "value": 3,
+            "unit": "ops"
+          },
+          {
+            "label": "峰值分配内存",
+            "value": 2048,
+            "unit": "B"
+          }
+        ]
+      }
+    },
+    {
+      "id": "07-prefix-regex-tag-filter",
+      "input": "07-prefix-regex-tag-filter.flux",
+      "status": "passed",
+      "inputSha256": "31e64922f6f72142532edc1c003efa392db578076eee6577818bcc00abbfad46",
+      "output": "07-prefix-regex-tag-filter.flux.json",
+      "outputSha256": "3a6f539eb3ff6637ee8afcec0008012c42695ce9c805a130e110e73ab7e17edb",
+      "planOutput": ".verification/07-prefix-regex-tag-filter.flux.plan.json",
+      "planFormat": "json",
+      "planSha256": "dd8e52be0f8767bc7f9d1575eba62babd1de9c7fdabf597e07c5721d9181b1ad",
+      "execution": {
+        "durationMs": 5.647,
+        "summary": "*influxdb.readGroupSource → *universe.sortTransformation → *universe.schemaMutationTransformation · 执行 4.65 ms",
+        "metrics": [
+          {
+            "label": "输出时序点",
+            "value": 5,
+            "unit": "pts"
+          },
+          {
+            "label": "算子总数",
+            "value": 3,
+            "unit": "ops"
+          },
+          {
+            "label": "峰值分配内存",
+            "value": 2880,
+            "unit": "B"
+          }
+        ]
+      }
+    },
+    {
+      "id": "08-idempotent-point-to-bucket",
+      "input": "08-idempotent-point-to-bucket.flux",
+      "status": "passed",
+      "inputSha256": "a1c14a87eb0d30529e01bd2ae80fa60db1a5393b48df7aded3847122837cf7e9",
+      "output": "08-idempotent-point-to-bucket.flux.json",
+      "outputSha256": "151bb5f1ac7441afe296606d093439c6a0ce50df7a73f96efbc99c4798e47d40",
+      "planOutput": ".verification/08-idempotent-point-to-bucket.flux.plan.json",
+      "planFormat": "json",
+      "planSha256": "8753a08aa37ecd201996b246b86cb4316d11ca7de3bf66014d65049a561a7185",
+      "execution": {
+        "durationMs": 12.112,
+        "summary": "*influxdb.readWindowAggregateSource → *universe.setTransformation → *influxdb.toTransformation → *universe.schemaMutationTransformation · 执行 11.65 ms",
+        "metrics": [
+          {
+            "label": "输出时序点",
+            "value": 4,
+            "unit": "pts"
+          },
+          {
+            "label": "算子总数",
+            "value": 4,
+            "unit": "ops"
+          },
+          {
+            "label": "峰值分配内存",
+            "value": 1776,
+            "unit": "B"
+          }
+        ]
+      }
+    }
+  ]
+}

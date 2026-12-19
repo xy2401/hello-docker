@@ -1,0 +1,57 @@
+{
+  "dbname": "shop_lab",
+  "index": {
+    "ddoc": null,
+    "name": "_all_docs",
+    "type": "special",
+    "def": {
+      "fields": [
+        {
+          "_id": "asc"
+        }
+      ]
+    }
+  },
+  "mrargs": {
+    "start_key": null,
+    "end_key": "<MAX>",
+    "direction": "fwd",
+    "include_docs": true
+  },
+  "selector": {
+    "$and": [
+      {
+        "doc_type": {
+          "$eq": "customer"
+        }
+      },
+      {
+        "$or": [
+          {
+            "coupon_code": {
+              "$eq": null
+            }
+          },
+          {
+            "coupon_code": {
+              "$exists": false
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "opts": {
+    "use_index": [],
+    "limit": 25,
+    "BookmarkReturned": true
+  },
+  "warning": "No matching index found, create an index to optimize query time.",
+  "execution_stats": {
+    "total_keys_examined": 17,
+    "total_docs_examined": 17,
+    "total_quorum_docs_examined": 0,
+    "results_returned": 2,
+    "execution_time_ms": 2.096
+  }
+}

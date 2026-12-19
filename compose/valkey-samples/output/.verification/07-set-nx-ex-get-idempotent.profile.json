@@ -1,0 +1,7 @@
+{
+  "target_key": "lock:webhook:WH-2026-09",
+  "key_type": "string",
+  "object_encoding": "embstr",
+  "memory_usage_bytes": 64,
+  "commandlog_entries": [[64,1797668902,14,["HELLO","3"],"127.0.0.1:33066",""],[63,1797668902,4,["SET","lock:webhook:WH-2026-09","worker-b","NX","EX","900","GET"],"127.0.0.1:33052",""],[62,1797668902,6,["HELLO","3"],"127.0.0.1:33052",""],[61,1797668902,14,["SET","lock:webhook:WH-2026-09","worker-a","NX","EX","900"],"127.0.0.1:33046",""],[60,1797668902,7,["HELLO","3"],"127.0.0.1:33046",""],[59,1797668902,4,["COMMANDLOG","RESET","SLOW"],"127.0.0.1:33040",""]]
+}

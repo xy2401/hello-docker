@@ -1,0 +1,7 @@
+{
+  "target_key": "doc:order:ORD-0001",
+  "key_type": "ReJSON-RL",
+  "object_encoding": "raw",
+  "memory_usage_bytes": 576,
+  "slowlog_entries": [[63,1797668780,9,["HELLO","3"],"127.0.0.1:43456",""],[62,1797668780,134,["JSON.MGET","doc:order:ORD-0001","doc:order:ORD-0002","doc:order:ORD-0004","$.items[?(@.qty>=2 && @.unit_price>=200)]"],"127.0.0.1:43450",""],[61,1797668780,10,["HELLO","3"],"127.0.0.1:43450",""],[60,1797668780,5,["SLOWLOG","RESET"],"127.0.0.1:43436",""]]
+}

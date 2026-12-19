@@ -1,0 +1,56 @@
+{
+  "took_ms": 5,
+  "lucene_shard_time_ms": 0.229,
+  "total_hits": 13,
+  "shards": [
+    {
+      "id": "[SWU4hfdXR_awVPfe1-OTxw][catalog_orders][0]",
+      "searches": [
+        {
+          "query": [
+            {
+              "type": "ConstantScoreQuery",
+              "description": "ConstantScore(status:PAID)",
+              "time_in_nanos": 229175,
+              "breakdown": {
+                "advance": 0,
+                "advance_count": 0,
+                "build_scorer": 170664,
+                "build_scorer_count": 2,
+                "compute_max_score": 0,
+                "compute_max_score_count": 0,
+                "create_weight": 31319,
+                "create_weight_count": 1,
+                "match": 0,
+                "match_count": 0,
+                "next_doc": 27192,
+                "next_doc_count": 14,
+                "score": 0,
+                "score_count": 0,
+                "set_min_competitive_score": 0,
+                "set_min_competitive_score_count": 0,
+                "shallow_advance": 0,
+                "shallow_advance_count": 0
+              },
+              "children": [
+                {
+                  "type": "TermQuery",
+                  "description": "status:PAID",
+                  "time_in_nanos": 204752
+                }
+              ]
+            }
+          ],
+          "collector": [
+            {
+              "name": "CollapsingTopDocsCollector",
+              "reason": "search_top_hits",
+              "time_in_nanos": 218975
+            }
+          ]
+        }
+      ],
+      "aggregations": []
+    }
+  ]
+}

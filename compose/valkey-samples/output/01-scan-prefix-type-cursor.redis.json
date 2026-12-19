@@ -1,0 +1,17 @@
+[
+  {
+    "seq": 1,
+    "matched_key": "session:vip:CUST-01",
+    "next_cursor": "0"
+  },
+  {
+    "seq": 2,
+    "matched_key": "session:vip:CUST-02",
+    "next_cursor": "0"
+  },
+  {
+    "seq": 3,
+    "matched_key": "session:vip:CUST-04",
+    "next_cursor": "0"
+  }
+]

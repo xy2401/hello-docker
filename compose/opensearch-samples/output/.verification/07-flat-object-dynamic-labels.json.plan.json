@@ -1,0 +1,56 @@
+{
+  "took_ms": 5,
+  "lucene_shard_time_ms": 0.309,
+  "total_hits": 6,
+  "shards": [
+    {
+      "id": "[SWU4hfdXR_awVPfe1-OTxw][catalog_orders][0]",
+      "searches": [
+        {
+          "query": [
+            {
+              "type": "ConstantScoreQuery",
+              "description": "ConstantScore(#labels._valueAndPath:labels.env=prod #labels._valueAndPath:labels.tenant_tier=enterprise)",
+              "time_in_nanos": 308643,
+              "breakdown": {
+                "advance": 0,
+                "advance_count": 0,
+                "build_scorer": 209256,
+                "build_scorer_count": 2,
+                "compute_max_score": 0,
+                "compute_max_score_count": 0,
+                "create_weight": 58981,
+                "create_weight_count": 1,
+                "match": 0,
+                "match_count": 0,
+                "next_doc": 40406,
+                "next_doc_count": 7,
+                "score": 0,
+                "score_count": 0,
+                "set_min_competitive_score": 0,
+                "set_min_competitive_score_count": 0,
+                "shallow_advance": 0,
+                "shallow_advance_count": 0
+              },
+              "children": [
+                {
+                  "type": "BooleanQuery",
+                  "description": "#labels._valueAndPath:labels.env=prod #labels._valueAndPath:labels.tenant_tier=enterprise",
+                  "time_in_nanos": 285943
+                }
+              ]
+            }
+          ],
+          "collector": [
+            {
+              "name": "SimpleFieldCollector",
+              "reason": "search_top_hits",
+              "time_in_nanos": 138522
+            }
+          ]
+        }
+      ],
+      "aggregations": []
+    }
+  ]
+}

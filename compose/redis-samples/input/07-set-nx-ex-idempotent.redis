@@ -1,0 +1,4 @@
+# 首次幂等占坑成功返回 OK，重复重试通过 NX GET 拒绝覆盖并返回既有状态 APPLIED
+SET idem:pay:EVT-9001 APPLIED NX EX 3600
+SET idem:pay:EVT-9001 DUPLICATE_RETRY NX EX 3600 GET
+TTL idem:pay:EVT-9001

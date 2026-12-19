@@ -1,0 +1,7 @@
+{
+  "target_key": "session:vip:CUST-01",
+  "key_type": "hash",
+  "object_encoding": "hashtable",
+  "memory_usage_bytes": 336,
+  "commandlog_entries": [[22,1797668902,5,["HELLO","3"],"127.0.0.1:32788",""],[21,1797668902,4,["HTTL","session:vip:CUST-01","FIELDS","3","tier","otp_token","nonexistent_field"],"127.0.0.1:32774",""],[20,1797668902,7,["HELLO","3"],"127.0.0.1:32774",""],[19,1797668902,22,["HEXPIRE","session:vip:CUST-01","1800","NX","FIELDS","2","otp_token","temp_ticket"],"127.0.0.1:32768",""],[18,1797668902,8,["HELLO","3"],"127.0.0.1:32768",""],[17,1797668902,4,["COMMANDLOG","RESET","SLOW"],"127.0.0.1:60998",""]]
+}

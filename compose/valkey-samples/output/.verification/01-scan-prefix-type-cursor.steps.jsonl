@@ -1,0 +1,1 @@
+{"command":"SCAN 0 MATCH session:vip:* COUNT 20 TYPE hash","reply":["0",["session:vip:CUST-01","session:vip:CUST-02","session:vip:CUST-04"]]}

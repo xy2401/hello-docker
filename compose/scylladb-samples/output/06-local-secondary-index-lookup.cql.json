@@ -1,0 +1,10 @@
+[
+  {
+    "tenant_id": "cn-east",
+    "status": "FAILED",
+    "created_at": "2026-10-01 00:18:00.000000+0000",
+    "order_id": "ORD-0003",
+    "customer_id": "CUST-03",
+    "amount": 150
+  }
+]

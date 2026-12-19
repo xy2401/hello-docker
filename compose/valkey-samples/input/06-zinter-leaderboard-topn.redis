@@ -1,0 +1,2 @@
+# 订单量榜（权重 1）与复购率榜（权重 15）内存加权交集 Top-N
+ZINTER 2 zset:sku:orders zset:sku:repurchase WEIGHTS 1 15 WITHSCORES

@@ -1,0 +1,85 @@
+info
+------------------------------------------------------------------------------------------------------------------------------
+  planning time: 534µs
+  execution time: 2ms
+  distribution: local
+  vectorized: true
+  plan type: generic, reused
+  rows decoded from KV: 435 (21 KiB, 1 gRPC calls)
+  cumulative time spent in KV: 706µs
+  maximum memory usage: 280 KiB
+  DistSQL network usage: 0 B (0 messages)
+  sql cpu time: 1ms
+  isolation level: serializable
+  priority: normal
+  quality of service: regular
+
+  • render
+  │
+  └── • sort
+      │ sql nodes: n1
+      │ actual row count: 8
+      │ execution time: 83µs
+      │ estimated max memory allocated: 10 KiB
+      │ sql cpu time: 83µs
+      │ estimated row count: 10
+      │ order: +bucket
+      │
+      └── • render
+          │
+          └── • hash join (right outer)
+              │ sql nodes: n1
+              │ actual row count: 8
+              │ execution time: 47µs
+              │ estimated max memory allocated: 40 KiB
+              │ sql cpu time: 47µs
+              │ estimated row count: 10
+              │ equality: (bucket) = (generate_series)
+              │
+              ├── • render
+              │   │
+              │   └── • group (hash)
+              │       │ sql nodes: n1
+              │       │ actual row count: 7
+              │       │ execution time: 412µs
+              │       │ estimated max memory allocated: 20 KiB
+              │       │ sql cpu time: 412µs
+              │       │ estimated row count: 435
+              │       │ group by: bucket
+              │       │
+              │       └── • render
+              │           │
+              │           └── • filter
+              │               │ sql nodes: n1
+              │               │ actual row count: 435
+              │               │ execution time: 479µs
+              │               │ sql cpu time: 479µs
+              │               │ estimated row count: 435
+              │               │ filter: (created_at >= '2026-10-01 00:00:00+00') AND (created_at < '2026-10-01 02:00:00+00')
+              │               │
+              │               └── • scan
+              │                     sql nodes: n1
+              │                     kv nodes: n1
+              │                     actual row count: 435
+              │                     KV time: 706µs
+              │                     KV rows decoded: 435
+              │                     KV bytes read: 21 KiB
+              │                     KV gRPC calls: 1
+              │                     estimated max memory allocated: 70 KiB
+              │                     sql cpu time: 102µs
+              │                     estimated row count: 435 (100% of the table; stats collected 39 seconds ago)
+              │                     table: api_logs@api_logs_pkey
+              │                     spans: FULL SCAN
+              │
+              └── • project set
+                  │ sql nodes: n1
+                  │ actual row count: 8
+                  │ execution time: 63µs
+                  │ sql cpu time: 63µs
+                  │ estimated row count: 10
+                  │
+                  └── • emptyrow
+                        sql nodes: n1
+                        actual row count: 1
+                        execution time: 1µs
+                        sql cpu time: 1µs

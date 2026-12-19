@@ -1,0 +1,51 @@
+[
+  {
+    "customer_id": 1,
+    "customer_name": "Customer-001",
+    "order_id": 118,
+    "order_time": "2026-10-01 00:59:00",
+    "total_cents": 85942
+  },
+  {
+    "customer_id": 1,
+    "customer_name": "Customer-001",
+    "order_id": 236,
+    "order_time": "2026-10-01 01:58:00",
+    "total_cents": 85384
+  },
+  {
+    "customer_id": 2,
+    "customer_name": "Customer-002",
+    "order_id": 60,
+    "order_time": "2026-10-01 00:30:00",
+    "total_cents": 51640
+  },
+  {
+    "customer_id": 2,
+    "customer_name": "Customer-002",
+    "order_id": 178,
+    "order_time": "2026-10-01 01:29:00",
+    "total_cents": 51082
+  },
+  {
+    "customer_id": 3,
+    "customer_name": "Customer-003",
+    "order_id": 61,
+    "order_time": "2026-10-01 00:30:30",
+    "total_cents": 59559
+  },
+  {
+    "customer_id": 3,
+    "customer_name": "Customer-003",
+    "order_id": 179,
+    "order_time": "2026-10-01 01:29:30",
+    "total_cents": 59001
+  },
+  {
+    "customer_id": 4,
+    "customer_name": "Customer-004",
+    "order_id": null,
+    "order_time": null,
+    "total_cents": null
+  }
+]

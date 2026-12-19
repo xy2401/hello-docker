@@ -1,0 +1,34 @@
+[
+  {
+    "_time": "2026-10-01T00:00:00Z",
+    "_value": 120,
+    "_field": "req_count",
+    "_measurement": "api_metrics_15m",
+    "host": "edge-gw-01",
+    "region": "cn-east"
+  },
+  {
+    "_time": "2026-10-01T00:15:00Z",
+    "_value": 160,
+    "_field": "req_count",
+    "_measurement": "api_metrics_15m",
+    "host": "edge-gw-01",
+    "region": "cn-east"
+  },
+  {
+    "_time": "2026-10-01T00:30:00Z",
+    "_value": 185,
+    "_field": "req_count",
+    "_measurement": "api_metrics_15m",
+    "host": "edge-gw-01",
+    "region": "cn-east"
+  },
+  {
+    "_time": "2026-10-01T00:00:00Z",
+    "_value": 140,
+    "_field": "req_count",
+    "_measurement": "api_metrics_15m",
+    "host": "edge-gw-01",
+    "region": "cn-east"
+  }
+]

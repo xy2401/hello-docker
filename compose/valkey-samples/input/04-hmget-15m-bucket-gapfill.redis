@@ -1,0 +1,2 @@
+# 紧凑 listpack Hash 批量拉取 6 个连续 15 分钟桶（00:45 空桶返回 null）
+HMGET metrics:15m:edge-gw-01 00:00 00:15 00:30 00:45 01:00 01:15

@@ -1,0 +1,18 @@
+{
+  "docs": [
+    {
+      "_id": "TX-IDEMPOTENT-01",
+      "event_id": "EVT-9001",
+      "tenant": "cn-east",
+      "status": "APPLIED",
+      "amount": 260
+    },
+    {
+      "_id": "TX-IDEMPOTENT-02",
+      "event_id": "EVT-9002",
+      "tenant": "cn-south",
+      "status": "APPLIED",
+      "amount": 420
+    }
+  ]
+}

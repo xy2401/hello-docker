@@ -1,0 +1,2 @@
+# 多有序集合内存加权交集（销量权重 1 + 评分权重 20）直接返回综合得分榜
+ZINTER 2 zset:rank:sales zset:rank:rating WEIGHTS 1 20 WITHSCORES

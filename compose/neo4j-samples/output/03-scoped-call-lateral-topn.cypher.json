@@ -1,0 +1,30 @@
+[
+  {
+    "customer_id": "CUST-01",
+    "customer_name": "林知夏",
+    "order_id": "ORD-0004",
+    "amount": 890,
+    "created_at": "2026-10-01T00:22:00Z"
+  },
+  {
+    "customer_id": "CUST-01",
+    "customer_name": "林知夏",
+    "order_id": "ORD-0009",
+    "amount": 760,
+    "created_at": "2026-10-01T00:50:00Z"
+  },
+  {
+    "customer_id": "CUST-02",
+    "customer_name": "周叙白",
+    "order_id": "ORD-0010",
+    "amount": 1080,
+    "created_at": "2026-10-01T01:05:00Z"
+  },
+  {
+    "customer_id": "CUST-02",
+    "customer_name": "周叙白",
+    "order_id": "ORD-0006",
+    "amount": 940,
+    "created_at": "2026-10-01T00:34:00Z"
+  }
+]

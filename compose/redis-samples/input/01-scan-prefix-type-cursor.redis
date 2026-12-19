@@ -1,0 +1,2 @@
+# 非阻塞渐进式游标迭代已支付订单 Hash 键（禁用阻塞式 KEYS *）
+SCAN 0 MATCH order:paid:* COUNT 20 TYPE hash

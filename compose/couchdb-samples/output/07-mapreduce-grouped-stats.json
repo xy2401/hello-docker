@@ -1,0 +1,58 @@
+[
+  {
+    "category": "database",
+    "bucket_15m": "2026-10-01T00:00:00Z",
+    "count": 2,
+    "sum_amount": 1200,
+    "min_amount": 520,
+    "max_amount": 680
+  },
+  {
+    "category": "database",
+    "bucket_15m": "2026-10-01T00:15:00Z",
+    "count": 1,
+    "sum_amount": 390,
+    "min_amount": 390,
+    "max_amount": 390
+  },
+  {
+    "category": "database",
+    "bucket_15m": "2026-10-01T00:30:00Z",
+    "count": 1,
+    "sum_amount": 750,
+    "min_amount": 750,
+    "max_amount": 750
+  },
+  {
+    "category": "database",
+    "bucket_15m": "2026-10-01T01:00:00Z",
+    "count": 1,
+    "sum_amount": 920,
+    "min_amount": 920,
+    "max_amount": 920
+  },
+  {
+    "category": "observability",
+    "bucket_15m": "2026-10-01T00:15:00Z",
+    "count": 1,
+    "sum_amount": 240,
+    "min_amount": 240,
+    "max_amount": 240
+  },
+  {
+    "category": "observability",
+    "bucket_15m": "2026-10-01T00:45:00Z",
+    "count": 1,
+    "sum_amount": 190,
+    "min_amount": 190,
+    "max_amount": 190
+  },
+  {
+    "category": "security",
+    "bucket_15m": "2026-10-01T00:30:00Z",
+    "count": 1,
+    "sum_amount": 860,
+    "min_amount": 860,
+    "max_amount": 860
+  }
+]

@@ -1,0 +1,6 @@
+{
+  "runId": "20261219T081606Z-97",
+  "rootInfo": {"couchdb":"Welcome","version":"3.5.2","git_sha":"5b4d92103","uuid":"cd56f879b3e70a472467ef09537f837d","features":["access-ready","partitioned","pluggable-storage-engines","reshard","scheduler"],"vendor":{"name":"The Apache Software Foundation"}},
+  "before": {"shop_lab_doc_count":17,"shop_lab_del_count":0,"shop_lab_tx_doc_count":1},
+  "after": {"shop_lab_doc_count":17,"shop_lab_del_count":0,"shop_lab_tx_doc_count":1}
+}

@@ -1,0 +1,37 @@
+[
+  {
+    "order_id": "ORD-0008",
+    "customer_id": "CUST-03",
+    "amount": 260,
+    "created_at": "2026-10-01T00:48:00Z",
+    "coupon_label": "(未绑定优惠码)"
+  },
+  {
+    "order_id": "ORD-0007",
+    "customer_id": "CUST-02",
+    "amount": 410,
+    "created_at": "2026-10-01T00:41:00Z",
+    "coupon_label": "(未绑定优惠码)"
+  },
+  {
+    "order_id": "ORD-0006",
+    "customer_id": "CUST-02",
+    "amount": 940,
+    "created_at": "2026-10-01T00:34:00Z",
+    "coupon_label": "ANNUAL50"
+  },
+  {
+    "order_id": "ORD-0005",
+    "customer_id": "CUST-01",
+    "amount": 310,
+    "created_at": "2026-10-01T00:28:00Z",
+    "coupon_label": "(未绑定优惠码)"
+  },
+  {
+    "order_id": "ORD-0004",
+    "customer_id": "CUST-01",
+    "amount": 890,
+    "created_at": "2026-10-01T00:22:00Z",
+    "coupon_label": "VIP100"
+  }
+]

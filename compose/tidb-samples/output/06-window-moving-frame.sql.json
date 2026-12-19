@@ -1,0 +1,34 @@
+[
+  {
+    "category": "分布式存储",
+    "sku": "SKU-TIDB-01",
+    "product_name": "TiKV 多副本存储引擎",
+    "revenue_cents": 1420000,
+    "share_pct": 44.099998474121094,
+    "rn": 1
+  },
+  {
+    "category": "分布式存储",
+    "sku": "SKU-TIDB-02",
+    "product_name": "TiFlash 实时列存引擎",
+    "revenue_cents": 1180000,
+    "share_pct": 36.650001525878906,
+    "rn": 2
+  },
+  {
+    "category": "数据生态流转",
+    "sku": "SKU-CDC-01",
+    "product_name": "TiCDC 增量日志同步器",
+    "revenue_cents": 980000,
+    "share_pct": 44.95000076293945,
+    "rn": 1
+  },
+  {
+    "category": "数据生态流转",
+    "sku": "SKU-CDC-02",
+    "product_name": "DM 数据迁移聚合网关",
+    "revenue_cents": 760000,
+    "share_pct": 34.86000061035156,
+    "rn": 2
+  }
+]

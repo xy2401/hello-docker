@@ -1,0 +1,37 @@
+{
+  "profiler": "SLOWLOG (0 µs threshold) + OBJECT ENCODING + MEMORY USAGE",
+  "target_key": "stats:req:20261001",
+  "key_type": "hash",
+  "object_encoding": "listpack",
+  "memory_usage_bytes": 104,
+  "total_server_exec_us": 29,
+  "commands_profiled": [
+    {
+      "duration_us": 11,
+      "argv": [
+        "HELLO",
+        "3"
+      ]
+    },
+    {
+      "duration_us": 9,
+      "argv": [
+        "HMGET",
+        "stats:req:20261001",
+        "00:00",
+        "00:15",
+        "00:30",
+        "00:45",
+        "01:00",
+        "01:15"
+      ]
+    },
+    {
+      "duration_us": 9,
+      "argv": [
+        "HELLO",
+        "3"
+      ]
+    }
+  ]
+}

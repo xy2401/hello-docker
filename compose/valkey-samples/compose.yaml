@@ -1,0 +1,11 @@
+name: hello-docker-valkey
+
+services:
+  valkey:
+    image: valkey/valkey:9.0@sha256:2437dbc85bb67005fa7db135dfbc45075b800f4afa1ab2a301e3b878b0c273e2
+    container_name: hello-docker-valkey
+    command: ["valkey-server", "--save", "", "--appendonly", "no", "--loglevel", "warning"]
+    ports:
+      - "127.0.0.1:26380:6379"
+    volumes:
+      - .:/workspace

@@ -1,0 +1,38 @@
+[
+  {
+    "bucket_utc": "2026-10-01T00:00:00Z",
+    "total_requests": 2,
+    "error_5xx": 1,
+    "unique_clients": 2
+  },
+  {
+    "bucket_utc": "2026-10-01T00:15:00Z",
+    "total_requests": 2,
+    "error_5xx": 0,
+    "unique_clients": 2
+  },
+  {
+    "bucket_utc": "2026-10-01T00:30:00Z",
+    "total_requests": 1,
+    "error_5xx": 1,
+    "unique_clients": 1
+  },
+  {
+    "bucket_utc": "2026-10-01T00:45:00Z",
+    "total_requests": 0,
+    "error_5xx": 0,
+    "unique_clients": 0
+  },
+  {
+    "bucket_utc": "2026-10-01T01:00:00Z",
+    "total_requests": 2,
+    "error_5xx": 0,
+    "unique_clients": 2
+  },
+  {
+    "bucket_utc": "2026-10-01T01:15:00Z",
+    "total_requests": 0,
+    "error_5xx": 0,
+    "unique_clients": 0
+  }
+]

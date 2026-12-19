@@ -1,0 +1,15 @@
+{
+  "selector": {
+    "doc_type": "order",
+    "status": "PAID",
+    "region": {
+      "$in": ["cn-east", "cn-south"]
+    },
+    "tags": {
+      "$all": ["vip", "annual"]
+    }
+  },
+  "fields": ["_id", "customer_id", "region", "amount", "tags", "created_at"],
+  "use_index": ["ddoc-orders", "idx-type-status-created"],
+  "execution_stats": true
+}

@@ -1,0 +1,294 @@
+{
+  "schemaVersion": 1,
+  "runId": "20261219T083201Z-635",
+  "generatedAt": "2026-12-19T08:32:12.522Z",
+  "status": "completed",
+  "metaSha256": "d59e3ef61f5100d07bd3bf8b477bffbc7a50324799e6568a8ce2a56799ee852a",
+  "runnerSha256": "2252779724a0e3b6a8edaf2649d1cff4ff23712c52dc4194b76da94b0c7514dc",
+  "seedSha256": "196e4d760028cf62d2b72705628aff7b05db26497e52cdfa4f63b02dd8b539de",
+  "database": {
+    "engine": "Apache Cassandra 5.0.9 · CQL & SAI Engine",
+    "version": "5.0.9",
+    "before": {
+      "orders_by_tenant": 8,
+      "telemetry_by_device_day": 5,
+      "metrics_by_region_bucket": 5,
+      "customer_order_timeline": 4,
+      "top_products_by_category": 7,
+      "payment_idempotency": 1
+    },
+    "after": {
+      "orders_by_tenant": 8,
+      "telemetry_by_device_day": 5,
+      "metrics_by_region_bucket": 5,
+      "customer_order_timeline": 4,
+      "top_products_by_category": 7,
+      "payment_idempotency": 1
+    },
+    "sampleCountsUnchanged": true
+  },
+  "counts": {
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "not-run": 0
+  },
+  "cases": [
+    {
+      "id": "01-partition-clustering-cursor",
+      "input": "01-partition-clustering-cursor.cql",
+      "status": "passed",
+      "inputSha256": "7c44c00c00b7c4849b0deaa317ed4792b1b15fc7501afd70ba7c5953e285058c",
+      "output": "01-partition-clustering-cursor.cql.json",
+      "outputSha256": "d7b233730adf8395adc206eff9aa3fc2323e51864b97be624f1dccde1ead0757",
+      "planOutput": ".verification/01-partition-clustering-cursor.cql.trace.txt",
+      "planFormat": "text",
+      "planSha256": "513772f3ef5a7e2c5d43016ade5fd54e23d82478901eece2a9a4e9a02ae34256",
+      "execution": {
+        "durationMs": 14.489,
+        "summary": "Executing single-partition query on orders_by_te → Acquiring sstable references [ReadStage-6] → Skipped 0/1 non-slice-intersecting sstables, inc · 14489 µs",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 4,
+            "unit": "rows"
+          },
+          {
+            "label": "Trace 事件步数",
+            "value": 10,
+            "unit": "steps"
+          },
+          {
+            "label": "链路耗时",
+            "value": 14489,
+            "unit": "µs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "02-time-bucketed-partition",
+      "input": "02-time-bucketed-partition.cql",
+      "status": "passed",
+      "inputSha256": "4f7d25ab12c3e5ada6cd3732a6a87d379797d1684f337015f05bfd8da2208b3d",
+      "output": "02-time-bucketed-partition.cql.json",
+      "outputSha256": "367f023e456a3fa2ede11337f2188205da24bcd0c63c76b7e94150a6d867f968",
+      "planOutput": ".verification/02-time-bucketed-partition.cql.trace.txt",
+      "planFormat": "text",
+      "planSha256": "39be47ae747683034c96ea633acc0abd519ca7ec1f3771eb70f0e4c27984bc04",
+      "execution": {
+        "durationMs": 6.039,
+        "summary": "Executing single-partition query on telemetry_by → Acquiring sstable references [ReadStage-5] → Skipped 0/1 non-slice-intersecting sstables, inc · 6039 µs",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 4,
+            "unit": "rows"
+          },
+          {
+            "label": "Trace 事件步数",
+            "value": 10,
+            "unit": "steps"
+          },
+          {
+            "label": "链路耗时",
+            "value": 6039,
+            "unit": "µs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "03-single-partition-group-by",
+      "input": "03-single-partition-group-by.cql",
+      "status": "passed",
+      "inputSha256": "d5ef295135bdd3950caa9d2d42c6c2088066a8ae347e24e5d64711f45edf009f",
+      "output": "03-single-partition-group-by.cql.json",
+      "outputSha256": "fde16a05d237973a4da6c54f8f3036296567b2daf60b694ba10b20b6684c2536",
+      "planOutput": ".verification/03-single-partition-group-by.cql.trace.txt",
+      "planFormat": "text",
+      "planSha256": "bafe8ac75044db0a1be25a1d3672d87c7e09b9989636a2a46776f44747b98935",
+      "execution": {
+        "durationMs": 24.846,
+        "summary": "Executing single-partition query on metrics_by_r → Acquiring sstable references [ReadStage-1] → Skipped 0/1 non-slice-intersecting sstables, inc · 24846 µs",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 3,
+            "unit": "rows"
+          },
+          {
+            "label": "Trace 事件步数",
+            "value": 10,
+            "unit": "steps"
+          },
+          {
+            "label": "链路耗时",
+            "value": 24846,
+            "unit": "µs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "04-static-column-parent-child",
+      "input": "04-static-column-parent-child.cql",
+      "status": "passed",
+      "inputSha256": "d5f472cf4ffce71cc5bb6d90bc66315396daa0e12d5cc879d6341de6794b5c6e",
+      "output": "04-static-column-parent-child.cql.json",
+      "outputSha256": "faec9402e66a446e00295c6b452c0c8a97fb0dd897d0db9960fe780b69f789f2",
+      "planOutput": ".verification/04-static-column-parent-child.cql.trace.txt",
+      "planFormat": "text",
+      "planSha256": "ae8783735d0d94cbc8678c346f2bd07dd313bf0789559d7c76bd83e652f464e8",
+      "execution": {
+        "durationMs": 5.683,
+        "summary": "Executing single-partition query on customer_ord → Acquiring sstable references [ReadStage-4] → Skipped 0/1 non-slice-intersecting sstables, inc · 5683 µs",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 3,
+            "unit": "rows"
+          },
+          {
+            "label": "Trace 事件步数",
+            "value": 10,
+            "unit": "steps"
+          },
+          {
+            "label": "链路耗时",
+            "value": 5683,
+            "unit": "µs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "05-per-partition-limit-topn",
+      "input": "05-per-partition-limit-topn.cql",
+      "status": "passed",
+      "inputSha256": "778aa7e66507555ca3988edd7e9bc6e68be790d906851fe114178e3269158b5a",
+      "output": "05-per-partition-limit-topn.cql.json",
+      "outputSha256": "840956d1bf21e2fca3262d8ff2c5902be3b8e193544e8c0b9edbb3d809a2fd21",
+      "planOutput": ".verification/05-per-partition-limit-topn.cql.trace.txt",
+      "planFormat": "text",
+      "planSha256": "eec10a36f62d6454b97dedb7b8aaee93fec8a6b178ad9520371e20827cb39a1e",
+      "execution": {
+        "durationMs": 10.419,
+        "summary": "Executing single-partition query on top_products → Acquiring sstable references [ReadStage-16] → Skipped 0/1 non-slice-intersecting sstables, inc · 10419 µs",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 6,
+            "unit": "rows"
+          },
+          {
+            "label": "Trace 事件步数",
+            "value": 22,
+            "unit": "steps"
+          },
+          {
+            "label": "链路耗时",
+            "value": 10419,
+            "unit": "µs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "06-sai-index-and-collection",
+      "input": "06-sai-index-and-collection.cql",
+      "status": "passed",
+      "inputSha256": "8c2f6411d6f3220fa96b2645c3b3eb10182ddac6b3ec375d671e1a34cbe9685f",
+      "output": "06-sai-index-and-collection.cql.json",
+      "outputSha256": "0c0791232637789bfdc4d988c424555be203e8543f5d16975068c51f9e013ca2",
+      "planOutput": ".verification/06-sai-index-and-collection.cql.trace.txt",
+      "planFormat": "text",
+      "planSha256": "22cc988cf67d3d5644a7bd7f242ab5cdc5a445706c8194b59006463107a770a2",
+      "execution": {
+        "durationMs": 38.756,
+        "summary": "Index mean cardinalities are idx_orders_status_s → Index mean cardinalities are idx_orders_status_s → Executing read on shop_lab.orders_by_tenant usin · 38756 µs",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 4,
+            "unit": "rows"
+          },
+          {
+            "label": "Trace 事件步数",
+            "value": 14,
+            "unit": "steps"
+          },
+          {
+            "label": "链路耗时",
+            "value": 38756,
+            "unit": "µs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "07-counter-table-quota-stats",
+      "input": "07-counter-table-quota-stats.cql",
+      "status": "passed",
+      "inputSha256": "4fc9f101e88c26dc6295061d1498b3fd7f42ef5306717fce2b50ae6845bba705",
+      "output": "07-counter-table-quota-stats.cql.json",
+      "outputSha256": "fda750a5f1cb62069b25e614d96d01a9749cf8ee939d4012fb014fc9f2188dc2",
+      "planOutput": ".verification/07-counter-table-quota-stats.cql.trace.txt",
+      "planFormat": "text",
+      "planSha256": "80db1d8d17088ebb1e1d51701021d84fe81981aec076cb061a8b0b6058ce734a",
+      "execution": {
+        "durationMs": 3.907,
+        "summary": "Executing single-partition query on api_gateway_ → Acquiring sstable references [ReadStage-1] → Skipped 0/1 non-slice-intersecting sstables, inc · 3907 µs",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 2,
+            "unit": "rows"
+          },
+          {
+            "label": "Trace 事件步数",
+            "value": 10,
+            "unit": "steps"
+          },
+          {
+            "label": "链路耗时",
+            "value": 3907,
+            "unit": "µs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "08-lwt-if-not-exists-idempotent",
+      "input": "08-lwt-if-not-exists-idempotent.cql",
+      "status": "passed",
+      "inputSha256": "ea78b7d228a99c9da385b8c38c53583c7f3482107ad07845cb90a073253da103",
+      "output": "08-lwt-if-not-exists-idempotent.cql.json",
+      "outputSha256": "a5f1797bac5739f1b91216af80f8915e8724cbdab91f56239ac7ebe379a4fe48",
+      "planOutput": ".verification/08-lwt-if-not-exists-idempotent.cql.trace.txt",
+      "planFormat": "text",
+      "planSha256": "c04eedcbec32189e9a20964b6a92261fdd30b1af7dc30dadbe60dd08ac5c6571",
+      "execution": {
+        "durationMs": 30.579,
+        "summary": "Executing single-partition query on paxos [Mutat → Merging memtable contents [MutationStage-3] → Read 0 live rows and 0 tombstone cells [Mutation · 30579 µs",
+        "metrics": [
+          {
+            "label": "返回行数",
+            "value": 1,
+            "unit": "rows"
+          },
+          {
+            "label": "Trace 事件步数",
+            "value": 23,
+            "unit": "steps"
+          },
+          {
+            "label": "链路耗时",
+            "value": 30579,
+            "unit": "µs"
+          }
+        ]
+      }
+    }
+  ]
+}

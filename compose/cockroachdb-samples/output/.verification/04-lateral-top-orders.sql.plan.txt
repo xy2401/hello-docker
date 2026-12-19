@@ -1,0 +1,55 @@
+info
+-------------------------------------------------------------------------------------------------
+  planning time: 395µs
+  execution time: 5ms
+  distribution: local
+  vectorized: true
+  plan type: generic, reused
+  rows decoded from KV: 60 (2.9 KiB, 1 gRPC calls)
+  cumulative time spent in KV: 582µs
+  maximum memory usage: 50 KiB
+  DistSQL network usage: 0 B (0 messages)
+  sql cpu time: 3ms
+  isolation level: serializable
+  priority: normal
+  quality of service: regular
+
+  • sort
+  │ sql nodes: n1
+  │ actual row count: 7
+  │ execution time: 52µs
+  │ estimated max memory allocated: 10 KiB
+  │ sql cpu time: 52µs
+  │ estimated row count: 8
+  │ order: +id,-total_cents
+  │
+  └── • render
+      │
+      └── • apply join (left outer)
+          │ sql nodes: n1
+          │ actual row count: 7
+          │ execution time: 4ms
+          │ sql cpu time: 3ms
+          │ estimated row count: 8
+          │
+          └── • filter
+              │ sql nodes: n1
+              │ actual row count: 4
+              │ execution time: 5µs
+              │ sql cpu time: 5µs
+              │ estimated row count: 4
+              │ filter: tier = 'VIP'
+              │
+              └── • scan
+                    sql nodes: n1
+                    kv nodes: n1
+                    actual row count: 60
+                    KV time: 582µs
+                    KV rows decoded: 60
+                    KV bytes read: 2.9 KiB
+                    KV gRPC calls: 1
+                    estimated max memory allocated: 20 KiB
+                    sql cpu time: 42µs
+                    estimated row count: 60 (100% of the table; stats collected 40 seconds ago)
+                    table: customers@customers_pkey
+                    spans: FULL SCAN

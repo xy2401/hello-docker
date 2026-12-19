@@ -1,0 +1,17 @@
+name: hello-docker-cassandra
+
+services:
+  cassandra:
+    image: cassandra:5.0@sha256:c4d4c9c94af6dfe6efcd41e30308f267193955a3ff6bba8637b118824a495e34
+    container_name: hello-docker-cassandra
+    environment:
+      MAX_HEAP_SIZE: "512M"
+      HEAP_NEWSIZE: "128M"
+    ports:
+      - "127.0.0.1:29042:9042"
+    volumes:
+      - cassandra-data:/var/lib/cassandra
+      - .:/workspace
+
+volumes:
+  cassandra-data:

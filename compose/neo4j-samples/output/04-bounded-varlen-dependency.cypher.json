@@ -1,0 +1,56 @@
+[
+  {
+    "downstream_service": "svc-auth",
+    "service_tier": "core",
+    "min_hops": 1,
+    "distinct_paths": 1,
+    "shortest_chain": [
+      "svc-api-gateway",
+      "svc-auth"
+    ]
+  },
+  {
+    "downstream_service": "svc-checkout",
+    "service_tier": "core",
+    "min_hops": 1,
+    "distinct_paths": 2,
+    "shortest_chain": [
+      "svc-api-gateway",
+      "svc-checkout"
+    ]
+  },
+  {
+    "downstream_service": "svc-payment",
+    "service_tier": "core",
+    "min_hops": 2,
+    "distinct_paths": 3,
+    "shortest_chain": [
+      "svc-api-gateway",
+      "svc-checkout",
+      "svc-payment"
+    ]
+  },
+  {
+    "downstream_service": "svc-risk-engine",
+    "service_tier": "domain",
+    "min_hops": 2,
+    "distinct_paths": 2,
+    "shortest_chain": [
+      "svc-api-gateway",
+      "svc-checkout",
+      "svc-risk-engine"
+    ]
+  },
+  {
+    "downstream_service": "svc-ledger-db",
+    "service_tier": "storage",
+    "min_hops": 3,
+    "distinct_paths": 2,
+    "shortest_chain": [
+      "svc-api-gateway",
+      "svc-checkout",
+      "svc-payment",
+      "svc-ledger-db"
+    ]
+  }
+]

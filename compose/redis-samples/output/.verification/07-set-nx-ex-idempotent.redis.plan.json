@@ -1,0 +1,68 @@
+{
+  "profiler": "SLOWLOG (0 µs threshold) + OBJECT ENCODING + MEMORY USAGE",
+  "target_key": "idem:pay:EVT-9001",
+  "key_type": "string",
+  "object_encoding": "embstr",
+  "memory_usage_bytes": 56,
+  "total_server_exec_us": 61,
+  "commands_profiled": [
+    {
+      "duration_us": 10,
+      "argv": [
+        "HELLO",
+        "3"
+      ]
+    },
+    {
+      "duration_us": 16,
+      "argv": [
+        "SET",
+        "idem:pay:EVT-9001",
+        "APPLIED",
+        "NX",
+        "EX",
+        "3600"
+      ]
+    },
+    {
+      "duration_us": 11,
+      "argv": [
+        "HELLO",
+        "3"
+      ]
+    },
+    {
+      "duration_us": 5,
+      "argv": [
+        "SET",
+        "idem:pay:EVT-9001",
+        "DUPLICATE_RETRY",
+        "NX",
+        "EX",
+        "3600",
+        "GET"
+      ]
+    },
+    {
+      "duration_us": 10,
+      "argv": [
+        "HELLO",
+        "3"
+      ]
+    },
+    {
+      "duration_us": 2,
+      "argv": [
+        "TTL",
+        "idem:pay:EVT-9001"
+      ]
+    },
+    {
+      "duration_us": 7,
+      "argv": [
+        "HELLO",
+        "3"
+      ]
+    }
+  ]
+}

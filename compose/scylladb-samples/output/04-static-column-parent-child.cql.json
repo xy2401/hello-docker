@@ -1,0 +1,29 @@
+[
+  {
+    "customer_id": "CUST-01",
+    "customer_name": "林知夏",
+    "customer_tier": "enterprise",
+    "created_at": "2026-10-01 00:50:00.000000+0000",
+    "order_id": "ORD-0009",
+    "amount": 760,
+    "status": "PAID"
+  },
+  {
+    "customer_id": "CUST-01",
+    "customer_name": "林知夏",
+    "customer_tier": "enterprise",
+    "created_at": "2026-10-01 00:28:00.000000+0000",
+    "order_id": "ORD-0005",
+    "amount": 310,
+    "status": "PAID"
+  },
+  {
+    "customer_id": "CUST-01",
+    "customer_name": "林知夏",
+    "customer_tier": "enterprise",
+    "created_at": "2026-10-01 00:05:00.000000+0000",
+    "order_id": "ORD-0001",
+    "amount": 520,
+    "status": "PAID"
+  }
+]

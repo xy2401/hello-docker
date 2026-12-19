@@ -1,0 +1,54 @@
+[
+  {
+    "_id": "ORD-0001",
+    "customer_id": "CUST-01",
+    "amount": 520,
+    "items": [
+      {
+        "sku": "DB-RAFT-01",
+        "category": "database",
+        "qty": 2,
+        "unit_price": 260
+      }
+    ]
+  },
+  {
+    "_id": "ORD-0002",
+    "customer_id": "CUST-02",
+    "amount": 680,
+    "items": [
+      {
+        "sku": "DB-MVCC-02",
+        "category": "database",
+        "qty": 2,
+        "unit_price": 340
+      }
+    ]
+  },
+  {
+    "_id": "ORD-0007",
+    "customer_id": "CUST-04",
+    "amount": 750,
+    "items": [
+      {
+        "sku": "DB-SHARD-03",
+        "category": "database",
+        "qty": 3,
+        "unit_price": 250
+      }
+    ]
+  },
+  {
+    "_id": "ORD-0010",
+    "customer_id": "CUST-02",
+    "amount": 920,
+    "items": [
+      {
+        "sku": "DB-CLUSTER-09",
+        "category": "database",
+        "qty": 2,
+        "unit_price": 460
+      }
+    ]
+  }
+]

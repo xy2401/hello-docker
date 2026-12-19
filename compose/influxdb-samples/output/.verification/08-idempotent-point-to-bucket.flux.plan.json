@@ -1,0 +1,33 @@
+{
+  "profiler": "import \"profiler\" (query + operator)",
+  "query": {
+    "TotalDuration_ns": 12111793,
+    "CompileDuration_ns": 411251,
+    "ExecuteDuration_ns": 11649002,
+    "Concurrency": 0,
+    "MaxAllocated_bytes": 1776,
+    "TotalAllocated_bytes": 0
+  },
+  "operators": [
+    {
+      "Type": "*influxdb.readWindowAggregateSource",
+      "Label": "ReadWindowAggregateByTime12",
+      "Count": 1
+    },
+    {
+      "Type": "*universe.setTransformation",
+      "Label": "set7",
+      "Count": 4
+    },
+    {
+      "Type": "*influxdb.toTransformation",
+      "Label": "to8",
+      "Count": 4
+    },
+    {
+      "Type": "*universe.schemaMutationTransformation",
+      "Label": "keep9",
+      "Count": 5
+    }
+  ]
+}

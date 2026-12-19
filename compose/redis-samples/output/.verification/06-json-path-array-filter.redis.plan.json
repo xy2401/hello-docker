@@ -1,0 +1,34 @@
+{
+  "profiler": "SLOWLOG (0 µs threshold) + OBJECT ENCODING + MEMORY USAGE",
+  "target_key": "doc:order:ORD-0001",
+  "key_type": "ReJSON-RL",
+  "object_encoding": "raw",
+  "memory_usage_bytes": 576,
+  "total_server_exec_us": 153,
+  "commands_profiled": [
+    {
+      "duration_us": 10,
+      "argv": [
+        "HELLO",
+        "3"
+      ]
+    },
+    {
+      "duration_us": 134,
+      "argv": [
+        "JSON.MGET",
+        "doc:order:ORD-0001",
+        "doc:order:ORD-0002",
+        "doc:order:ORD-0004",
+        "$.items[?(@.qty>=2 && @.unit_price>=200)]"
+      ]
+    },
+    {
+      "duration_us": 9,
+      "argv": [
+        "HELLO",
+        "3"
+      ]
+    }
+  ]
+}

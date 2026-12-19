@@ -1,0 +1,32 @@
+[
+  {
+    "bucket_15m": "2026-10-01T00:00:00Z",
+    "raw_hash_value": "355",
+    "gapfilled_requests": 355
+  },
+  {
+    "bucket_15m": "2026-10-01T00:15:00Z",
+    "raw_hash_value": "270",
+    "gapfilled_requests": 270
+  },
+  {
+    "bucket_15m": "2026-10-01T00:30:00Z",
+    "raw_hash_value": "354",
+    "gapfilled_requests": 354
+  },
+  {
+    "bucket_15m": "2026-10-01T00:45:00Z",
+    "raw_hash_value": null,
+    "gapfilled_requests": 0
+  },
+  {
+    "bucket_15m": "2026-10-01T01:00:00Z",
+    "raw_hash_value": "248",
+    "gapfilled_requests": 248
+  },
+  {
+    "bucket_15m": "2026-10-01T01:15:00Z",
+    "raw_hash_value": "130",
+    "gapfilled_requests": 130
+  }
+]

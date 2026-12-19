@@ -1,0 +1,15 @@
+name: hello-docker-scylladb
+
+services:
+  scylladb:
+    image: scylladb/scylla:2025.2@sha256:f034b76802b76a0398935a9d8ff28323b16eed8e9bbba18da513b8225cca25f0
+    container_name: hello-docker-scylladb
+    command: ["--smp", "1", "--memory", "750M", "--overprovisioned", "1", "--developer-mode", "1"]
+    ports:
+      - "127.0.0.1:29043:9042"
+    volumes:
+      - scylla-data:/var/lib/scylla
+      - .:/workspace
+
+volumes:
+  scylla-data:

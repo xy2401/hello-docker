@@ -1,0 +1,17 @@
+[
+  {
+    "rank": 1,
+    "member": "SKU-KMS-VAULT",
+    "score": 576
+  },
+  {
+    "rank": 2,
+    "member": "SKU-RAFT-DB",
+    "score": 618
+  },
+  {
+    "rank": 3,
+    "member": "SKU-TRACE-APM",
+    "score": 694
+  }
+]

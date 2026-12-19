@@ -1,0 +1,30 @@
+[
+  {
+    "category": "多活容灾组件",
+    "product_name": "Regional by Row 行级地域归属",
+    "revenue_cents": 1580000,
+    "rn": 1,
+    "sku": "SKU-CRDB-01"
+  },
+  {
+    "category": "多活容灾组件",
+    "product_name": "Follower Reads 就近历史读",
+    "revenue_cents": 1240000,
+    "rn": 2,
+    "sku": "SKU-CRDB-02"
+  },
+  {
+    "category": "数据流集成",
+    "product_name": "Changefeed Kafka 实时订阅",
+    "revenue_cents": 1120000,
+    "rn": 1,
+    "sku": "SKU-CDC-11"
+  },
+  {
+    "category": "数据流集成",
+    "product_name": "分布式增量云备份套件",
+    "revenue_cents": 870000,
+    "rn": 2,
+    "sku": "SKU-CDC-12"
+  }
+]

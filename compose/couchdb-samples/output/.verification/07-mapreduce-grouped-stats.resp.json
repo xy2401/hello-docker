@@ -1,0 +1,9 @@
+{"rows":[
+{"key":["database","2026-10-01T00:00:00Z"],"value":{"sum":1200,"count":2,"min":520,"max":680,"sumsqr":732800}},
+{"key":["database","2026-10-01T00:15:00Z"],"value":{"sum":390,"count":1,"min":390,"max":390,"sumsqr":152100}},
+{"key":["database","2026-10-01T00:30:00Z"],"value":{"sum":750,"count":1,"min":750,"max":750,"sumsqr":562500}},
+{"key":["database","2026-10-01T01:00:00Z"],"value":{"sum":920,"count":1,"min":920,"max":920,"sumsqr":846400}},
+{"key":["observability","2026-10-01T00:15:00Z"],"value":{"sum":240,"count":1,"min":240,"max":240,"sumsqr":57600}},
+{"key":["observability","2026-10-01T00:45:00Z"],"value":{"sum":190,"count":1,"min":190,"max":190,"sumsqr":36100}},
+{"key":["security","2026-10-01T00:30:00Z"],"value":{"sum":860,"count":1,"min":860,"max":860,"sumsqr":739600}}
+]}

@@ -1,0 +1,4 @@
+# 对比单地域与跨地域并集 HyperLogLog 独立访客数
+PFCOUNT hll:uv:cn-east
+PFCOUNT hll:uv:cn-south
+PFCOUNT hll:uv:cn-east hll:uv:cn-south

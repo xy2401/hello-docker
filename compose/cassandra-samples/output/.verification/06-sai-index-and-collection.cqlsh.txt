@@ -1,0 +1,62 @@
+Consistency level set to ONE.
+EXPAND set to ON
+TRACING set to ON
+
+@ Row 1
+-------------+---------------------------------
+ tenant_id   | cn-east
+ created_at  | 2026-10-01 01:05:00.000000+0000
+ order_id    | ORD-0010
+ customer_id | CUST-02
+ amount      | 1080
+ tags        | {'annual', 'vip'}
+
+@ Row 2
+-------------+---------------------------------
+ tenant_id   | cn-east
+ created_at  | 2026-10-01 00:50:00.000000+0000
+ order_id    | ORD-0009
+ customer_id | CUST-01
+ amount      | 760
+ tags        | {'annual', 'vip'}
+
+@ Row 3
+-------------+---------------------------------
+ tenant_id   | cn-east
+ created_at  | 2026-10-01 00:28:00.000000+0000
+ order_id    | ORD-0005
+ customer_id | CUST-01
+ amount      | 310
+ tags        | {'annual'}
+
+@ Row 4
+-------------+---------------------------------
+ tenant_id   | cn-east
+ created_at  | 2026-10-01 00:05:00.000000+0000
+ order_id    | ORD-0001
+ customer_id | CUST-01
+ amount      | 520
+ tags        | {'annual', 'vip'}
+
+
+(4 rows)
+
+Tracing session: adbc1510-fb86-11f1-b467-ad725b353d6a
+
+ activity                                                                                                                                                                                                                   | timestamp                  | source     | source_elapsed | client
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------------+------------+----------------+-----------
+                                                                                                                                                                                                         Execute CQL3 query | 2026-12-19 08:32:08.417000 | 172.18.0.2 |              0 | 127.0.0.1
+ Parsing SELECT tenant_id, created_at, order_id, customer_id, amount, tags\nFROM shop_lab.orders_by_tenant\nWHERE tenant_id = 'cn-east'\n  AND status = 'PAID'\n  AND tags CONTAINS 'annual'; [Native-Transport-Requests-2] | 2026-12-19 08:32:08.418000 | 172.18.0.2 |            392 | 127.0.0.1
+                                                                                                                                                                          Preparing statement [Native-Transport-Requests-2] | 2026-12-19 08:32:08.418001 | 172.18.0.2 |            863 | 127.0.0.1
+                                         Index mean cardinalities are idx_orders_status_sai,idx_orders_tags_sai:9223372036854775807. Scanning with idx_orders_status_sai,idx_orders_tags_sai. [Native-Transport-Requests-2] | 2026-12-19 08:32:08.425000 | 172.18.0.2 |           7321 | 127.0.0.1
+                                         Index mean cardinalities are idx_orders_status_sai,idx_orders_tags_sai:9223372036854775807. Scanning with idx_orders_status_sai,idx_orders_tags_sai. [Native-Transport-Requests-2] | 2026-12-19 08:32:08.426000 | 172.18.0.2 |           8138 | 127.0.0.1
+                                                                                                          Executing read on shop_lab.orders_by_tenant using indexes idx_orders_status_sai,idx_orders_tags_sai [ReadStage-1] | 2026-12-19 08:32:08.431000 | 172.18.0.2 |          13077 | 127.0.0.1
+                                                                                                                                                         Executing single-partition query on orders_by_tenant [ReadStage-1] | 2026-12-19 08:32:08.449000 | 172.18.0.2 |          31241 | 127.0.0.1
+                                                                                                                                                                                 Acquiring sstable references [ReadStage-1] | 2026-12-19 08:32:08.449001 | 172.18.0.2 |          31887 | 127.0.0.1
+                                                                                                                                    Skipped 0/1 non-slice-intersecting sstables, included 0 due to tombstones [ReadStage-1] | 2026-12-19 08:32:08.450000 | 172.18.0.2 |          32236 | 127.0.0.1
+                                                                                                                                                                        Key cache hit for sstable 1, size = 0 [ReadStage-1] | 2026-12-19 08:32:08.450001 | 172.18.0.2 |          32375 | 127.0.0.1
+                                                                                                                                                                    Merged data from memtables and 1 sstables [ReadStage-1] | 2026-12-19 08:32:08.453000 | 172.18.0.2 |          35795 | 127.0.0.1
+                                                                                                                                                                       Read 4 live rows and 0 tombstone cells [ReadStage-1] | 2026-12-19 08:32:08.454000 | 172.18.0.2 |          36770 | 127.0.0.1
+                                                                  Index query accessed memtable indexes, 2 SSTable indexes, and 2 segments, post-filtered 4 rows in 1 partition, and took 27380 microseconds. [ReadStage-1] | 2026-12-19 08:32:08.455000 | 172.18.0.2 |          37879 | 127.0.0.1
+                                                                                                                                                                                                           Request complete | 2026-12-19 08:32:08.455756 | 172.18.0.2 |          38756 | 127.0.0.1
+

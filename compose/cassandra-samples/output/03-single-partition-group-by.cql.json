@@ -1,0 +1,23 @@
+[
+  {
+    "region": "cn-east",
+    "bucket_15m": "2026-10-01 00:00:00.000000+0000",
+    "sample_rows": 2,
+    "total_requests": 455,
+    "peak_p99_ms": 48
+  },
+  {
+    "region": "cn-east",
+    "bucket_15m": "2026-10-01 00:15:00.000000+0000",
+    "sample_rows": 2,
+    "total_requests": 530,
+    "peak_p99_ms": 61
+  },
+  {
+    "region": "cn-east",
+    "bucket_15m": "2026-10-01 00:30:00.000000+0000",
+    "sample_rows": 1,
+    "total_requests": 340,
+    "peak_p99_ms": 74
+  }
+]

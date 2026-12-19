@@ -1,0 +1,1 @@
+{"command":"JSON.MGET doc:order:ORD-0001 doc:order:ORD-0002 doc:order:ORD-0004 '$.items[?(@.qty>=2 && @.unit_price>=200)]'","reply":["[{\"sku\":\"DB-RAFT-01\",\"qty\":2,\"unit_price\":260}]","[{\"sku\":\"DB-MVCC-02\",\"qty\":2,\"unit_price\":340}]","[]"]}

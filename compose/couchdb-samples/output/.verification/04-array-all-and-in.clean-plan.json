@@ -1,0 +1,67 @@
+{
+  "dbname": "shop_lab",
+  "index": {
+    "ddoc": null,
+    "name": "_all_docs",
+    "type": "special",
+    "def": {
+      "fields": [
+        {
+          "_id": "asc"
+        }
+      ]
+    }
+  },
+  "mrargs": {
+    "start_key": null,
+    "end_key": "<MAX>",
+    "direction": "fwd",
+    "include_docs": true
+  },
+  "selector": {
+    "$and": [
+      {
+        "doc_type": {
+          "$eq": "order"
+        }
+      },
+      {
+        "status": {
+          "$eq": "PAID"
+        }
+      },
+      {
+        "region": {
+          "$in": [
+            "cn-east",
+            "cn-south"
+          ]
+        }
+      },
+      {
+        "tags": {
+          "$all": [
+            "vip",
+            "annual"
+          ]
+        }
+      }
+    ]
+  },
+  "opts": {
+    "use_index": [
+      "ddoc-orders",
+      "idx-type-status-created"
+    ],
+    "limit": 25,
+    "BookmarkReturned": true
+  },
+  "warning": "_design/ddoc-orders, idx-type-status-created was not used because it is not a valid index for this query.\nNo matching index found, create an index to optimize query time.",
+  "execution_stats": {
+    "total_keys_examined": 17,
+    "total_docs_examined": 17,
+    "total_quorum_docs_examined": 0,
+    "results_returned": 4,
+    "execution_time_ms": 1.67
+  }
+}

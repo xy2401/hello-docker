@@ -1,0 +1,38 @@
+{
+  "profiler": "import \"profiler\" (query + operator)",
+  "query": {
+    "TotalDuration_ns": 7011206,
+    "CompileDuration_ns": 318391,
+    "ExecuteDuration_ns": 6639774,
+    "Concurrency": 0,
+    "MaxAllocated_bytes": 5952,
+    "TotalAllocated_bytes": 0
+  },
+  "operators": [
+    {
+      "Type": "*influxdb.readFilterSource",
+      "Label": "merged_ReadRange9_filter2",
+      "Count": 1
+    },
+    {
+      "Type": "*universe.pivotTransformation",
+      "Label": "pivot3",
+      "Count": 14
+    },
+    {
+      "Type": "*universe.mapTransformation",
+      "Label": "vectorizedMap8",
+      "Count": 8
+    },
+    {
+      "Type": "*universe.groupTransformationAdapter",
+      "Label": "group5",
+      "Count": 7
+    },
+    {
+      "Type": "*universe.sortLimitTransformation",
+      "Label": "merged_sort6_limit7",
+      "Count": 7
+    }
+  ]
+}

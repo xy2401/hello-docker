@@ -1,0 +1,285 @@
+{
+  "schemaVersion": 1,
+  "runId": "20261219T081354Z-380",
+  "generatedAt": "2026-12-19T08:13:55.306Z",
+  "status": "completed",
+  "metaSha256": "e821fa17d3781d2326f9cbd238631694bf41d4f556c8f0d4a142004cbe2125df",
+  "runnerSha256": "f8d05c9b49f5447288b48fdd40a3cb2fd48776e37aefc686367f41a0e5a60f43",
+  "seedSha256": "2f90189b8dd74fe4785429c76aedb73b844dc1cf10eeb7158f1fb3ff1558a7ac",
+  "database": {
+    "engine": "OpenSearch 3.2.0 (Lucene 10.2.2) · REST JSON DSL",
+    "version": "3.2.0",
+    "luceneVersion": "10.2.2",
+    "before": {
+      "catalog_orders": 16
+    },
+    "after": {
+      "catalog_orders": 16
+    },
+    "sampleCountsUnchanged": true
+  },
+  "counts": {
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "not-run": 0
+  },
+  "cases": [
+    {
+      "id": "01-bool-filter-search-after",
+      "input": "01-bool-filter-search-after.json",
+      "status": "passed",
+      "inputSha256": "fff762fdd74a511f59ec3c2ac89d84a67c78a5da1a842cb720013cf1b2fef125",
+      "output": "01-bool-filter-search-after.json",
+      "outputSha256": "44d48ace2fd94e4c0a22d29980d84c2306a6ae5cec815a58d70d64802d97f1a1",
+      "planOutput": ".verification/01-bool-filter-search-after.json.plan.json",
+      "planFormat": "json",
+      "planSha256": "05954f8fd4fe7f92aa2a436a9db2814be2e45f252c648f195100b3317ac98c65",
+      "execution": {
+        "durationMs": 2.252,
+        "summary": "ConstantScoreQuery · 协调端 took 25 ms",
+        "metrics": [
+          {
+            "label": "产出条目",
+            "value": 5,
+            "unit": "rows"
+          },
+          {
+            "label": "匹配文档 (hits.total)",
+            "value": 13,
+            "unit": "docs"
+          },
+          {
+            "label": "协调端 took",
+            "value": 25,
+            "unit": "ms"
+          }
+        ]
+      }
+    },
+    {
+      "id": "02-date-histogram-hll",
+      "input": "02-date-histogram-hll.json",
+      "status": "passed",
+      "inputSha256": "64142037ec0795da1d659b348d63f4b65f0a22f5e36c222a07ea2ec379ea16b7",
+      "output": "02-date-histogram-hll.json",
+      "outputSha256": "89a7e0df7d9023fe4e79bc8bebdddb5a677da435f70afd5801332575ee25dc57",
+      "planOutput": ".verification/02-date-histogram-hll.json.plan.json",
+      "planFormat": "json",
+      "planSha256": "4757d82ccbded4e9f82ccb86907948dad7421987550054e9264abd86001ef5ee",
+      "execution": {
+        "durationMs": 4.791,
+        "summary": "ConstantScoreQuery + ConstantScoreQuery + FieldExistsQuery + DateHistogramAggregator · 协调端 took 20 ms",
+        "metrics": [
+          {
+            "label": "产出条目",
+            "value": 8,
+            "unit": "rows"
+          },
+          {
+            "label": "匹配文档 (hits.total)",
+            "value": 16,
+            "unit": "docs"
+          },
+          {
+            "label": "协调端 took",
+            "value": 20,
+            "unit": "ms"
+          }
+        ]
+      }
+    },
+    {
+      "id": "03-numeric-range-histogram",
+      "input": "03-numeric-range-histogram.json",
+      "status": "passed",
+      "inputSha256": "e7bb77659d0350b2b3556c9f1130658eb0e1b315a053c4b3ffdff14f2f6ec1d5",
+      "output": "03-numeric-range-histogram.json",
+      "outputSha256": "9cd5f27dbb839faabe10dea13dda557399251e4eb6f389f653fb82aa4953522e",
+      "planOutput": ".verification/03-numeric-range-histogram.json.plan.json",
+      "planFormat": "json",
+      "planSha256": "18edf26f9b5c5f3f46ae7ab21f6be55214590e34ce11ed5991a08f5ab36c9f51",
+      "execution": {
+        "durationMs": 1.307,
+        "summary": "ConstantScoreQuery + FieldExistsQuery + RangeAggregator · 协调端 took 7 ms",
+        "metrics": [
+          {
+            "label": "产出条目",
+            "value": 3,
+            "unit": "rows"
+          },
+          {
+            "label": "匹配文档 (hits.total)",
+            "value": 16,
+            "unit": "docs"
+          },
+          {
+            "label": "协调端 took",
+            "value": 7,
+            "unit": "ms"
+          }
+        ]
+      }
+    },
+    {
+      "id": "04-terms-top-hits",
+      "input": "04-terms-top-hits.json",
+      "status": "passed",
+      "inputSha256": "e126e0735224eb57270abbba092184e9aa9537f456b5dd3f5e4f47bcd02c3851",
+      "output": "04-terms-top-hits.json",
+      "outputSha256": "0191bbe41a26fba1e334d7a3f16701bae2ff0f2bf472eb7c7fa2e6e90875befc",
+      "planOutput": ".verification/04-terms-top-hits.json.plan.json",
+      "planFormat": "json",
+      "planSha256": "8aa7b969ffc295dd8eb8520d22f09a31659ca98c7cee7d53c4ed17fca1b99c5e",
+      "execution": {
+        "durationMs": 2.979,
+        "summary": "ConstantScoreQuery + GlobalOrdinalsStringTermsAggregator · 协调端 took 8 ms",
+        "metrics": [
+          {
+            "label": "产出条目",
+            "value": 4,
+            "unit": "rows"
+          },
+          {
+            "label": "匹配文档 (hits.total)",
+            "value": 13,
+            "unit": "docs"
+          },
+          {
+            "label": "协调端 took",
+            "value": 8,
+            "unit": "ms"
+          }
+        ]
+      }
+    },
+    {
+      "id": "05-field-collapse-top1",
+      "input": "05-field-collapse-top1.json",
+      "status": "passed",
+      "inputSha256": "ae706ec756426a60f0abc8e0fc4ca2d8fc7bc91c1b1b41172a1936fb0a5e63dc",
+      "output": "05-field-collapse-top1.json",
+      "outputSha256": "49dd3af1eb7660541567680f2befb6374ba6ab616227a6ec7ff472c3059b2d78",
+      "planOutput": ".verification/05-field-collapse-top1.json.plan.json",
+      "planFormat": "json",
+      "planSha256": "30f6395711cb9cc156b13804f1505f6eafa1434e4c954b43e00cada0cbc7ce30",
+      "execution": {
+        "durationMs": 0.229,
+        "summary": "ConstantScoreQuery · 协调端 took 5 ms",
+        "metrics": [
+          {
+            "label": "产出条目",
+            "value": 4,
+            "unit": "rows"
+          },
+          {
+            "label": "匹配文档 (hits.total)",
+            "value": 13,
+            "unit": "docs"
+          },
+          {
+            "label": "协调端 took",
+            "value": 5,
+            "unit": "ms"
+          }
+        ]
+      }
+    },
+    {
+      "id": "06-nested-same-element",
+      "input": "06-nested-same-element.json",
+      "status": "passed",
+      "inputSha256": "0f34800fe5f89f9045c270c749fe903da900cf702c92fa385980185f62a6091d",
+      "output": "06-nested-same-element.json",
+      "outputSha256": "bb036cf4950c1647de2874ba5f7c89c90b8a8806dd88396bde04e70050d804cd",
+      "planOutput": ".verification/06-nested-same-element.json.plan.json",
+      "planFormat": "json",
+      "planSha256": "3ff15720c831799ddcf83c07cea1654c8d174495c764a818d355976ad977d07c",
+      "execution": {
+        "durationMs": 2.797,
+        "summary": "ConstantScoreQuery + BooleanQuery + ParentChildrenBlockJoinQuery · 协调端 took 9 ms",
+        "metrics": [
+          {
+            "label": "产出条目",
+            "value": 4,
+            "unit": "rows"
+          },
+          {
+            "label": "匹配文档 (hits.total)",
+            "value": 4,
+            "unit": "docs"
+          },
+          {
+            "label": "协调端 took",
+            "value": 9,
+            "unit": "ms"
+          }
+        ]
+      }
+    },
+    {
+      "id": "07-flat-object-dynamic-labels",
+      "input": "07-flat-object-dynamic-labels.json",
+      "status": "passed",
+      "inputSha256": "f5eb8ecdc7ecb832b1d1f6eb522171259b81fd17e988ac93b8f13913ac1e843a",
+      "output": "07-flat-object-dynamic-labels.json",
+      "outputSha256": "0bedc1efeec2b3f944ee543d55a44f2cf03799b7e7aaab22d2b1a3c83b3b5a4d",
+      "planOutput": ".verification/07-flat-object-dynamic-labels.json.plan.json",
+      "planFormat": "json",
+      "planSha256": "ebb17ea199105e942ec8a17c84f3a5a5166f389b6ad3c58ce61fefc5afbc9185",
+      "execution": {
+        "durationMs": 0.309,
+        "summary": "ConstantScoreQuery · 协调端 took 5 ms",
+        "metrics": [
+          {
+            "label": "产出条目",
+            "value": 5,
+            "unit": "rows"
+          },
+          {
+            "label": "匹配文档 (hits.total)",
+            "value": 6,
+            "unit": "docs"
+          },
+          {
+            "label": "协调端 took",
+            "value": 5,
+            "unit": "ms"
+          }
+        ]
+      }
+    },
+    {
+      "id": "08-wildcard-and-bm25",
+      "input": "08-wildcard-and-bm25.json",
+      "status": "passed",
+      "inputSha256": "1251b47b3aa26632b3cc880b7c69bb9e0c9a740235abfb94aaa5e7b3c41b2ccb",
+      "output": "08-wildcard-and-bm25.json",
+      "outputSha256": "129da4c0b57d0ad335548a668ed4aa3d1e97b52bc800ca35e05b04e4dfb20778",
+      "planOutput": ".verification/08-wildcard-and-bm25.json.plan.json",
+      "planFormat": "json",
+      "planSha256": "3c99d3bcadf6da03d04aee40051ec0dc15f6422d184b75a7012bb7ab44d03750",
+      "execution": {
+        "durationMs": 4.7,
+        "summary": "BooleanQuery · 协调端 took 12 ms",
+        "metrics": [
+          {
+            "label": "产出条目",
+            "value": 3,
+            "unit": "rows"
+          },
+          {
+            "label": "匹配文档 (hits.total)",
+            "value": 3,
+            "unit": "docs"
+          },
+          {
+            "label": "协调端 took",
+            "value": 12,
+            "unit": "ms"
+          }
+        ]
+      }
+    }
+  ]
+}

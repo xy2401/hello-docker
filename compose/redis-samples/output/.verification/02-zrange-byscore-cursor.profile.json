@@ -1,0 +1,7 @@
+{
+  "target_key": "zset:orders:timeline",
+  "key_type": "zset",
+  "object_encoding": "listpack",
+  "memory_usage_bytes": 200,
+  "slowlog_entries": [[29,1797668780,8,["HELLO","3"],"127.0.0.1:43278",""],[28,1797668780,51,["ZRANGE","zset:orders:timeline","(1790815200","1790812800","BYSCORE","REV","WITHSCORES","LIMIT","0","4"],"127.0.0.1:43268",""],[27,1797668780,12,["HELLO","3"],"127.0.0.1:43268",""],[26,1797668780,4,["SLOWLOG","RESET"],"127.0.0.1:43264",""]]
+}

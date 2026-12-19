@@ -1,0 +1,1 @@
+{"command":"ZINTER 2 zset:rank:sales zset:rank:rating WEIGHTS 1 20 WITHSCORES","reply":[["SKU-KMS-VAULT",576],["SKU-RAFT-DB",618],["SKU-TRACE-APM",694]]}

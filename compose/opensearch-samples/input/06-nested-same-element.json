@@ -1,0 +1,24 @@
+{
+  "size": 5,
+  "_source": ["order_id", "title", "category", "price"],
+  "query": {
+    "nested": {
+      "path": "reviews",
+      "query": {
+        "bool": {
+          "filter": [
+            { "range": { "reviews.rating": { "gte": 5 } } },
+            { "term": { "reviews.verified": true } }
+          ]
+        }
+      },
+      "inner_hits": {
+        "name": "matched_reviews",
+        "size": 2
+      }
+    }
+  },
+  "sort": [
+    { "order_id": "asc" }
+  ]
+}

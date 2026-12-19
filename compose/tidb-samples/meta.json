@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "id": "tidb-samples",
+  "title": "TiDB 8.5 分布式 SQL 查询与 EXPLAIN ANALYZE 示例",
+  "description": "覆盖 <=> 空值安全与分布式游标深分页、NULLS LAST 排序模拟、递归时间轴空桶补零与 Coprocessor 聚合下推、窗口替代 LATERAL 取每客户 Top-N、防环递归 CTE、品类营收占比窗口分析、JSON 多值索引 MEMBER OF 以及分布式悲观事务幂等 Upsert 的实测结果与 EXPLAIN ANALYZE (actRows / cop[tikv]) 执行计划。",
+  "runtime": "tidb",
+  "outputFormat": "json",
+  "engineUrl": "https://github.com/xy2401/hello-docker/tree/main/compose/tidb-samples",
+  "compose": "compose.yaml",
+  "importScript": "scripts/seed.sh",
+  "runScript": "scripts/run.sh",
+  "summary": "output/summary.json",
+  "defaultExampleId": "01-null-safe-keyset",
+  "files": [
+    {
+      "id": "01-null-safe-keyset",
+      "title": "空值安全比较 <=> 与分布式复合索引游标深分页",
+      "category": "筛选与分页",
+      "operation": "SELECT · Keyset",
+      "namespace": "shop_lab.orders",
+      "input": "input/01-null-safe-keyset.sql",
+      "output": "output/01-null-safe-keyset.sql.json",
+      "notes": [
+        "避免大偏移量 OFFSET 造成多 Region 扇出拉取再丢弃；使用 (created_at, id) < (?, ?) 游标直接将 Limit 与范围扫描下推至 cop[tikv]。"
+      ]
+    },
+    {
+      "id": "02-nulls-last-ordering",
+      "title": "布尔前缀表达式模拟升序 NULLS LAST",
+      "category": "筛选与分页",
+      "operation": "ORDER BY (col IS NULL)",
+      "namespace": "shop_lab.orders",
+      "input": "input/02-nulls-last-ordering.sql",
+      "output": "output/02-nulls-last-ordering.sql.json",
+      "notes": [
+        "TiDB 兼容 MySQL 的空值排序规则（ASC 默认 NULL 置顶）；通过 ORDER BY (shipped_at IS NULL) ASC, shipped_at ASC 将未发货订单稳定置底。"
+      ]
+    },
+    {
+      "id": "03-conditional-agg-gapfill",
+      "title": "递归 CTE 15 分钟时间轴空桶补零与条件聚合下推",
+      "category": "聚合与分桶",
+      "operation": "WITH RECURSIVE · CASE",
+      "namespace": "shop_lab.api_logs",
+      "input": "input/03-conditional-agg-gapfill.sql",
+      "output": "output/03-conditional-agg-gapfill.sql.json",
+      "notes": [
+        "结合递归时间轴与 SUM(CASE WHEN ...) 对 00:45 空白区间补 0，并在 EXPLAIN ANALYZE 中核验 estRows 与 actRows 及 cop[tikv] 聚合下推。"
+      ]
+    },
+    {
+      "id": "04-window-topn-orders",
+      "title": "窗口函数替代 LATERAL 取每位 VIP 客户前 2 笔高额订单",
+      "category": "关联与窗口",
+      "operation": "LEFT JOIN · ROW_NUMBER()",
+      "namespace": "shop_lab.customers ⋈ orders",
+      "input": "input/04-window-topn-orders.sql",
+      "output": "output/04-window-topn-orders.sql.json",
+      "notes": [
+        "TiDB 不支持 LATERAL 派生表；先通过窗口函数按 customer_id 分组编号再与 VIP 客户左连接，同样可保留无订单的 Customer-004。"
+      ]
+    },
+    {
+      "id": "05-recursive-cte-hierarchy",
+      "title": "递归 CTE 锚点扩宽与 LOCATE 有向图防环遍历",
+      "category": "关联与窗口",
+      "operation": "WITH RECURSIVE",
+      "namespace": "shop_lab.category_edges",
+      "input": "input/05-recursive-cte-hierarchy.sql",
+      "output": "output/05-recursive-cte-hierarchy.sql.json",
+      "notes": [
+        "通过 CAST('/1/' AS CHAR(256)) 固定路径列宽，并用 LOCATE 阻断 4 -> 2 环边防止达到 cte_max_recursion_depth 报错。"
+      ]
+    },
+    {
+      "id": "06-window-moving-frame",
+      "title": "窗口分组 Top-N 与同组营收占比单趟计算",
+      "category": "关联与窗口",
+      "operation": "ROW_NUMBER · SUM OVER",
+      "namespace": "shop_lab.product_sales",
+      "input": "input/06-window-moving-frame.sql",
+      "output": "output/06-window-moving-frame.sql.json",
+      "notes": [
+        "在同一层窗口扫描中同时计算品类内排名与占该品类总营收百分比。"
+      ]
+    },
+    {
+      "id": "07-json-multivalued-index",
+      "title": "JSON 多值数组索引与 MEMBER OF 精准过滤",
+      "category": "JSON 与检索",
+      "operation": "Multi-Valued Index · MEMBER OF",
+      "namespace": "shop_lab.orders",
+      "input": "input/07-json-multivalued-index.sql",
+      "output": "output/07-json-multivalued-index.sql.json",
+      "notes": [
+        "利用 TiDB 多值索引 CAST(tags->'$' AS CHAR(32) ARRAY) 配合 'flash_sale' MEMBER OF (tags) 加速 JSON 标签检索。"
+      ]
+    },
+    {
+      "id": "08-upsert-pessimistic-txn",
+      "title": "悲观事务幂等 ON DUPLICATE KEY UPDATE 配额累加",
+      "category": "幂等写入",
+      "operation": "ON DUPLICATE KEY · VALUES()",
+      "namespace": "shop_lab.api_quotas（事务回滚隔离）",
+      "mode": "rollback-dml",
+      "input": "input/08-upsert-pessimistic-txn.sql",
+      "output": "output/08-upsert-pessimistic-txn.sql.json",
+      "notes": [
+        "注意与 MySQL 8.4 的分叉：TiDB 8.5 暂未引入 INSERT ... AS new 行别名，仍使用标准 VALUES(col) 引用待写入值；采集脚本在回滚事务中捕获合并后状态与 EXPLAIN ANALYZE 计划。"
+      ]
+    }
+  ]
+}

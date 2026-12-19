@@ -1,0 +1,12 @@
+[
+  {
+    "step": 1,
+    "command": "SET lock:webhook:WH-2026-09 worker-a NX EX 900",
+    "reply": "OK"
+  },
+  {
+    "step": 2,
+    "command": "SET lock:webhook:WH-2026-09 worker-b NX EX 900 GET",
+    "reply": "worker-a"
+  }
+]

@@ -1,0 +1,3 @@
+# Valkey 9.0 Hash 字段级独立过期：仅对短期凭证字段设 1800s TTL，再用 HTTL 核验三态返回值
+HEXPIRE session:vip:CUST-01 1800 NX FIELDS 2 otp_token temp_ticket
+HTTL session:vip:CUST-01 FIELDS 3 tier otp_token nonexistent_field

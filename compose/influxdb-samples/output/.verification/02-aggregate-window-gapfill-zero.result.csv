@@ -1,0 +1,17 @@
+#group,false,false,false,false,true
+#datatype,string,long,dateTime:RFC3339,long,string
+#default,_result,,,,
+,result,table,_time,_value,host
+,,0,2026-10-01T00:00:00Z,120,edge-gw-01
+,,0,2026-10-01T00:15:00Z,160,edge-gw-01
+,,0,2026-10-01T00:30:00Z,185,edge-gw-01
+,,0,2026-10-01T00:45:00Z,0,edge-gw-01
+,,0,2026-10-01T01:00:00Z,150,edge-gw-01
+,,0,2026-10-01T01:15:00Z,0,edge-gw-01
+,,0,2026-10-01T00:00:00Z,140,edge-gw-01
+,,0,2026-10-01T00:15:00Z,0,edge-gw-01
+,,0,2026-10-01T00:30:00Z,0,edge-gw-01
+,,0,2026-10-01T00:45:00Z,0,edge-gw-01
+,,0,2026-10-01T01:00:00Z,0,edge-gw-01
+,,0,2026-10-01T01:15:00Z,130,edge-gw-01
+
