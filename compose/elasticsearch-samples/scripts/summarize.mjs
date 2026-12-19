@@ -115,6 +115,8 @@ function summarizeProfile(profResp) {
 
 const meta = JSON.parse(fs.readFileSync(path.join(root, 'meta.json'), 'utf8'));
 const runMeta = JSON.parse(fs.readFileSync(path.join(verDir, 'run-meta.json'), 'utf8'));
+const { number: esVer, lucene_version: luceneVer } = runMeta.rootInfo.version;
+if (!esVer || !luceneVer) throw new Error('采集记录缺少搜索引擎或 Lucene 版本');
 
 const cases = meta.files.map(item => {
   const baseName = path.basename(item.input);
@@ -157,9 +159,6 @@ const cases = meta.files.map(item => {
 });
 
 fs.unlinkSync(path.join(verDir, 'run-meta.json'));
-
-const esVer = runMeta.rootInfo?.version?.number || '9.1.3';
-const luceneVer = runMeta.rootInfo?.version?.lucene_version || '10';
 
 const summary = {
   schemaVersion: 1,

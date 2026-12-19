@@ -135,10 +135,11 @@ test('changed output and changed sources invalidate evidence', async t => {
   fs.appendFileSync(path.join(state.root, '.env.versions'), '# changed\n')
   assert.throws(() => checkEvidence(state.root, state.manifest, state.output, { allowFixture: true }), /stale/)
 })
-test('renders one metadata block and keeps stderr separate', async t => {
+test('renders the evidence page directly from the separate output streams', async t => {
   const state = await runFixture(t, 'container-basics')
   const rendered = renderEvidence(state.root, state.manifest, state.output, { allowFixture: true })
-  assert.equal((rendered.snapshots['session.out.txt'].match(/^---$/gm) || []).length, 2)
+  assert.equal(fs.readFileSync(path.join(state.output, 'page.md'), 'utf8'), rendered.page)
+  assert.deepEqual(fs.readdirSync(state.output).sort(), ['page.md', 'result.json', 'stderr.txt', 'stdout.txt', 'steps.json'])
   assert.match(rendered.page, /### stdout[\s\S]*### stderr/)
   assert.throws(() => renderEvidence(state.root, state.manifest, state.output), /Fixture/)
 })
@@ -214,12 +215,12 @@ test('external build stages and custom frontends are rejected', t => {
   }
 })
 
-test('publication retains legacy snapshots and writes one immutable run directory', async t => {
+test('publication preserves historical evidence and writes one immutable run directory', async t => {
   const state = await runFixture(t, 'container-basics')
   replaceResult(state, result => { result.execution = 'github-actions' })
-  const legacy = path.join(state.root, 'evidence/container-basics/runs/older')
-  fs.mkdirSync(legacy, { recursive: true })
-  fs.writeFileSync(path.join(legacy, 'stdout.txt'), 'existing historical evidence')
+  const previous = path.join(state.root, 'evidence/container-basics/runs/older')
+  fs.mkdirSync(previous, { recursive: true })
+  fs.writeFileSync(path.join(previous, 'stdout.txt'), 'existing historical evidence')
   const calls = []
   const git = args => {
     calls.push(args)
@@ -230,8 +231,9 @@ test('publication retains legacy snapshots and writes one immutable run director
   }
   const result = publishEvidence(state.root, [{ manifest: state.manifest.manifestPath, evidence: '.artifacts/container-basics' }], { context, git })
   assert.equal(result.committed, true)
-  assert.equal(fs.readFileSync(path.join(legacy, 'stdout.txt'), 'utf8'), 'existing historical evidence')
-  assert(fs.existsSync(path.join(state.root, `evidence/container-basics/runs/${context.runId}-${state.result.resourceId}/result.json`)))
+  assert.equal(fs.readFileSync(path.join(previous, 'stdout.txt'), 'utf8'), 'existing historical evidence')
+  const runDir = path.join(state.root, `evidence/container-basics/runs/${context.runId}-${state.result.resourceId}`)
+  assert.deepEqual(fs.readdirSync(runDir).sort(), ['result.json', 'stderr.txt', 'stdout.txt', 'steps.json'])
   assert.deepEqual(calls.find(args => args[0] === 'push'), ['push', 'origin', 'HEAD:refs/heads/main'])
   assert.throws(() => publishEvidence(state.root, [{ manifest: state.manifest.manifestPath, evidence: '.artifacts/container-basics' }], { context, git }), /already exists/)
 })

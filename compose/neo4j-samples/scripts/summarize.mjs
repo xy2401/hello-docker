@@ -21,6 +21,8 @@ function collectPlanStats(node, acc = { totalDbHits: 0, operators: [] }) {
 
 const meta = JSON.parse(fs.readFileSync(path.join(root, 'meta.json'), 'utf8'));
 const runMeta = JSON.parse(fs.readFileSync(path.join(verDir, 'run-meta.json'), 'utf8'));
+const version = runMeta.version;
+if (typeof version !== 'string' || !version.trim()) throw new Error('采集记录缺少有效的数据库版本');
 
 const cases = meta.files.map(item => {
   const baseName = path.basename(item.input);
@@ -74,7 +76,6 @@ const cases = meta.files.map(item => {
   };
 });
 
-const version = runMeta.version || '2025.08.0';
 const engineLabel = `Neo4j ${version} · Cypher 5 (Slotted Runtime)`;
 
 const summary = {

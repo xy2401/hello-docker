@@ -111,6 +111,8 @@ function parseAnnotatedFluxCsv(csvText) {
 
 const meta = JSON.parse(fs.readFileSync(path.join(root, 'meta.json'), 'utf8'));
 const runMeta = JSON.parse(fs.readFileSync(path.join(verDir, 'run-meta.json'), 'utf8'));
+const version = runMeta.version;
+if (typeof version !== 'string' || !/^v?\d+\.\d+\.\d+/.test(version)) throw new Error('采集记录缺少有效的数据库版本');
 
 const cases = meta.files.map(item => {
   const baseName = path.basename(item.input);
@@ -198,7 +200,6 @@ const cases = meta.files.map(item => {
   };
 });
 
-const version = runMeta.version || '2.7';
 const engineLabel = `InfluxDB ${version} · Flux TSM Engine`;
 
 const summary = {

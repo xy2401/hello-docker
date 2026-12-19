@@ -1,4 +1,4 @@
-# Mongo Compose、官方样例与 MFlix 业务验证
+# MongoDB Compose、官方样例与 MFlix 业务验证
 
 先用 Compose 启动 MongoDB，再在容器内运行挂载的 Bash 脚本，一次完成下载、导入和查询验证。下载文件写入共享的 `data/` 目录。只启动服务不会自动下载样例。
 

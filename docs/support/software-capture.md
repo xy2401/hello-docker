@@ -2,8 +2,6 @@
 
 当前方案使用 **Bash + Podman / Docker + Compose**：先构建可复用的独立镜像，再采集各层完整文件清单，最后用 Node.js 整理差分、命令目录和案例结果。本地在 WSL2 或原生 Linux 执行，手动 Actions 调用同一套脚本。每批是否完整、案例是否通过，以真实记录为准。
 
-旧 Python 采集器、Actions 专用入口和既有证据保留在[历史方案](./software-capture-legacy)，不用于解释当前分层采集流程。
-
 ## 独立镜像与项目归属
 
 公共镜像以锁定 digest 的 Ubuntu 26.04 为起点，目标平台为 `linux/amd64`。更新系统并安装公共扫描工具后形成基线；下游复用实际镜像 ID，直到明确需要更新基线。WSL 发行版与目标容器版本互相独立。
@@ -26,7 +24,7 @@ Ubuntu 26.04 更新后基线                   Hello Docker
 | Hello SQL | MongoDB 安装与版本、案例、原始批次和本站展示包 |
 | Hello MQ | Erlang / RabbitMQ 镜像与版本、案例、原始批次和本站展示包 |
 
-公共工具不接收 `--product java` 一类产品开关，也不维护产品版本表。产品通过明确工具路径或固定提交 checkout 调用公共脚本，不依赖相邻目录或 Docker 开发服务器。安装包版本、来源及 SHA-256 由产品配方维护；apt 依赖记录本次来源、版本和实际下载哈希，更新后重新构建属于新批次。
+产品通过明确工具路径或固定提交 checkout 调用公共脚本，不依赖相邻目录或 Docker 开发服务器。产品配方声明安装包版本、来源和 SHA-256。apt 依赖记录本次来源、版本和实际下载哈希，更新后重新构建属于新批次。
 
 ## 本地执行与单一挂载
 
@@ -38,15 +36,15 @@ export BASE_IMAGE=localhost/hello-capture/ubuntu:26.04
 bash support/capture/ubuntu/build.sh
 ```
 
-随后在产品项目构建子层。版本及入口见 [Java](https://github.com/xy2401/hello-lang/tree/main/support/capture/java)、[MongoDB](https://github.com/xy2401/hello-sql/tree/main/support/capture/mongodb)、[RabbitMQ](https://github.com/xy2401/hello-mq/tree/main/support/capture/rabbitmq) 源码目录。公共入口接收 recipe、新批次目录和已有镜像；两层产品省略中间阶段即可：
+随后在产品项目构建子层。版本及入口见 [Java](https://github.com/xy2401/hello-lang/tree/main/support/capture/java)、[MongoDB](https://github.com/xy2401/hello-sql/tree/main/support/capture/mongodb)、[RabbitMQ](https://github.com/xy2401/hello-mq/tree/main/support/capture/rabbitmq) 源码目录。以 Java 为例，公共入口按照配方中 `stages` 的顺序接收镜像。
 
 ```bash
 bash scripts/capture/run.sh \
   --recipe "$RECIPE_PATH" \
   --workspace "$NEW_CAPTURE_DIRECTORY" \
   --stage "ubuntu=$BASE_IMAGE_ID" \
-  --stage "manager=$MANAGER_IMAGE_ID" \
-  --stage "software=$SOFTWARE_IMAGE_ID"
+  --stage "sdkman=$SDKMAN_IMAGE_ID" \
+  --stage "jdk=$JDK_IMAGE_ID"
 ```
 
 每次要求全新目录，旧批次不覆盖。仅挂载一个读写目录 `workspace:/capture`：`scripts/` 保存本批脚本副本，`results/` 保存原始输出，`work/` 保存案例临时数据。建议采集目录放在 WSL 的 Linux 文件系统，源代码可继续保存在 Windows 工作区。扫描与案例使用不同的新容器；采集容器禁用外网，服务案例通过回环地址通信。
@@ -75,8 +73,8 @@ node scripts/capture/bundle.mjs archive "$CAPTURE_DIRECTORY" "$NEW_PRODUCT_ARCHI
 node scripts/capture/bundle.mjs import "$CAPTURE_DIRECTORY" "$LOCAL_SITE_BUNDLE_DIRECTORY"
 ```
 
-归档保留清单、脚本和执行证据，不复制 `work/` 内的数据库、cookie 或其他案例文件。展示包保存协议版本、采集 ID、工具和产品来源、工作区修改状态及内容哈希，导入前核验批次一致性。各站独立构建部署，页面只读本站数据；原始清单在对应批次实际发布后生成链接，未发布本地数据不伪造下载地址。
+归档保留清单、脚本和执行证据，不复制 `work/` 内的数据库、cookie 或其他案例文件。展示包保存采集协议版本 2、采集 ID、工具和产品来源、工作区修改状态及内容哈希。导入前核验批次一致性。各站独立构建部署，页面通过 `versions.json` 和 `import-lock.json` 读取本站 `runs/<采集 ID>/manifest.json` 指向的展示数据。
 
-`/docker-commands` 展示命令、最终文件清单和阶段差异，按目录分块加载，每页 50 项。`/docker-command-ops` 使用上下布局，上方命令和备注，下方实际输出，默认原始文本，结构化结果可切换表格或 JSON。历史 `docker-tooling` / `DockerTooling` 入口和原版本证据继续保留。
+各产品页的 `/products/<产品 ID>/docker-commands` 展示命令、最终文件清单和阶段差异，按目录分块加载，每页 50 项。`/products/<产品 ID>/docker-command-ops` 展示命令、备注和实际输出，结构化结果可切换表格或 JSON。
 
 手动 Actions 只采集、上传证据，不自动提交、推送或发布镜像。上传内容限定为归档和构建日志；失败时保留诊断，排除案例工作目录。升级、基线更新和失败重试均建立新批次；文件数和命令数以所选批次清单为准。

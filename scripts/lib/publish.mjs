@@ -35,7 +35,7 @@ export function publishEvidence(root, entries, { context, git } = {}) {
   if (typeof branch !== 'string' || !branch || /[\r\n\0]/.test(branch) || branch.startsWith('-')) throw new Error('Invalid publication branch')
   const remote = runGit(['ls-remote', '--exit-code', 'origin', `refs/heads/${branch}`]).split(/\s/)[0]
   if (remote !== sourceSha) throw new Error('Remote branch advanced; artifacts retained, rerun against the new source')
-  const files = ['result.json', 'stdout.txt', 'stderr.txt', 'steps.json', 'inventory.out.txt', 'session.out.txt', 'assert.out.txt']
+  const files = ['result.json', 'stdout.txt', 'stderr.txt', 'steps.json']
   for (const item of prepared) {
     const destination = within(root, item.manifest.output.evidenceDir)
     fs.mkdirSync(destination, { recursive: true })

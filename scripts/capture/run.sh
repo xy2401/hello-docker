@@ -20,9 +20,8 @@ recipe=$(realpath -- "$recipe")
 if [[ -e "$workspace" ]]; then echo 'Use a new workspace for each immutable capture.' >&2; exit 2; fi
 mkdir -p -- "$workspace"
 workspace=$(realpath -- "$workspace")
-mkdir -p "$workspace/scripts/common" "$workspace/scripts/software" "$workspace/scripts/product" "$workspace/results" "$workspace/work"
+mkdir -p "$workspace/scripts/common" "$workspace/scripts/product" "$workspace/results" "$workspace/work"
 cp "$here"/*.sh "$here"/*.mjs "$here"/*.yaml "$workspace/scripts/common/"
-cp "$here/../software/data.mjs" "$workspace/scripts/software/"
 processor=$workspace/scripts/common/bundle.mjs
 while IFS= read -r -d '' source; do cp -- "$source" "$workspace/scripts/product/"; done < <(find "$(dirname "$recipe")" -maxdepth 1 -type f \( -name '*.sh' -o -name '*.json' -o -name '*.mjs' -o -name '*Dockerfile*' -o -name '*.yaml' \) -print0)
 if [[ -d "$(dirname "$recipe")/source" ]]; then cp -R -- "$(dirname "$recipe")/source" "$workspace/scripts/product/source"; fi

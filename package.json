@@ -11,11 +11,10 @@
     "docs:build": "node scripts/build-catalog.mjs && vitepress build docs",
     "docs:preview": "vitepress preview docs --host 127.0.0.1 --port 24045 --strictPort",
     "docker:plan": "node bin/hello-docker.mjs plan --manifest scenarios/container-basics.json",
-    "software:plan": "node bin/software-capture.mjs plan",
-    "test:software": "node --test tests/software.test.mjs && python3 tests/software-inventory.test.py",
+    "test:capture": "node --test tests/capture-*.test.mjs",
     "check:manifests": "node scripts/check-project.mjs",
     "test": "node --test tests/*.test.mjs",
-    "check": "npm run check:manifests && npm test && python3 tests/software-inventory.test.py && npm run docs:build"
+    "check": "npm run check:manifests && npm test && npm run docs:build"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

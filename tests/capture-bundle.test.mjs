@@ -4,6 +4,21 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { differences, validateRecipe, validateImages, parseExit } from '../scripts/capture/bundle.mjs';
+import { commandsFromFiles, transitionIndex } from '../scripts/capture/data.mjs';
+
+const stages = [{ id: 'ubuntu', label: 'Ubuntu' }, { id: 'sdkman', label: 'SDKMAN' }];
+
+test('transition labels and chunk lists follow the captured stages', () => {
+  const index = transitionIndex([...stages, { id: 'jdk', label: 'Java' }]);
+  const first = { transition: 'ubuntu-to-sdkman' }, second = { transition: 'sdkman-to-jdk' };
+  index.add('a', [first, first, second]);
+  index.add('b', [second]);
+  assert.deepEqual(index.values(), [
+    { id: first.transition, label: 'Ubuntu → SDKMAN', chunks: ['a'], count: 2 },
+    { id: second.transition, label: 'SDKMAN → Java', chunks: ['a', 'b'], count: 2 },
+  ]);
+  assert.throws(() => index.add('c', [{ transition: 'jdk-to-unknown' }]), /Unknown transition/);
+});
 
 test('empty or malformed exit evidence is never a successful exit', () => {
   for (const value of ['', '\n', ' ', '-1', '256', '0\ntruncated', '00']) assert.equal(parseExit(value), null);
@@ -21,8 +36,9 @@ test('stable filesystem diff distinguishes permissions, content, deletion and li
 });
 
 test('generic recipe accepts unrelated software and rejects ambiguous ownership and duplicate step ids', () => {
-  const recipe = { product: { id: 'other-tool', version: '1.0' }, productRoots: ['/opt/other'], commandRoots: ['/opt/other/bin'], examples: Array.from({ length: 5 }, (_, i) => ({ id: `case-${i}`, steps: [{ id: 'version', argv: ['other', '--version'], assertions: [{ stream: 'exitCode', op: 'equals', value: 0 }] }] })) };
+  const recipe = { stages, product: { id: 'other-tool', version: '1.0' }, productRoots: ['/opt/other'], commandRoots: ['/opt/other/bin'], examples: Array.from({ length: 5 }, (_, i) => ({ id: `case-${i}`, steps: [{ id: 'version', argv: ['other', '--version'], assertions: [{ stream: 'exitCode', op: 'equals', value: 0 }] }] })) };
   assert.equal(validateRecipe(recipe), recipe);
+  assert.throws(() => validateRecipe({ ...recipe, stages: [stages[0], { id: 'jdk' }] }), /stages/);
   assert.throws(() => validateRecipe({ ...recipe, productRoots: ['/'] }), /specific/);
   const invalid = structuredClone(recipe); invalid.examples[0].steps.push(invalid.examples[0].steps[0]);
   assert.throws(() => validateRecipe(invalid), /step/);
@@ -32,6 +48,7 @@ test('captured image chain must use compatible architecture and actual parent la
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'capture-chain-'));
   try {
     fs.mkdirSync(path.join(root, 'results'));
+    fs.writeFileSync(path.join(root, 'recipe.json'), JSON.stringify({ stages }));
     fs.writeFileSync(path.join(root, 'results/stages.txt'), 'ubuntu\nsdkman\n');
     const image = { Id: 'a'.repeat(64), Architecture: 'amd64', Os: 'linux', RootFS: { Layers: ['base'] } };
     const write = (name, value) => fs.writeFileSync(path.join(root, `results/image-${name}.json`), JSON.stringify([value]));
@@ -39,9 +56,20 @@ test('captured image chain must use compatible architecture and actual parent la
     assert.equal(validateImages(root).length, 2);
     write('sdkman', { ...image, Id: 'b'.repeat(64), RootFS: { Layers: ['different', 'manager'] } });
     assert.throws(() => validateImages(root), /parent/);
+    fs.writeFileSync(path.join(root, 'results/stages.txt'), 'sdkman\nubuntu\n');
+    assert.throws(() => validateImages(root), /recipe order/);
   } finally {
     assert.equal(path.dirname(root), os.tmpdir());
     assert.ok(path.basename(root).startsWith('capture-chain-'));
     fs.rmSync(root, { recursive: true, force: true });
   }
+});
+
+test('only executable product files and resolved links to them are commands', () => {
+  const recipe = { commandRoots: ['/opt/tool/bin'], commandNotes: {} };
+  const binary = { path: '/opt/tool/bin/real', type: 'file', origin: 'product', mode: 0o100755 };
+  const link = { type: 'symlink', origin: 'product', path: '/opt/tool/bin/link', resolvedPath: binary.path };
+  const loop = { ...link, path: '/opt/tool/bin/loop', resolvedPath: null, linkState: 'cycle' };
+  assert.deepEqual(commandsFromFiles([binary, link, loop], recipe).map(item => item.name), ['real', 'link']);
+  assert.deepEqual(commandsFromFiles([{ ...binary, origin: 'system' }, link], recipe), []);
 });

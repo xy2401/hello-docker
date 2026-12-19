@@ -1,6 +1,6 @@
 # 分层镜像文件采集
 
-公共工具只接收已有镜像与配方，不维护软件名称或版本分支。产品项目负责安装、版本锁和案例；Docker 项目负责 Ubuntu 基线、Bash 全量扫描、JSON 整理与展示包核验。旧 `bin/software-capture.mjs` 和历史 Actions 证据保留，不用旧入口执行本地新方案。
+公共工具接收已有镜像与产品配方。产品项目负责安装、版本锁、案例和原始批次。Docker 项目负责 Ubuntu 基线、Bash 全量扫描、JSON 整理与展示包核验。
 
 ## 本地环境
 
@@ -18,19 +18,19 @@ SDKMAN/JDK 的 Dockerfile 位于 Lang；MongoDB 位于 SQL；Erlang/RabbitMQ 位
 
 ## 采集入口
 
-产品完成镜像构建后，传入安装链中的实际镜像 ID。以下环境变量均由调用方设置：
+产品完成镜像构建后，按配方中 `stages` 的顺序和 ID 传入对应镜像。每个阶段需要唯一的 `id` 和展示名称 `label`。以下示例使用 Java 配方，环境变量由调用方设置。
 
 ```bash
 bash scripts/capture/run.sh \
   --recipe "$RECIPE_PATH" \
   --workspace "$NEW_CAPTURE_DIRECTORY" \
   --stage "ubuntu=$BASE_IMAGE_ID" \
-  --stage "manager=$MANAGER_IMAGE_ID" \
-  --stage "software=$SOFTWARE_IMAGE_ID" \
+  --stage "sdkman=$SDKMAN_IMAGE_ID" \
+  --stage "jdk=$JDK_IMAGE_ID" \
   --site "$LOCAL_SITE_BUNDLE_DIRECTORY"
 ```
 
-两层软件可以省略 manager。调用前验证 linux/amd64 及父层链，解析 tag 后全程使用 image ID。每次使用全新的 workspace；旧批次不可覆盖。
+MongoDB 的阶段为 `ubuntu → mongodb`，RabbitMQ 的阶段为 `ubuntu → erlang → rabbitmq`。采集前验证 linux/amd64 及父层链，解析 tag 后全程使用 image ID。每次使用全新的 workspace，旧批次不可覆盖。
 
 只有一个读写绑定挂载：`workspace:/capture`。其中 `scripts/` 是本批脚本副本，`results/` 保存原始记录，`work/` 存案例临时文件。建议 workspace 放在 WSL 的 Linux 文件系统，源代码仍可位于 Windows 工作区。采集容器禁用外网；服务案例在单独的新容器里运行并使用回环连接。
 
@@ -48,14 +48,14 @@ node scripts/capture/bundle.mjs archive "$CAPTURE_DIRECTORY" "$NEW_PRODUCT_ARCHI
 node scripts/capture/bundle.mjs import "$CAPTURE_DIRECTORY" "$LOCAL_SITE_BUNDLE_DIRECTORY"
 ```
 
-archive 只复制清单、元数据、脚本与执行证据，不复制 `work/` 内的数据库或其他案例文件。展示包保留协议版本、采集 ID、工具提交、产品提交、工作区修改标记、实际源文件哈希和每个分块哈希。导入先核验所有文件，再切换导入锁；`versions.json` 指向各批不可变 manifest。页面读取本站数据，每目录按 500 项分块、每页 50 项；原始 JSONL 属于产品项目的归档。未发布的本地批次不伪造远程下载链接。
+archive 只复制清单、元数据、脚本与执行证据，不复制 `work/` 内的数据库或其他案例文件。展示包保留协议版本 2、采集 ID、工具提交、产品提交、工作区修改标记、实际源文件哈希和每个分块哈希。导入先核验所有文件，再更新 `versions.json` 并切换 `import-lock.json`。两个文件的当前批次必须一致，清单位于 `runs/<采集 ID>/manifest.json`。页面读取本站数据，每目录按 500 项分块、每页 50 项。原始 JSONL 属于产品项目的归档。
 
 手动 Actions 可调用相同脚本，只上传产物。工具不自动提交、推送或发布镜像。新基线更新会产生新 image ID 与新批次；旧证据不会被改写。
 
 ## 聚焦验证
 
 ```bash
-node --test tests/capture-bundle.test.mjs tests/capture-scan.test.mjs
+npm run test:capture
 ```
 
 Linux 扫描器测试覆盖隐藏/非可执行/空文件、非 UTF-8 名称、链接、特殊权限、稀疏文件、ACL/xattr 解析、元数据变化和实际权限拒绝。完整网站构建不是采集入口的前置步骤。

@@ -3,13 +3,14 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { randomBytes } from 'node:crypto';
-import { makeSiteBundle, commandsFromFiles, sha256, stableJson, inside, safeRelative } from '../software/data.mjs';
+import { isDeepStrictEqual } from 'node:util';
+import { makeSiteBundle, commandsFromFiles, transitionIndex, sha256, stableJson, inside, safeRelative } from './data.mjs';
 import { normalizeSnapshot } from './normalize.mjs';
 
 const read = file => JSON.parse(fs.readFileSync(file, 'utf8'));
 const write = (file, data) => { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, stableJson(data)); };
 const quote = value => "'" + String(value).replaceAll("'", "'\\''") + "'";
-const text = (file, fallback = '') => fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : fallback;
+const text = file => fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
 const safeId = value => typeof value === 'string' && /^[a-z][a-z0-9-]*$/.test(value);
 function filesIn(root) {
   return fs.readdirSync(root, { withFileTypes: true }).flatMap(item => item.isDirectory() ? filesIn(path.join(root, item.name)) : item.isFile() ? [path.join(root, item.name)] : []);
@@ -38,7 +39,8 @@ function sourceAt(directory) {
   } catch { return { commit: null, dirty: true }; }
 }
 export function validateRecipe(recipe) {
-  if (!safeId(recipe.product?.id) || !recipe.product.version || !Array.isArray(recipe.examples) || recipe.examples.length !== 5) throw new Error('Recipe needs a product/version and five example groups');
+  if (!safeId(recipe.product?.id) || typeof recipe.product.version !== 'string' || !recipe.product.version.trim() || !Array.isArray(recipe.examples) || recipe.examples.length !== 5) throw new Error('Recipe needs a product/version and five example groups');
+  if (!Array.isArray(recipe.stages) || recipe.stages.length < 2 || recipe.stages.some(stage => !safeId(stage.id) || stage.id.includes('-to-') || typeof stage.label !== 'string' || !stage.label.trim()) || new Set(recipe.stages.map(stage => stage.id)).size !== recipe.stages.length) throw new Error('Declare distinct image stages with labels');
   if (!recipe.productRoots?.length || !recipe.commandRoots?.length || [...recipe.productRoots, ...recipe.commandRoots].some(root => !root.startsWith('/') || root === '/' || root.split('/').includes('..'))) throw new Error('Declare specific installed product roots and command roots');
   const groups = new Set();
   for (const group of recipe.examples) {
@@ -87,8 +89,9 @@ export function parseExit(value) {
 }
 export function validateImages(workspace) {
   const names = text(path.join(workspace, 'results/stages.txt')).trim().split('\n');
+  const recipe = read(path.join(workspace, 'recipe.json'));
+  if (!isDeepStrictEqual(names, recipe.stages.map(stage => stage.id))) throw new Error('Image stages must match the recipe order');
   const stages = names.map(id => ({ id, image: read(path.join(workspace, `results/image-${id}.json`))[0] }));
-  if (stages.length < 2 || new Set(names).size !== names.length) throw new Error('Expected distinct image stages');
   for (let index = 0; index < stages.length; index++) {
     const current = stages[index].image, parent = stages[index - 1]?.image;
     if (current.Architecture !== 'amd64' || current.Os !== 'linux' || !/^(sha256:)?[a-f0-9]{64}$/.test(current.Id)) throw new Error('Expected linux/amd64 image identity');
@@ -116,11 +119,13 @@ function collectExamples(workspace, recipe, captureId) {
       const exitCode = parseExit(text(path.join(directory, 'exit')));
       const required = ['stdout', 'stderr', 'argv.nul', 'stdin', 'cwd'];
       const expectedArgv = Buffer.from(step.argv.join('\0') + '\0');
+      const expectedCwd = step.cwd ?? '/capture/work';
+      const cwd = text(path.join(directory, 'cwd')).trim();
       const ran = exitCode !== null && required.every(name => fs.existsSync(path.join(directory, name)))
         && fs.readFileSync(path.join(directory, 'argv.nul')).equals(expectedArgv)
         && fs.readFileSync(path.join(directory, 'stdin')).equals(Buffer.from(step.stdin ?? ''))
-        && text(path.join(directory, 'cwd')).trim() === (step.cwd ?? '/capture/work');
-      const value = { ...step, cwd: text(path.join(directory, 'cwd'), '/capture/work').trim(), stdin: step.stdin ?? null, stdout: ran ? text(path.join(directory, 'stdout')) : null, stderr: ran ? text(path.join(directory, 'stderr')) : null, exitCode, status: ran ? 'passed' : 'not-run' };
+        && cwd === expectedCwd;
+      const value = { ...step, cwd: cwd || expectedCwd, stdin: step.stdin ?? null, stdout: ran ? text(path.join(directory, 'stdout')) : null, stderr: ran ? text(path.join(directory, 'stderr')) : null, exitCode, status: ran ? 'passed' : 'not-run' };
       value.assertions = step.assertions.map(assertion => ({ ...assertion, passed: ran && (assertion.op === 'equals' ? value[assertion.stream] === assertion.value : assertion.op === 'includes' ? String(value[assertion.stream]).includes(String(assertion.value)) : new RegExp(assertion.value).test(String(value[assertion.stream]))) }));
       if (ran && value.assertions.some(assertion => !assertion.passed)) value.status = 'failed';
       if (ran && step.format === 'json') { try { value.result = JSON.parse(value.stdout); } catch { value.status = 'failed'; value.parseError = 'Declared JSON output is invalid'; } }
@@ -159,7 +164,7 @@ export function finish(workspace) {
     return { ...file, origin: owned ? 'product' : base.entries.has(file.path) && !baseChanges.has(file.path) ? 'system' : previous.entries.has(file.path) && !finalChanges.has(file.path) ? 'dependency' : 'unconfirmed', introducedAt: stages[first]?.id ?? stages.at(-1).id, ownership: owned ? { method: 'declared-install-root', root: productRoot, imageId: stages.at(-1).image.Id, recipeSha256: state.recipeSha256, note: '安装目录归属；缓存、系统工具及包装脚本不计为产品命令。' } : null };
   });
   const commands = commandsFromFiles(records, recipe), examples = collectExamples(workspace, recipe, state.id);
-  state.stages = stages.map((stage, index) => ({ id: stage.id, label: recipe.stages?.find(item => item.id === stage.id)?.label ?? stage.id, imageId: stage.image.Id, parentImageId: stages[index - 1]?.image.Id ?? null }));
+  state.stages = stages.map((stage, index) => ({ id: stage.id, label: recipe.stages[index].label, imageId: stage.image.Id, parentImageId: stages[index - 1]?.image.Id ?? null }));
   state.snapshots = Object.fromEntries(stages.map((stage, index) => [stage.id, snapshots[index].summary]));
   state.engine = read(path.join(workspace, 'results/engine.json'));
   state.base = { ...(recipe.base ?? {}), image: stages[0].image.Id };
@@ -174,35 +179,32 @@ export function finish(workspace) {
   }
   write(path.join(workspace, 'run.json'), state);
   const site = path.join(workspace, 'site');
-  const manifest = makeSiteBundle(site, recipe, state, records, changes, commands, examples);
-  const diffIndex = read(path.join(site, manifest.diffIndex));
-  diffIndex.transitions = [...new Set(changes.map(item => item.transition))].map(id => {
-    const [before, after] = id.split('-to-');
-    return { id, label: `${state.stages.find(item => item.id === before)?.label ?? before} → ${state.stages.find(item => item.id === after)?.label ?? after}`, count: changes.filter(item => item.transition === id).length, chunks: diffIndex.chunks.filter(name => read(path.join(site, name)).changes.some(item => item.transition === id)) };
-  });
-  write(path.join(site, manifest.diffIndex), diffIndex);
-  const diffBytes = fs.readFileSync(path.join(site, manifest.diffIndex));
-  manifest.artifacts[manifest.diffIndex] = { sha256: sha256(diffBytes), sizeBytes: diffBytes.length };
-  write(path.join(site, 'manifest.json'), manifest);
+  makeSiteBundle(site, recipe, state, records, changes, commands, examples);
   console.log(JSON.stringify({ captureId: state.id, status: state.status, files: records.length, commands: commands.length, changes: changes.length, snapshots: state.snapshots, errors: state.errors }));
   return state;
 }
 export function verify(workspace) {
   const state = read(path.join(workspace, 'run.json')), site = path.join(workspace, 'site'), manifest = read(path.join(site, 'manifest.json'));
-  if (state.protocolVersion !== 2 || !['local-wsl', 'local-linux', 'github-actions'].includes(state.execution) || JSON.stringify(state) !== JSON.stringify(manifest.capture)) throw new Error('Mixed or unsupported capture provenance');
+  if (manifest.schemaVersion !== 1 || state.protocolVersion !== 2 || !/^capture-[a-z0-9-]+$/.test(state.id) || !['passed', 'partial', 'failed'].includes(state.status) || !['local-wsl', 'local-linux', 'github-actions'].includes(state.execution) || !isDeepStrictEqual(state, manifest.capture)) throw new Error('Mixed or unsupported capture provenance');
   for (const [root, artifacts] of [[workspace, state.artifacts], [site, manifest.artifacts]]) {
     const resolve = artifactResolver(root);
     if (!artifacts || !Object.keys(artifacts).length) throw new Error('Missing artifact hashes');
     for (const [name, expected] of Object.entries(artifacts)) {
+      if (root === site && !name.startsWith(`runs/${state.id}/`)) throw new Error('Mixed capture artifact path');
       const bytes = fs.readFileSync(resolve(name));
       if (sha256(bytes) !== expected.sha256 || bytes.length !== expected.sizeBytes) throw new Error(`Artifact mismatch: ${name}`);
       if (root === site) { const value = JSON.parse(bytes); if (value.schemaVersion !== 1 || value.captureId !== state.id || (value.product && JSON.stringify(value.product) !== JSON.stringify(manifest.product))) throw new Error('Mixed batch or product'); }
     }
   }
   if (sha256(fs.readFileSync(path.join(workspace, 'recipe.json'))) !== state.recipeSha256) throw new Error('Recipe hash mismatch');
+  const recipe = validateRecipe(read(path.join(workspace, 'recipe.json')));
+  if (!isDeepStrictEqual(recipe.product, manifest.product)) throw new Error('Product mismatch');
+  if (!Array.isArray(state.stages) || state.stages.length !== recipe.stages.length || state.stages.some(({ id, label }, i) => id !== recipe.stages[i].id || label !== recipe.stages[i].label)) throw new Error('Capture stages do not match recipe');
   for (const name of [manifest.catalog, manifest.examples, manifest.fileIndex, manifest.diffIndex]) if (!manifest.artifacts[name]) throw new Error('Missing bundle entrypoint');
   const load = name => { if (!manifest.artifacts[name]) throw new Error('Unhashed chunk reference'); return read(inside(site, name)); };
   const fileIndex = load(manifest.fileIndex), diffIndex = load(manifest.diffIndex), paths = new Set();
+  const examples = load(manifest.examples);
+  if (!isDeepStrictEqual(examples, read(path.join(workspace, 'examples.json'))) || examples.examples.some(group => group.steps.some(step => typeof step.cwd !== 'string' || !step.cwd.startsWith('/')))) throw new Error('Invalid example evidence or working directory');
   let count = 0, changes = 0;
   for (const directory of fileIndex.directories) {
     let directoryCount = 0;
@@ -217,45 +219,42 @@ export function verify(workspace) {
     if (directoryCount !== directory.count) throw new Error('Directory count mismatch');
     count += directoryCount;
   }
-  for (const name of diffIndex.chunks) changes += load(name).changes.length;
+  const transitions = transitionIndex(state.stages);
+  for (const name of diffIndex.chunks) {
+    const chunk = load(name);
+    changes += chunk.changes.length;
+    transitions.add(name, chunk.changes);
+  }
+  if (!isDeepStrictEqual(diffIndex.transitions, transitions.values())) throw new Error('Invalid transition index');
   if (count !== fileIndex.total || changes !== diffIndex.total) throw new Error('Index count mismatch');
-  if (state.status === 'passed' && (state.errors.length || Object.values(state.snapshots).some(snapshot => !snapshot.complete) || read(path.join(workspace, 'examples.json')).examples.some(group => group.status !== 'passed'))) throw new Error('Invalid passed status');
+  if (state.status === 'passed' && (state.errors.length || Object.values(state.snapshots).some(snapshot => !snapshot.complete) || examples.examples.some(group => group.status !== 'passed'))) throw new Error('Invalid passed status');
   return { state, manifest };
 }
+function readVersionIndex(destination) {
+  const index = read(path.join(destination, 'versions.json'));
+  const lock = read(path.join(destination, 'import-lock.json'));
+  if (index.schemaVersion !== 1 || !Array.isArray(index.versions) || !index.versions.length || lock.schemaVersion !== 1 || lock.protocolVersion !== 2) throw new Error('Invalid version index or import lock');
+  const seen = new Set(), captures = new Set();
+  for (const item of index.versions) {
+    if (typeof item.version !== 'string' || !item.version.trim() || seen.has(item.version) || captures.has(item.captureId) ||
+      !safeId(item.product) || item.product !== lock.product || !['passed', 'partial', 'failed'].includes(item.status) ||
+      !/^capture-[a-z0-9-]+$/.test(item.captureId) || item.manifestFile !== `runs/${item.captureId}/manifest.json` ||
+      !/^[a-f0-9]{64}$/.test(item.manifestSha256)) throw new Error('Invalid or duplicate version entry');
+    seen.add(item.version);
+    captures.add(item.captureId);
+  }
+  const current = index.versions.find(item => item.captureId === lock.captureId);
+  if (!current || Object.entries(current).some(([key, value]) => lock[key] !== value)) throw new Error('Import lock does not match current version');
+  return index;
+}
 export function pruneRuns(destination) {
-  const versionsFile = path.join(destination, 'versions.json');
-  const activeIds = new Set();
-  if (fs.existsSync(versionsFile)) {
-    const versions = read(versionsFile);
-    const seenVersions = new Set();
-    const deduplicated = [];
-    for (const item of versions.versions ?? []) {
-      if (!item || typeof item.version !== 'string' || seenVersions.has(item.version)) continue;
-      seenVersions.add(item.version);
-      deduplicated.push(item);
-      if (typeof item.captureId === 'string') activeIds.add(item.captureId);
-    }
-    if (deduplicated.length !== (versions.versions ?? []).length) {
-      versions.versions = deduplicated;
-      write(versionsFile, versions);
-    }
-  }
-  const lockFile = path.join(destination, 'import-lock.json');
-  if (fs.existsSync(lockFile)) {
-    const lock = read(lockFile);
-    if (typeof lock?.captureId === 'string') activeIds.add(lock.captureId);
-  }
-  const rootManifestFile = path.join(destination, 'manifest.json');
-  if (fs.existsSync(rootManifestFile)) {
-    const rootManifest = read(rootManifestFile);
-    if (typeof rootManifest?.capture?.id === 'string') activeIds.add(rootManifest.capture.id);
-  }
+  const activeIds = new Set(readVersionIndex(destination).versions.map(item => item.captureId));
   const runsDir = path.join(destination, 'runs');
   const removed = [];
   if (activeIds.size > 0 && fs.existsSync(runsDir)) {
     for (const entry of fs.readdirSync(runsDir, { withFileTypes: true })) {
       if (!entry.isDirectory() || activeIds.has(entry.name)) continue;
-      if (!/^(?:capture|pending)-[a-z0-9-]+$/.test(entry.name)) continue;
+      if (!/^capture-[a-z0-9-]+$/.test(entry.name)) continue;
       fs.rmSync(inside(destination, `runs/${entry.name}`), { recursive: true, force: true });
       removed.push(entry.name);
     }
@@ -265,6 +264,11 @@ export function pruneRuns(destination) {
 }
 export function importBundle(workspace, destination) {
   const { state, manifest } = verify(workspace), source = path.join(workspace, 'site');
+  const versionsFile = path.join(destination, 'versions.json');
+  const runsDir = path.join(destination, 'runs');
+  const versions = fs.existsSync(versionsFile) || fs.existsSync(path.join(destination, 'import-lock.json')) || (fs.existsSync(runsDir) && fs.readdirSync(runsDir).length)
+    ? readVersionIndex(destination) : { schemaVersion: 1, versions: [] };
+  if (versions.versions.some(item => item.product !== manifest.product.id)) throw new Error('Cannot mix products in one version index');
   fs.mkdirSync(destination, { recursive: true });
   for (const name of Object.keys(manifest.artifacts)) {
     const bytes = fs.readFileSync(inside(source, name)), target = inside(destination, name);
@@ -276,14 +280,11 @@ export function importBundle(workspace, destination) {
   if (fs.existsSync(inside(destination, manifestFile)) && sha256(fs.readFileSync(inside(destination, manifestFile))) !== sha256(bytes)) throw new Error('Immutable manifest changed');
   fs.writeFileSync(inside(destination, manifestFile), bytes);
   // A version index points at immutable manifests; changing the latest lock is atomic.
-  const versionsFile = path.join(destination, 'versions.json');
-  const versions = fs.existsSync(versionsFile) ? read(versionsFile) : { schemaVersion: 1, versions: [] };
   const entry = { version: manifest.product.version, captureId: state.id, manifestFile, manifestSha256: sha256(bytes), product: manifest.product.id, status: state.status };
   versions.versions = [entry, ...versions.versions.filter(item => item.version !== entry.version)];
   write(versionsFile, versions);
-  write(path.join(destination, 'import-lock.json.next'), { schemaVersion: 1, ...entry, sourceRepository: state.sourceRepository, sourceSha: state.sourceSha, toolSha: state.toolSha, protocolVersion: 2, dataRevision: null });
+  write(path.join(destination, 'import-lock.json.next'), { schemaVersion: 1, ...entry, sourceRepository: state.sourceRepository, sourceSha: state.sourceSha, toolSha: state.toolSha, protocolVersion: state.protocolVersion });
   fs.renameSync(path.join(destination, 'import-lock.json.next'), path.join(destination, 'import-lock.json'));
-  fs.writeFileSync(path.join(destination, 'manifest.json'), bytes);
   const pruned = pruneRuns(destination);
   console.log(JSON.stringify({ imported: state.id, status: state.status, destination, pruned: pruned.removed }));
 }

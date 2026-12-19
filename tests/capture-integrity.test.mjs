@@ -6,7 +6,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { prepare, verify, pruneRuns } from '../scripts/capture/bundle.mjs';
-import { sha256 } from '../scripts/software/data.mjs';
+import { sha256 } from '../scripts/capture/data.mjs';
 
 const processor = fileURLToPath(new URL('../scripts/capture/bundle.mjs', import.meta.url));
 const read = file => JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -49,6 +49,7 @@ function fixture() {
   const recipe = {
     schemaVersion: 1, fixtureOnly: true,
     product: { id: 'fixture-only', name: 'Unit test fixture', version: 'synthetic' },
+    stages: [{ id: 'base', label: 'Base' }, { id: 'installed', label: 'Installed' }],
     productRoots: ['/opt/fixture'], commandRoots: ['/opt/fixture/bin'], commandNotes: {},
     examples: Array.from({ length: 5 }, (_, index) => ({
       id: `case-${index}`, title: `Synthetic case ${index}`, steps: [{
@@ -104,7 +105,13 @@ test('complete synthetic evidence verifies and generated execution scripts are s
     const state = finishFixture(item);
     assert.equal(state.status, 'passed');
     assert.equal(state.fixtureOnly, true);
-    assert.equal(verify(item.workspace).state.id, state.id);
+    const { manifest } = verify(item.workspace);
+    assert.equal(manifest.capture.id, state.id);
+    assert.equal(manifest.capture.protocolVersion, 2);
+    assert.deepEqual(manifest.capture.stages.map(stage => stage.label), ['Base', 'Installed']);
+    const index = read(path.join(item.workspace, 'site', manifest.diffIndex));
+    assert.deepEqual(index.transitions, [{ id: 'base-to-installed', label: 'Base → Installed', count: 1, chunks: index.chunks }]);
+    assert.equal(read(path.join(item.workspace, 'site', manifest.examples)).examples[0].steps[0].cwd, '/capture/work');
   } finally { item.clean(); }
 });
 
@@ -125,7 +132,7 @@ test('editing or removing locked source preserves a partial batch and returns ex
 });
 
 test('missing streams, missing exit and empty exit never pass example completion', () => {
-  for (const mutation of ['stdout', 'stderr', 'exit', 'empty-exit', 'failed-exit']) {
+  for (const mutation of ['stdout', 'stderr', 'cwd', 'exit', 'empty-exit', 'failed-exit']) {
     const item = fixture();
     try {
       if (mutation === 'empty-exit') write(path.join(item.step, 'exit'), '');
@@ -184,16 +191,31 @@ test('a foreign capture artifact is rejected even when its content hash is valid
   } finally { item.clean(); }
 });
 
+test('a missing transition label is rejected even if the chunk hash was updated', () => {
+  const item = fixture();
+  try {
+    finishFixture(item);
+    const manifestFile = path.join(item.workspace, 'site/manifest.json');
+    const manifest = read(manifestFile);
+    const file = path.join(item.workspace, 'site', manifest.diffIndex);
+    const index = read(file);
+    delete index.transitions[0].label;
+    writeJson(file, index);
+    const bytes = fs.readFileSync(file);
+    manifest.artifacts[manifest.diffIndex] = { sha256: sha256(bytes), sizeBytes: bytes.length };
+    writeJson(manifestFile, manifest);
+    assert.throws(() => verify(item.workspace), /transition index/);
+  } finally { item.clean(); }
+});
+
 test('modified site bytes fail hash verification and an existing immutable batch cannot be replaced', () => {
   const item = fixture();
   try {
     finishFixture(item);
     const manifest = read(path.join(item.workspace, 'site/manifest.json'));
     const destination = path.join(item.temporary, 'site');
-    // Model an already imported batch directly. The test is about refusing an
-    // overwrite, so it does not depend on platform-specific atomic rename.
-    fs.cpSync(path.join(item.workspace, 'site'), destination, { recursive: true });
-    writeJson(path.join(destination, 'import-lock.json'), { fixtureOnly: true, captureId: manifest.capture.id });
+    const initial = cli('import', item.workspace, destination);
+    assert.equal(initial.status, 0, initial.stderr);
     const lock = fs.readFileSync(path.join(destination, 'import-lock.json'));
     fs.appendFileSync(path.join(destination, manifest.catalog), '\n');
     const collision = cli('import', item.workspace, destination);
@@ -206,13 +228,12 @@ test('modified site bytes fail hash verification and an existing immutable batch
   } finally { item.clean(); }
 });
 
-test('importBundle and pruneRuns garbage-collect superseded runs and pending placeholders while keeping active versions', () => {
+test('import and prune use the version index and lock, preserving other versions and unrelated files', () => {
   const first = fixture(), second = fixture();
   try {
     const firstState = finishFixture(first);
     const destination = path.join(first.temporary, 'published');
-    fs.mkdirSync(path.join(destination, 'runs/pending-deadbeef01'), { recursive: true });
-    write(path.join(destination, 'runs/pending-deadbeef01/manifest.json'), '{}');
+    write(path.join(destination, 'runs/notes/summary.txt'), 'Unrelated file');
     fs.mkdirSync(path.join(destination, 'runs/capture-20260101000000000-keepother'), { recursive: true });
     writeJson(path.join(destination, 'versions.json'), {
       schemaVersion: 1,
@@ -220,8 +241,15 @@ test('importBundle and pruneRuns garbage-collect superseded runs and pending pla
         { version: 'older-lts', captureId: 'capture-20260101000000000-keepother', manifestFile: 'runs/capture-20260101000000000-keepother/manifest.json', manifestSha256: '0'.repeat(64), product: 'fixture-only', status: 'passed' },
       ],
     });
-    assert.equal(cli('import', first.workspace, destination).status, 0);
-    assert.equal(fs.existsSync(path.join(destination, 'runs/pending-deadbeef01')), false);
+    writeJson(path.join(destination, 'import-lock.json'), { schemaVersion: 1, protocolVersion: 2, ...read(path.join(destination, 'versions.json')).versions[0] });
+    const imported = cli('import', first.workspace, destination);
+    assert.equal(imported.status, 0, imported.stderr);
+    assert.equal(fs.existsSync(path.join(destination, 'manifest.json')), false);
+    assert.equal(fs.existsSync(path.join(destination, 'runs/notes/summary.txt')), true);
+    const lock = read(path.join(destination, 'import-lock.json'));
+    assert.equal(lock.captureId, firstState.id);
+    assert.equal(lock.protocolVersion, 2);
+    assert.equal(sha256(fs.readFileSync(path.join(destination, lock.manifestFile))), lock.manifestSha256);
     assert.equal(fs.existsSync(path.join(destination, `runs/${firstState.id}`)), true);
     assert.equal(fs.existsSync(path.join(destination, 'runs/capture-20260101000000000-keepother')), true);
 
@@ -232,14 +260,19 @@ test('importBundle and pruneRuns garbage-collect superseded runs and pending pla
     assert.equal(fs.existsSync(path.join(destination, `runs/${secondState.id}`)), true);
     assert.equal(fs.existsSync(path.join(destination, 'runs/capture-20260101000000000-keepother')), true);
 
-    // Also verify duplicate version entries in legacy versions.json are deduplicated and pruned.
+    // Ambiguous version indexes must not remove a potentially active capture.
     fs.mkdirSync(path.join(destination, 'runs/capture-20260101000000001-dupold'), { recursive: true });
     const versions = read(path.join(destination, 'versions.json'));
     versions.versions.push({ ...versions.versions[0], captureId: 'capture-20260101000000001-dupold', manifestFile: 'runs/capture-20260101000000001-dupold/manifest.json' });
     writeJson(path.join(destination, 'versions.json'), versions);
-    const pruned = pruneRuns(destination);
-    assert.deepEqual(pruned.removed, ['capture-20260101000000001-dupold']);
-    assert.equal(read(path.join(destination, 'versions.json')).versions.length, 2);
+    assert.throws(() => pruneRuns(destination), /duplicate version/);
+    assert.equal(fs.existsSync(path.join(destination, 'runs/capture-20260101000000001-dupold')), true);
+    assert.deepEqual(read(path.join(destination, 'versions.json')), versions);
+    versions.versions.pop();
+    writeJson(path.join(destination, 'versions.json'), versions);
+    writeJson(path.join(destination, 'import-lock.json'), lock);
+    assert.throws(() => pruneRuns(destination), /Import lock/);
+    assert.equal(fs.existsSync(path.join(destination, 'runs/capture-20260101000000001-dupold')), true);
   } finally {
     first.clean();
     second.clean();

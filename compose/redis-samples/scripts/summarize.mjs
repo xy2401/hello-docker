@@ -20,18 +20,10 @@ function formatRedisCaseRows(id, steps) {
     }));
   }
   if ((id === '02-zrange-byscore-cursor' || id === '05-zinter-weighted-topn') && Array.isArray(first)) {
-    const rows = [];
-    // redis-cli --json 对 WITHSCORES 返回二维对 [[member, score], ...] 或扁平序列，同时兼容两种表示
-    if (Array.isArray(first[0])) {
-      first.forEach((pair, idx) => {
-        rows.push({ rank: idx + 1, member: pair[0], score: Number(pair[1]) });
-      });
-    } else {
-      for (let i = 0; i < first.length; i += 2) {
-        rows.push({ rank: rows.length + 1, member: first[i], score: Number(first[i + 1]) });
-      }
-    }
-    return rows;
+    return first.map((pair, index) => {
+      if (!Array.isArray(pair) || pair.length !== 2) throw new Error(`${id} 需要 WITHSCORES 返回成员与分数对`);
+      return { rank: index + 1, member: pair[0], score: Number(pair[1]) };
+    });
   }
   if (id === '03-hash-15m-bucket-gapfill' && Array.isArray(first)) {
     const slots = ['00:00', '00:15', '00:30', '00:45', '01:00', '01:15'];
@@ -44,8 +36,7 @@ function formatRedisCaseRows(id, steps) {
   if (id === '06-json-path-array-filter' && Array.isArray(first)) {
     const docKeys = ['doc:order:ORD-0001', 'doc:order:ORD-0002', 'doc:order:ORD-0004'];
     return docKeys.map((dk, idx) => {
-      const rawJson = first[idx];
-      const parsed = typeof rawJson === 'string' ? JSON.parse(rawJson) : rawJson;
+      const parsed = JSON.parse(first[idx]);
       return {
         document_key: dk,
         matched_count: Array.isArray(parsed) ? parsed.length : 0,
@@ -62,6 +53,8 @@ function formatRedisCaseRows(id, steps) {
 
 const meta = JSON.parse(fs.readFileSync(path.join(root, 'meta.json'), 'utf8'));
 const runMeta = JSON.parse(fs.readFileSync(path.join(verDir, 'run-meta.json'), 'utf8'));
+const version = runMeta.version;
+if (typeof version !== 'string' || !version.trim()) throw new Error('采集记录缺少有效的数据库版本');
 
 const cases = meta.files.map(item => {
   const baseName = path.basename(item.input);
@@ -125,7 +118,6 @@ const cases = meta.files.map(item => {
   };
 });
 
-const version = runMeta.version || '8.2';
 const engineLabel = `Redis ${version} · Native Data Structures & JSON`;
 
 const summary = {

@@ -132,12 +132,12 @@ if [[ -d "$root/var/lib/dpkg/info" && ! -L "$root/var/lib/dpkg/info" ]]; then
   printf 'package-files\t%d\n' "$package_code" >> "$out/steps.tsv"
   run package-versions package-versions.tsv dpkg-query --admindir="$root/var/lib/dpkg" -W -f '${binary:Package}\t${Version}\t${Architecture}\t${db:Status-Status}\n'
 fi
-# These three locations contain installer provenance, not product payload.
+# The base image and product images store installer provenance here.
 # Preserve only their small ordinary metadata files, never follow links.
 : > "$out/install-metadata.nul"
 : > "$out/install-metadata.stderr"
 metadata_code=0
-for namespace in capture hello-capture software-capture; do
+for namespace in capture hello-capture; do
   metadata_root="$root/usr/local/share/$namespace"
   [[ -d "$metadata_root" && ! -L "$metadata_root" ]] || continue
   run "metadata-list-$namespace" "metadata-paths-$namespace.nul" find -P "$metadata_root" -type f -size -1048577c -print0

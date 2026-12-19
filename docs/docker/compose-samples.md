@@ -4,9 +4,9 @@
 
 每套实例都包含独立的 `compose.yaml`、`meta.json`、`input/` 纯语句、`scripts/run.sh` 调度脚本以及可追溯的 `output/summary.json` 实测结果与执行计划，支持 Docker 与 Podman 同源运行。
 
-## 统一运行方式
+## 以 PostgreSQL 为例
 
-进入任意 `compose/<name>-samples/` 目录即可在本地或 CI 容器环境中复现（将 `docker` 替换为 `podman` 同样适用）：
+从仓库根目录进入案例目录。各数据库的初始化与采集命令见对应目录中的 `README.md`。
 
 ```bash
 cd compose/postgres-samples
@@ -15,14 +15,15 @@ cd compose/postgres-samples
 docker compose up -d
 
 # 在容器内执行初始化、真实查询与执行计划采集
-bash scripts/run.sh
+docker exec hello-docker-postgres sh /workspace/scripts/seed.sh
+docker exec hello-docker-postgres sh /workspace/scripts/run.sh
 
 # 停止并清理容器（保留或按需移除数据卷）
 docker compose down
 ```
 
 ::: tip 与 Hello SQL 联动
-这 21 套容器实测产出的查询结果、毫秒/微秒耗时与执行计划（`EXPLAIN ANALYZE`、`DBMS_XPLAN`、`explain('executionStats')`、`PROFILE`、`SLOWLOG`、`TRACING` 等）均已同步至 `hello-sql` 站点的各数据库「示例数据操作」工作台（连同浏览器端 IndexedDB / OPFS 共 22 款）。
+这 21 套容器的查询结果、耗时与执行计划可在 Hello SQL 各数据库的「示例数据操作」中查看。IndexedDB 与 `*-WASM` 的浏览器实验由 Hello SQL 单独维护。
 :::
 
 ---

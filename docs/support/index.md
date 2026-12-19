@@ -11,7 +11,9 @@ Hello Docker 提供公共执行机制和证据协议，各项目继续拥有业�
 | 生成命令计划 | 保存原始日志和结构化结果 |
 | 使用替身进程测试工具 | 校验证据、构建文档并自动回写 |
 
-本地 CLI 不要求 Docker。`run` 与 `publish-evidence` 只允许在 Linux Actions 环境中调用。
+场景 CLI 的本地检查与计划生成不要求 Docker。`run` 与 `publish-evidence` 只允许在 Linux Actions 环境中调用。
+
+Java、MongoDB 和 RabbitMQ 的[分层采集](./software-capture)使用独立的产品配方，支持获授权的 Linux / WSL 环境与产品项目的手动 Actions。
 
 ## 公共接口
 

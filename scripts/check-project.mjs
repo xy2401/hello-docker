@@ -15,16 +15,16 @@ let links = 0
 const pages = walk(docs)
 for (const file of pages) {
   const content = fs.readFileSync(file, 'utf8')
-  const body = content.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '')
+  const body = content.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '').replace(/^```[^\n]*\n[\s\S]*?^```\s*$/gm, '')
   if (path.basename(file) !== 'index.md' || path.dirname(file) !== docs) {
     if ((body.match(/^# /gm) || []).length !== 1) throw new Error(`Expected one title: ${file}`)
   } else if (/^# /m.test(body)) throw new Error('Home body duplicates Hero heading')
-  for (const match of content.matchAll(/\]\(([^)]+)\)/g)) {
+  for (const match of body.matchAll(/\]\(([^)]+)\)/g)) {
     const url = match[1]
     if (/^(https?:|#)/.test(url)) continue
     const route = url.split(/[?#]/)[0]
     const target = route.startsWith('/') ? path.resolve(docs, '.' + route) : path.resolve(path.dirname(file), route)
-    if (![target, target + '.md', path.join(target, 'index.md')].some(fs.existsSync)) throw new Error(`Missing link ${url} in ${file}`)
+    if (![target, target + '.md', path.join(target, 'index.md')].some(candidate => fs.statSync(candidate, { throwIfNoEntry: false })?.isFile())) throw new Error(`Missing link ${url} in ${file}`)
     links++
   }
 }

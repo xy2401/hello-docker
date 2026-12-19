@@ -57,7 +57,7 @@ features:
 
 Hello Docker 把通用容器操作、镜像锁定和证据格式沉淀为公共工具。语言、数据库、消息队列的业务断言继续由各项目负责；Hello WASM 继续维护转换工具链与浏览器运行时资产。
 
-首批有三个 Docker 实验，以及 Shell Bash、Lang Python 两个公共工具试点。[项目接入路线](/support/projects)说明 SQL、MQ 和 WASM 的后续接入边界。
+场景工具覆盖本站三个 Docker 实验，以及 Bash 和 Python 两个试点。Java、MongoDB 和 RabbitMQ 通过[分层采集](/support/software-capture)生成命令目录与案例。[项目接入路线](/support/projects)说明各项目的运行入口和维护范围。
 
 ## 当前验证状态
 

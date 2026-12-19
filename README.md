@@ -25,7 +25,7 @@ npm run docs:build
 
 ## Compose 服务合集
 
-服务目录遵循 [案例目录约定](compose/README.md)，以 `meta.json` 统一声明输入、输出和运行入口。首个服务是 [Mongo Compose 与官方样例导入](compose/mongo-samples/README.md)。从 hello-docker 根目录执行：
+服务目录遵循 [案例目录约定](compose/README.md)，以 `meta.json` 统一声明输入、输出和运行入口。[Compose 实例目录](docs/docker/compose-samples.md)列出 21 套数据库示例。以 [MongoDB 官方样例导入](compose/mongo-samples/README.md)为例，从 hello-docker 根目录执行以下命令。
 
 ```bash
 cd compose/mongo-samples
@@ -63,18 +63,22 @@ node bin/hello-docker.mjs plan --manifest scenarios/compose-http.json --json
 - 调用工作流要求输入已发布的 **40 位 hello-docker 提交 SHA**，检出该版本后调用 action；不使用浮动 `main`。
 - 公开工具仓库可通过调用仓库的 `GITHUB_TOKEN` 读取。此模板显式检出工具源码；私有工具仓库需要具备该仓库读取权限的检出凭据，单独配置 action 共享访问不能代替 checkout 权限。不要把令牌写进源码。
 
-SQL、MQ、WASM 的后续接入路线在文档中说明。Podman 与 Kubernetes 有实验文件，首批不加入执行矩阵。
+[项目接入路线](docs/support/projects.md)说明各项目当前的运行入口与维护范围。Podman 与 Kubernetes 实验文件独立于场景执行矩阵。
 
 ## 软件命令与完整文件采集
 
-Java、MongoDB、RabbitMQ 新流程使用固定 Ubuntu 26.04 镜像，采集系统、依赖、目标软件三个阶段的全部文件元数据和普通文件 SHA-256，再核对发行包文件归属生成命令目录。命令执行案例分别保存 stdout、stderr、退出码及断言；历史结果不被替换为新环境结果。
+Hello Docker 提供 [Ubuntu 26.04 基线](support/capture/ubuntu/Dockerfile)和[分层采集脚本](scripts/capture/README.md)。各产品仓库维护自己的配方、版本锁、案例、原始批次和展示包。
 
-离线审阅：`node bin/software-capture.mjs plan --product java`（也支持 `mongodb`、`rabbitmq`）。针对性检查：`npm run test:software`。真实采集使用 `collect-software.yml` 手动 Actions，只上传元数据和展示包，不自动提交或推送。
+| 产品 | 采集入口 | 镜像顺序 |
+| --- | --- | --- |
+| Java | [hello-lang](https://github.com/xy2401/hello-lang/tree/main/support/capture/java) | Ubuntu → SDKMAN → JDK |
+| MongoDB | [hello-sql](https://github.com/xy2401/hello-sql/tree/main/support/capture/mongodb) | Ubuntu → MongoDB |
+| RabbitMQ | [hello-mq](https://github.com/xy2401/hello-mq/tree/main/support/capture/rabbitmq) | Ubuntu → Erlang → RabbitMQ |
 
-主数据与不可覆盖历史保存在本项目；三个独立站点只导入校验后的展示包。完整字段、数据协议、固定发行版本、归档与导入命令见[软件采集文档](docs/support/software-capture.md)。`software/*/preview/` 为明确待采集的配方预览，里面没有伪造输出或文件元数据。
+用 `npm run test:capture` 检查采集脚本与展示包处理。真实采集可在获授权的 Linux / WSL 环境或产品项目的手动 Actions 中执行。核验、归档与导入命令见[软件命令与完整文件采集](docs/support/software-capture.md)。
 
 ## 目录
 
-`docs/` 文档与复现助手；`compose/` 本地服务与配套脚本；`scenarios/` JSON 协议；`labs/` 实验源码；`scripts/lib/` 公共逻辑；`tests/` 替身进程测试；`evidence/` Actions 产物；`.github/workflows/` 手动工作流。
+`docs/` 包含手册和实验台，`compose/` 收录本地服务与配套脚本。`scenarios/` 定义场景清单，`labs/` 保存实验源码，`scripts/lib/` 提供公共逻辑，`tests/` 保存测试。`evidence/` 保存 Actions 证据，`.github/workflows/` 定义工作流。
 
 公共视觉模板的副本保存在 `docs/.vitepress/`，构建使用本仓库内的文件。运行时转换与 WASM 资产由独立的 [hello-wasm 仓库](https://github.com/xy2401/hello-wasm)维护。

@@ -10,6 +10,8 @@ const hash = file => crypto.createHash('sha256').update(fs.readFileSync(file)).d
 
 const meta = JSON.parse(fs.readFileSync(path.join(root, 'meta.json'), 'utf8'));
 const runMeta = JSON.parse(fs.readFileSync(path.join(verDir, 'run-meta.json'), 'utf8'));
+const version = runMeta.rootInfo.version;
+if (typeof version !== 'string' || !version.trim()) throw new Error('采集记录缺少有效的数据库版本');
 
 const cases = meta.files.map(item => {
   const baseName = path.basename(item.input);
@@ -33,7 +35,7 @@ const cases = meta.files.map(item => {
       max_amount: r.value?.max ?? 0,
     }));
     durationMs = Number(rawPlan.elapsed_ms ?? 1);
-    const vIdx = rawPlan.design_info?.view_index ?? {};
+    const vIdx = rawPlan.design_info.view_index;
     cleanPlan = {
       endpoint: rawPlan.endpoint,
       engine: rawPlan.engine,
@@ -41,20 +43,21 @@ const cases = meta.files.map(item => {
       elapsed_ms: durationMs,
       view_index: {
         language: vIdx.language,
-         signature: vIdx.signature,
-        disk_size: vIdx.sizes?.file ?? vIdx.disk_size ?? 0,
-        active_size: vIdx.sizes?.active ?? vIdx.data_size ?? 0,
+        signature: vIdx.signature,
+        disk_size: vIdx.sizes.file,
+        active_size: vIdx.sizes.active,
         update_seq: vIdx.update_seq,
       },
     };
     summaryText = `MapReduce B-Tree View (_stats) · 返回 ${projected.length} 个分组桶`;
     metrics = [
       { label: '返回分组数', value: projected.length, unit: 'groups' },
-      { label: '活跃视图体积', value: Number(vIdx.sizes?.active ?? 0), unit: 'B' },
+      { label: '活跃视图体积', value: vIdx.sizes.active, unit: 'B' },
       { label: '请求耗时', value: durationMs, unit: 'ms' },
     ];
   } else if (id === '08-mvcc-bulk-docs-upsert') {
-    projected = Array.isArray(rawResp) ? rawResp : [rawResp];
+    if (!Array.isArray(rawResp)) throw new Error('_bulk_docs 应返回逐文档结果数组');
+    projected = rawResp;
     durationMs = Number(rawPlan.elapsed_ms ?? 1);
     const conflicts = projected.filter(r => r.error === 'conflict').length;
     const applied = projected.filter(r => r.ok === true).length;
@@ -138,7 +141,6 @@ const cases = meta.files.map(item => {
   };
 });
 
-const version = runMeta.rootInfo?.version ?? '3.5';
 const engineLabel = `Apache CouchDB ${version} · Mango & MapReduce REST`;
 
 const summary = {

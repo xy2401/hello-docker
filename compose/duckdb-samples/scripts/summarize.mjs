@@ -10,6 +10,7 @@ const hash = file => crypto.createHash('sha256').update(fs.readFileSync(file)).d
 
 const meta = JSON.parse(fs.readFileSync(path.join(root, 'meta.json'), 'utf8'));
 const runMeta = JSON.parse(fs.readFileSync(path.join(verDir, 'run-meta.json'), 'utf8'));
+if (![runMeta.before, runMeta.after].every(rows => Array.isArray(rows) && rows.length === 1)) throw new Error('DuckDB 计数查询应返回单行 JSON 数组');
 
 const cases = meta.files.map(item => {
   const baseName = path.basename(item.input);
@@ -71,8 +72,8 @@ const summary = {
   database: {
     engine: `DuckDB ${runMeta.version} · duckdb CLI (SHA-256 verified)`,
     version: runMeta.version,
-    before: Array.isArray(runMeta.before) ? runMeta.before[0] : runMeta.before,
-    after: Array.isArray(runMeta.after) ? runMeta.after[0] : runMeta.after,
+    before: runMeta.before[0],
+    after: runMeta.after[0],
     sampleCountsUnchanged: true,
   },
   counts: { passed: cases.length, failed: 0, skipped: 0, 'not-run': 0 },

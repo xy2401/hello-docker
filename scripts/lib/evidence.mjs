@@ -88,14 +88,8 @@ const codeBlock = value => {
 
 export function renderEvidence(root, manifest, directory, options) {
   const result = checkEvidence(root, manifest, directory, options)
-  const metadata = `---\nstatus: verified\ncapturedAt: ${JSON.stringify(result.capturedAt)}\ndockerImage: ${JSON.stringify(Object.values(manifest.resolvedImages).join(', '))}\nexitCode: 0\nsourceSha: ${JSON.stringify(result.source.sha)}\ntoolSha: ${JSON.stringify(result.toolSha)}\nworkflowUrl: ${JSON.stringify(result.workflowUrl)}\n---\n`
   const stdout = fs.readFileSync(path.join(directory, 'stdout.txt'), 'utf8')
   const stderr = fs.readFileSync(path.join(directory, 'stderr.txt'), 'utf8')
-  const snapshots = {
-    'session.out.txt': metadata + `## stdout\n${stdout}\n## stderr\n${stderr}\n`,
-    'inventory.out.txt': metadata + JSON.stringify({ engine: result.engine, images: result.images, builtImage: result.builtImage }, null, 2) + '\n',
-    'assert.out.txt': metadata + result.assertions.map(item => `PASS ${item.id}`).join('\n') + '\nRESULT: all assertions passed\n',
-  }
   const page = `# ${escape(manifest.title)}：Actions 验证证据\n\n` +
     `此页面由通过校验的 GitHub Actions 结果生成。原有 Docker 采集结果保留在原目录，本页只表示本试点场景。\n\n` +
     `- 采集时间：${result.capturedAt}\n- 源码提交：\`${result.source.sha}\`\n- 公共工具提交：\`${result.toolSha}\`\n- 平台：\`${result.platform}\`\n- [工作流与完整日志](${result.workflowUrl})\n\n` +
@@ -103,7 +97,6 @@ export function renderEvidence(root, manifest, directory, options) {
     `## 执行结果\n\n退出码：0；场景耗时：${result.timeMs} ms。\n\n### stdout\n\n${codeBlock(stdout)}\n\n### stderr\n\n${codeBlock(stderr || '（空）')}\n\n` +
     `## 业务断言\n\n${result.assertions.map(item => `- 通过：\`${item.id}\``).join('\n')}\n\n` +
     `## 证据边界\n\n结果对应上述源码、镜像和工具版本。后续源码变化不会自动赋予旧结果新的有效性；需重新运行工作流。\n`
-  for (const [name, content] of Object.entries(snapshots)) fs.writeFileSync(path.join(directory, name), content)
   fs.writeFileSync(path.join(directory, 'page.md'), page)
-  return { result, page, snapshots }
+  return { result, page }
 }

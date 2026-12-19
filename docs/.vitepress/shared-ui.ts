@@ -1,6 +1,6 @@
 import type { DefaultTheme } from 'vitepress';
 
-// Keep this standalone template identical in all five independently built sites.
+// 同步源位于根仓库的 design/shared/shared-ui.ts，各站独立构建。
 export const sharedThemeLabels = {
   darkModeSwitchLabel: '外观',
   lightModeSwitchTitle: '切换到浅色模式',

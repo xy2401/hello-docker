@@ -70,7 +70,6 @@ html .VPDoc .vp-doc > div > :is(
   .docker-tooling-container,
   .lab-output,
   .topology-diagram,
-  .message-trace,
   .hw-card,
   .profile-hero
 ) {

@@ -6,11 +6,9 @@
 
 | 文件 | 用途 |
 | --- | --- |
-| `result.json` | 源码、工具、镜像、状态和断言 |
+| `result.json` | 源码、工具、引擎与镜像检查结果、状态和断言 |
 | `steps.json` | 每一步 argv、输出、退出码与超时 |
 | `stdout.txt` / `stderr.txt` | 实际业务执行输出 |
-| `inventory.out.txt` | 引擎与镜像检查快照 |
-| `assert.out.txt` | 通过的业务断言 |
 
 stdout 和 stderr 分别记录。stderr 有内容不一定代表失败，退出码为零也不一定满足业务预期。
 

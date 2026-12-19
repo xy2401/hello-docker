@@ -25,7 +25,7 @@
 
 ## 证据结构
 
-`result.json` 保存 source SHA、tool SHA、工作流 URL、时间、镜像、引擎、断言及源码/文件哈希。stdout、stderr 和步骤日志独立保存；兼容快照只有一组 frontmatter。
+`result.json` 保存 source SHA、tool SHA、工作流 URL、时间、镜像、引擎、断言及源码/文件哈希。标准输出、标准错误和步骤日志分别保存在 `stdout.txt`、`stderr.txt` 和 `steps.json`。
 
 每次成功回写同时保留 `runs/<runId>-<resourceId>/` 的独立快照；目录根部保存最近一次结果。下载 Artifact 后可在相同源码字节上校验，runner 的绝对路径会转换为项目相对路径比较。
 

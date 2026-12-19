@@ -1,5 +1,11 @@
 # Repository Guidelines
 
+## 改名、迁移和清理
+
+- 不保留向后兼容。更换路径、名称、参数、接口或数据格式时，直接采用新约定，在同一次变更中更新所有受影响的调用方、文档、导航、配置、脚本和测试。
+- 移除仅为旧版本保留的跳转页、旧锚点、别名、参数映射、双格式读写和回退分支。跨项目变更同步更新使用方，验证新入口和调用链，并检查是否仍有旧引用。
+- 清理兼容代码时保护用户数据和原始采集证据。
+
 ## Project Structure & Module Organization
 
 This project contains a Chinese VitePress handbook and shared Docker tooling. Pages live in `docs/`; theme components in `docs/.vitepress/theme/`; scenario manifests in `scenarios/`; experiment sources in `labs/`. Node ESM helpers live in `scripts/lib/`, the CLI in `bin/`, and focused tests in `tests/`. Actions evidence belongs in `evidence/`.
@@ -8,7 +14,7 @@ This project contains a Chinese VitePress handbook and shared Docker tooling. Pa
 
 Use Node.js 22.16+. Run `npm ci`, then `npm run docs:dev` for port 24045. `npm run docs:build` regenerates the portable scenario catalog and builds documentation. `npm run check:manifests` checks scenarios and local links. `npm test` runs Node's test runner with fixture processes, without Docker.
 
-Use `node bin/hello-docker.mjs plan --manifest scenarios/container-basics.json` for legacy offline plans. The legacy runner remains Actions-only. The layered collector in `scripts/capture/` also supports explicitly authorized local Linux/WSL rootless Podman execution; product recipes and results belong to their product repositories. Publication and remote Actions still require authorization.
+Use `node bin/hello-docker.mjs plan --manifest scenarios/container-basics.json` for offline scenario plans. The scenario runner remains Actions-only. The layered collector in `scripts/capture/` also supports explicitly authorized local Linux/WSL rootless Podman execution. Product recipes and results belong to their product repositories. Run `npm run test:capture` for focused collector checks. Publication and remote Actions still require authorization.
 
 ## Coding Style & Naming Conventions
 
