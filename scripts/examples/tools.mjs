@@ -62,18 +62,36 @@ export async function toolRecords(root, item, session, refs) {
 
 export async function collectTools(root, entries, args) {
   const { values } = parseArgs({ args, options: {
-    lang: { type: 'string' }, image: { type: 'string', multiple: true }, engine: { type: 'string' }, plan: { type: 'boolean' },
+    lang: { type: 'string', multiple: true }, image: { type: 'string', multiple: true }, engine: { type: 'string' }, plan: { type: 'boolean' },
   } })
-  const item = entries.find(entry => entry.id === values.lang)
-  assert(item, 'Select a single tool inventory with --lang: ' + entries.map(x => x.id).join(', '))
+  const ids = values.lang ?? []
+  assert(ids.length && new Set(ids).size === ids.length, 'Select unique inventories with --lang')
+  assert(!values.image || ids.length === 1, 'Use image overrides for one inventory at a time')
   const locks = parseEnv(fs.readFileSync(path.join(root, '.env.versions'), 'utf8'))
-  const refs = values.image ?? item.keys.map(key => locks[key])
+  const plans = ids.map(id => {
+    const item = entries.find(entry => entry.id === id)
+    assert(item, 'Unknown inventory: ' + id)
+    const refs = values.image ?? item.keys.map(key => locks[key])
+    return { item, refs }
+  })
   if (values.plan) {
-    console.log(JSON.stringify({ id: item.id, keys: item.keys, refs, examples: item.examples.map(([task]) => task.sourceFile) }, null, 2))
+    const output = plans.map(({ item, refs }) => ({
+      id: item.id, keys: item.keys, refs, examples: item.examples.map(([task]) => task.sourceFile),
+    }))
+    console.log(JSON.stringify(output.length === 1 ? output[0] : output, null, 2))
     return
   }
-  assert(refs.length === item.keys.length && refs.every(immutableImage),
-    'Supply each immutable --image in order: ' + item.keys.join(', '))
+  for (const { item, refs } of plans) {
+    assert(refs.length === item.keys.length && refs.every(immutableImage),
+      'Supply each immutable --image in order: ' + item.keys.join(', '))
+  }
   const session = await createSession(root, values.engine)
-  publish(await toolRecords(root, item, session, refs))
+  const output = new Map()
+  for (const { item, refs } of plans) {
+    console.log('Checking', item.id)
+    const files = await toolRecords(root, item, session, refs)
+    for (const [file, contents] of files) output.set(file, contents)
+  }
+  publish(output)
+  console.log('Published', output.size, 'files for', ids.join(', '))
 }
