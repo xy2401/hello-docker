@@ -57,6 +57,7 @@ node scripts/vectors/prepare.mjs
 
 ```sh
 # 在 Hello Lang 中
+npm run collect:examples -- --dataset movies.f32 --plan
 npm run collect:examples -- --engine podman --example demos/python/vectors/movies.py
 
 # 在 Hello SQL 中

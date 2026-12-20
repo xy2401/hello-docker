@@ -25,10 +25,14 @@ export async function stageFile(source, target, lock) {
   fs.chmodSync(target, 0o444)
 }
 
-export async function stageDataset(dir, inputs, mount) {
-  const lock = JSON.parse(inputs.find(file => file.mount === mount).text).dataset
+export async function stageDataset(dir, inputs, { name, mount }) {
+  const file = inputs.find(file => file.mount === mount)
+  assert(file, 'Missing dataset reference in the declared recipe inputs')
+  const lock = JSON.parse(file.text).dataset
+  assert.equal(lock.name, name, 'Selected dataset does not match the reference')
   assert.match(lock.name, /^[a-z0-9][a-z0-9_.-]+$/)
   const source = path.join(process.env.HELLO_DATASET_DIR || path.join(os.homedir(), '.cache/hello-docker/vectors'), lock.name)
+  assert(fs.existsSync(source), 'Missing ' + lock.name + '. Prepare the dataset before capture or set HELLO_DATASET_DIR.')
   const folder = path.join(dir, 'dataset')
   fs.mkdirSync(folder)
   await stageFile(source, path.join(folder, lock.name), lock)

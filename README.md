@@ -41,6 +41,8 @@ Compose 将当前服务目录共享到容器的 `/workspace`；`scripts/` 中的
 
 ## 离线工具
 
+[向量数据与检索验证](docs/support/vectors.md) 说明如何用现有 MongoDB 官方归档准备 `movies.f32`，核对四个查询的精确前五名，并将只读输入交给语言程序与数据库。原始归档与向量文件保留在本地缓存，仓库只保存小型参考和采集记录。
+
 ```powershell
 node bin/hello-docker.mjs check-manifest --manifest scenarios/container-basics.json
 node bin/hello-docker.mjs plan --manifest scenarios/container-basics.json --shell powershell

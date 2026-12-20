@@ -65,7 +65,7 @@ test('a verified dataset is read-only and the answer file stays outside the cont
   })
   const file = 'demos/java/reference.json'
   const mount = 'fixtures/reference.json'
-  const demo = { ...task, dataset: mount, extraFiles: [{ file, mount }] }
+  const demo = { ...task, dataset: { mount, name: 'sample.bin' }, extraFiles: [{ file, mount }] }
   const dataset = { name: 'sample.bin', bytes: 3, sha256: createHash('sha256').update('abc').digest('hex') }
   fs.writeFileSync(path.join(root, file), JSON.stringify({ dataset, answer: 42 }))
   const raw = path.join(root, dataset.name)
@@ -84,6 +84,8 @@ test('a verified dataset is read-only and the answer file stays outside the cont
     return ok('42\n')
   } })
   const run = () => buildBatch(root, [{ task: demo, ref }], worker)
+  const wrong = { ...demo, dataset: { mount, name: 'other.bin' } }
+  await assert.rejects(buildBatch(root, [{ task: wrong, ref }], worker), /does not match/)
   const record = [...(await run()).values()][0].record
   assert.equal(record.recipe.files[1].file, file)
   fs.writeFileSync(raw, 'xyz')
@@ -91,6 +93,16 @@ test('a verified dataset is read-only and the answer file stays outside the cont
   fs.writeFileSync(raw, 'ab')
   await assert.rejects(run, /pinned size/)
   assert.equal(invoked, 1)
+})
+
+test('dataset exercises require their input name or an explicit example path', () => {
+  const movie = { ...task, sourceFile: 'demos/java/vectors/Read.java', dataset: { name: 'movies.f32', mount: 'fixtures/ref.json' } }
+  const select = args => selectExamples([task, movie], args, { JDK: ref }).selected.map(x => x.task)
+  assert.deepEqual(select(['--lang', 'java']), [task])
+  assert.deepEqual(select(['--dataset', 'movies.f32']), [movie])
+  assert.deepEqual(select(['--example', movie.sourceFile]), [movie])
+  assert.throws(() => select(['--lang', 'java', '--dataset', 'unknown']), /No matching/)
+  assert.throws(() => select(['--dataset', 'movies.f32', '--example', task.sourceFile]), /No matching/)
 })
 
 test('selectors require a scoped request and an immutable image, with no implicit pulls', () => {

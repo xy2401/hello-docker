@@ -17,11 +17,13 @@ const string = { type: 'string' }
 
 export function selectExamples(tasks, args, locks) {
   const { values } = parseArgs({ args, options: {
-    lang: string, example: string, version: string, image: string, engine: string, plan: { type: 'boolean' },
+    lang: string, example: string, dataset: string, version: string, image: string, engine: string, plan: { type: 'boolean' },
   } })
-  if (!values.lang && !values.example) throw new Error('Select --lang or --example demos/... first')
+  if (!values.lang && !values.example && !values.dataset) throw new Error('Select --lang, --dataset or --example demos/... first')
   if (values.engine && !['podman', 'docker'].includes(values.engine)) throw new Error('Invalid engine')
   const matches = tasks.filter(task =>
+    // An ordinary language run must not acquire an implicit large input.
+    (values.dataset === undefined ? !task.dataset || values.example !== undefined : task.dataset?.name === values.dataset) &&
     (values.lang === undefined || task.language === values.lang) &&
     (values.example === undefined || task.sourceFile === values.example) &&
     (values.version === undefined || task.version === values.version))
@@ -113,7 +115,7 @@ export async function buildBatch(root, selected, session) {
         if (task.dataset) mounts.set(await stageDataset(dir, inputs, task.dataset), '/dataset')
         for (const input of inputs) {
           // The input lock also contains reference answers. Never mount it.
-          if (input.mount === task.dataset) continue
+          if (input.mount === task.dataset?.mount) continue
           const file = path.join(dir, input.mount)
           fs.mkdirSync(path.dirname(file), { recursive: true })
           fs.writeFileSync(file, input.text, { flag: 'wx' })
@@ -167,6 +169,7 @@ export async function collectExamples(root, tasks, args) {
   if (plan) {
     console.log(JSON.stringify(selected.map(({ task, ref }) => ({
       sourceFile: task.sourceFile, language: task.language, version: task.version, imageRef: ref,
+      ...(task.dataset ? { dataset: task.dataset.name } : {}),
       versionArgv: task.versionArgv, argv: task.argv, assertion: task.assertion,
     })), null, 2))
     return
