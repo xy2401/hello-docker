@@ -1,0 +1,70 @@
+{
+  "refs": {
+    "server": "docker.io/mongodb/mongodb-atlas-local@sha256:039cb7353010ee698873018c73e77e77525ef7b1f1fd65a168e157a8abcf3494"
+  },
+  "runtime": "db",
+  "services": {
+    "db": {
+      "image": "server",
+      "hostname": "atlas",
+      "environment": {
+        "MONGODB_INITDB_DATABASE": "sample_mflix",
+        "DO_NOT_TRACK": "1",
+        "MONGOSH_DISABLE_TELEMETRY": "1"
+      },
+      "limits": {
+        "cpus": 4,
+        "memoryMiB": 6144,
+        "pids": 2048
+      },
+      "health": [
+        "mongosh",
+        "--quiet",
+        "--norc",
+        "mongodb://127.0.0.1:27017/sample_mflix",
+        "--eval",
+        "if (!db.hello().isWritablePrimary || !db.hello().setName) quit(1)"
+      ],
+      "mounts": [
+        [
+          "src",
+          "/src",
+          "ro"
+        ],
+        [
+          "archive",
+          "/data-input/sampledata.archive",
+          "ro"
+        ]
+      ]
+    }
+  },
+  "versionArgv": [
+    "sh",
+    "-ec",
+    "mongorestore --version && exec mongosh --norc --quiet --eval 'print(\"MongoDB \" + db.version()); print(\"mongosh \" + version())'"
+  ],
+  "argv": [
+    "sh",
+    "-ec",
+    "mongorestore --quiet --stopOnError --nsInclude=sample_mflix.movies --nsInclude=sample_mflix.embedded_movies --archive=/data-input/sampledata.archive && exec mongosh --norc --quiet mongodb://127.0.0.1:27017/sample_mflix --file /src/check.js"
+  ],
+  "timeoutMs": 145000,
+  "archive": {
+    "url": "https://atlas-education.s3.amazonaws.com/sampledata.archive",
+    "etag": "68f309688f8790e3c8c2cc07557d4029-24",
+    "sha256": "0410504b739610564c603a96f53380cc6dc67f4a3aea5eaa81cab4978d851c2e",
+    "bytes": 398249219
+  },
+  "seed": {
+    "id": "573a139bf29313caabcf3d23",
+    "title": "The Matrix",
+    "year": 1999,
+    "sha256": "16efdda4dcfcb9060bb6950d37b63a830095c47ca456c40d0da7fa884227cefb"
+  },
+  "expected": {
+    "movies": 21349,
+    "embedded": 3483,
+    "vectors": 3403
+  }
+}

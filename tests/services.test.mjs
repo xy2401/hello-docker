@@ -1,6 +1,11 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
+import { createHash } from 'node:crypto'
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import { stageArchive } from '../scripts/examples/service-example.mjs'
 import { runArgs, ServiceGroup } from '../scripts/examples/services.mjs'
 
 const config = {
@@ -9,6 +14,22 @@ const config = {
   root: fileURLToPath(new URL('../', import.meta.url)), volumes: { db: {} }, services: { app: {} },
 }
 const service = { image: 'app', command: ['sh', '-c', 'echo ok'], mounts: [['package.json', '/sample/package.json', 'ro'], ['db', '/data', 'rw']] }
+
+test('external archives require matching bytes and a pinned digest before startup', async t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'test-service-input-'))
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }))
+  const file = path.join(dir, 'input')
+  const bytes = Buffer.from([0, 128, 1, 255, 0, 1, 2])
+  const lock = { bytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex') }
+  fs.writeFileSync(file, bytes)
+  await assert.rejects(stageArchive(undefined, dir, lock), /archive path/)
+  await assert.rejects(stageArchive(file, dir, { ...lock, bytes: 4 }), /pinned size/)
+  const invalid = fs.mkdtempSync(path.join(dir, 'invalid-'))
+  await assert.rejects(stageArchive(file, invalid, { ...lock, sha256: 'f'.repeat(64) }), /checksum mismatch/)
+  await stageArchive(file, dir, lock)
+  assert.deepEqual(fs.readFileSync(path.join(dir, 'archive')), bytes)
+  await assert.rejects(stageArchive(file, dir, lock), /EEXIST/)
+})
 
 test('service groups use private DNS, approved IDs and read-only inputs', () => {
   const args = runArgs('app', service, config)

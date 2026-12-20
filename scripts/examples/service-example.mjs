@@ -2,13 +2,35 @@
 // spec is a hashed example input alongside the exact program being executed.
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
+import { createHash } from 'node:crypto'
+import { pipeline } from 'node:stream/promises'
 import os from 'node:os'
 import path from 'node:path'
 import { setTimeout as delay } from 'node:timers/promises'
 import { withServices } from './services.mjs'
 import { sources, makeRecord, verifyRecord } from './record.mjs'
 
-export async function captureServiceExample(root, session, task) {
+// Large external inputs are never copied into the source tree. The hashed
+// instance spec pins both the size and the digest of the staged bytes.
+export async function stageArchive(file, dir, lock) {
+  assert(typeof file === 'string' && file.length, 'An existing archive path is required')
+  assert(Number.isSafeInteger(lock.bytes) && lock.bytes > 0, 'Invalid archive size')
+  assert.match(lock.sha256, /^[0-9a-f]{64}$/)
+  const stat = fs.lstatSync(file)
+  assert(stat.isFile() && stat.size === lock.bytes, 'Expected a regular archive of the pinned size')
+  const target = path.join(dir, 'archive')
+  const hash = createHash('sha256')
+  await pipeline(fs.createReadStream(file), async function* (chunks) {
+    for await (const chunk of chunks) {
+      hash.update(chunk)
+      yield chunk
+    }
+  }, fs.createWriteStream(target, { flags: 'wx', mode: 0o400 }))
+  assert.equal(hash.digest('hex'), lock.sha256, 'Archive checksum mismatch')
+  fs.chmodSync(target, 0o444)
+}
+
+export async function captureServiceExample(root, session, task, { archive } = {}) {
   const inputs = sources(root, task)
   const spec = JSON.parse(inputs.find(input => input.mount === 'src/instance.json').text)
   const { refs, services, runtime, client = runtime } = spec
@@ -17,6 +39,8 @@ export async function captureServiceExample(root, session, task) {
   const capturedAt = new Date().toISOString()
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'teaching-service-'))
   try {
+    if (spec.archive) await stageArchive(archive, dir, spec.archive)
+    else assert.equal(archive, undefined, 'The selected example does not declare an archive')
     for (const { mount, text } of inputs) {
       const file = path.join(dir, mount)
       fs.mkdirSync(path.dirname(file), { recursive: true })
