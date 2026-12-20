@@ -140,14 +140,34 @@ Node.js 驱动的 `listIndexes().toArray()` 转为 mongosh 的 `getIndexes()`；
 
 再次执行会更新同名结果；运行前清理本批次旧结果，失败或跳过的输入不生成成功结果文件。发生失败时停止后续项目、返回非零退出码，未执行项目列为 `not-run`。单项默认限时 120 秒，可通过 `MFLIX_CASE_TIMEOUT` 调整；同一个 `output/` 目录同时只允许一轮运行。
 
-### Atlas Local 的独立检索实验
+### Atlas Local 官方电影样本实测
+
+原批次通过 20 项。2026-12-20 在 WSL Rootless Podman 5.7.0 的一次性 Atlas Local 8.0.40 实例中复用两个原始表达式，补齐了 [15 全文检索](input/15-search-movies.js) 和 [16 向量检索](input/16-vector-search.js)，合计覆盖 22 项。原批次的 `output/summary.json` 保持原样。
+
+[官方样本归档](https://www.mongodb.com/docs/manual/sample-data/load-sample-data-local/)约 380 MiB。只导入 `sample_mflix.movies` 和 `sample_mflix.embedded_movies`。前者有 21,349 条记录，后者有 3,483 条，其中 3,403 条带有 [Voyage 预计算的 2048 维剧情向量](https://www.mongodb.com/docs/manual/sample-data/sample-mflix/)。
+
+- 全文检索使用原管道查找 `love` 和 `Christopher Nolan`，结果为 0 部。换用 `train` 和 `Edwin S. Porter`，相同管道命中 *The Great Train Robbery*。
+- 向量检索从 *The Matrix*（1999）的 `plot_embedding_voyage_3_large` 字段读取 Float32 向量。先核对 BSON 子类型、长度、有限值和向量字节摘要，再绑定到 `queryVector`。直接按已有电影寻找相似电影，无须调用外部模型 API。
+- 原 [ANN 查询](input/16-vector-search.js)返回 5 条记录，包含原片和两条同名的 *TRON: Legacy*。另一次精确查询先返回 24 条候选，剔除原片，按片名与年份分组，同分按文档 ID 排序。前五部为 *TRON*、*TRON: Legacy*、*Arrambam*、*Ra.One*、*Virtuosity*。
+- [独立复算](search/official/ranking.cjs)遍历全部 3,403 个向量，按[余弦评分规则](https://www.mongodb.com/docs/vector-search/indexes/vector-search-type/)计算 `(1 + cosine) / 2`。核对精确查询前五部电影的 ID 和顺序，两次查询返回的分数均需与复算值相差小于 `0.00001`。
+
+从 hello-docker 根目录复现。先在 WSL 中准备[指定镜像与归档](search/official/instance.json)，然后将现有归档的文件路径传给脚本。下方命令不会拉取镜像或联网下载。若官方归档发生变化，大小或 SHA-256 不符会在容器启动前中止。
+
+```bash
+node compose/mongo-samples/search/official/collect.mjs "$HOME/.cache/hello-docker/mongodb/sampledata.archive"
+node --test tests/mongo-official.test.mjs tests/services.test.mjs
+```
+
+请在干净工作区执行采集。脚本把归档副本只读挂载到临时容器，结束后清理该副本、实例和内部网络。[独立结果](search/official/check.js.example.json)保留镜像、程序、归档与输入向量的摘要，不保存原始归档和向量数组。原始样本与生成的测试文件应放在仓库之外。
+
+### 早期的三部电影子集检查
 
 2026-12-20 在 WSL 的 Rootless Podman 5.7.0 中启动了 MongoDB Atlas Local 8.0.40，使用 mongosh 2.14.4 和[锁定镜像](search/instance.json)。实验只读入[案例 17 的三部电影](output/17-vector-hydration.js.json)，独立记录在 [search/check.js.example.json](search/check.js.example.json)。原批次仍有 20 项通过、2 项跳过。
 
 1. 校验原查询与三条归档电影的 SHA-256，等待 `movieSearchIndex` 就绪，再核对已索引的影片数。
 2. 原样执行 [案例 15](input/15-search-movies.js)。三个样本中没有匹配 `love` 和 `Christopher Nolan` 的影片，结果为一个空分页，不能据此推断完整电影库的命中数。
 3. 将相同查询中的两个参数替换为 `train` 和 `Edwin S. Porter`，命中 *The Great Train Robbery*。这一步同时核对计数、标题和电影 ID。
-4. 在空的 `embedded_movies` 上建立 2048 维 `vector_index`，确认索引可查询。样本没有真实文档向量，也没有 Voyage 查询向量，案例 16 仍待采集。
+4. 在空的 `embedded_movies` 上建立 2048 维 `vector_index`，确认索引可查询。样本没有真实文档向量，也没有 Voyage 查询向量，该次只验证了索引就绪。案例 16 的正式结果见上方官方样本实测。
 
 在已准备镜像、工作区干净的 WSL 中，从 hello-docker 根目录执行以下命令。采集器为本轮创建一次性内部网络，禁止拉取和端口映射，只更新独立记录。
 
@@ -156,11 +176,11 @@ node compose/mongo-samples/search/collect.mjs
 node --test tests/mongo-search.test.mjs
 ```
 
-### 搜索与查询约束
+### 完整 Compose 调度器的查询约束
 
 `15` 需要 MongoDB Search 和 `sample_mflix.movies` 的 `movieSearchIndex`；通过容器执行时传入 `MFLIX_ENABLE_SEARCH=1` 才会执行。普通 `text_search_index` 支持 `$text`，不会替代 `$search` 所需的索引。
 
-`16` 需要 Vector Search、`embedded_movies` 数据及 `vector_index`，向量字段为 `plot_embedding_voyage_3_large`。输入本身只保留带 `queryVector` 参数的数据库表达式。调度器从 `MFLIX_QUERY_VECTOR_FILE` 指定的 JSON 中提供这个参数；文件须包含 `model: "voyage-3-large"`、查询文本 `query` 和 2048 个真实有限数值组成的 `embedding` 数组，且设置 `MFLIX_ENABLE_VECTOR_SEARCH=1`。建议真实向量文件放在 Git 忽略的 `data/` 中。脚本不会调用 Voyage API，也不会生成随机向量用于验收。
+`16` 需要 Vector Search、`embedded_movies` 数据及 `vector_index`，向量字段为 `plot_embedding_voyage_3_large`。输入本身只保留带 `queryVector` 参数的数据库表达式。上方的独立补测直接绑定样本向量。运行整套 Compose 调度器时，脚本从 `MFLIX_QUERY_VECTOR_FILE` 指定的 JSON 中提供这个参数；文件须包含 `model: "voyage-3-large"`、查询文本 `query` 和 2048 个真实有限数值组成的 `embedding` 数组，且设置 `MFLIX_ENABLE_VECTOR_SEARCH=1`。建议真实向量文件放在 Git 忽略的 `data/` 中。脚本不会调用 Voyage API，也不会生成随机向量用于验收。
 
 未启用额外搜索条件时，`15`、`16` 记录为 `skipped`，没有对应的结果文件。`MFLIX_MONGODB_URI` 可指定已有连接环境；默认连接容器内 localhost 并读取初始化账号环境变量，所有连接逻辑都在调度器中。
 

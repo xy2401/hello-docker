@@ -1,6 +1,6 @@
 # Compose 实测实例目录（21 款数据库）
 
-本仓库 `compose/` 目录已内置 **21 套**带 `@sha256` 镜像摘要锁定的数据库 Compose 实例（共 182 条真实查询与剖析案例，其中 180 条在容器内实测通过、2 条为 MongoDB 可选云端搜索跳过）。
+本仓库 `compose/` 目录提供 **21 套**按镜像摘要锁定的数据库 Compose 实例。182 条案例都有实测结果，其中原批次通过 180 条，MongoDB 的 2 条搜索案例在 Atlas Local 中补测通过。
 
 每套实例都包含独立的 `compose.yaml`、`meta.json`、`input/` 纯语句、`scripts/run.sh` 调度脚本以及可追溯的 `output/summary.json` 实测结果与执行计划，支持 Docker 与 Podman 同源运行。
 
@@ -83,8 +83,8 @@ docker compose down
 ## 文档、搜索与图数据库（5 套）
 
 - **MongoDB 8.0**（[compose/mongo-samples](https://github.com/xy2401/hello-docker/tree/main/compose/mongo-samples)）
-  - 锁定镜像：`mongo:8.0` · 实测 **20 / 22 通过**（Search 与 Vector Search 两项跳过，`2026-12-19`）
-  - WSL 补测在 Atlas Local 8.0.40 中索引了 3 部归档电影。案例 15 原查询没有命中，对照查询命中 1 部。案例 16 仅确认 2048 维索引就绪，缺少真实向量。详见[独立记录](https://github.com/xy2401/hello-docker/tree/main/compose/mongo-samples/search)。
+  - 锁定镜像：`mongo:8.0` · 合计 **22 / 22**（2026-12-19 原批次通过 20 项，2026-12-20 另补测 2 项）
+  - WSL 补测使用 Atlas Local 8.0.40 与 MongoDB 官方电影归档。案例 15 在 21,349 条电影记录上执行，案例 16 复用《黑客帝国》的 2048 维剧情向量。精确检索结果通过了 3,403 条向量的逐条余弦复核。见[采集脚本和结果](https://github.com/xy2401/hello-docker/tree/main/compose/mongo-samples/search/official)。
   - 覆盖：官方 MFlix 完整 CRUD、`$lookup`、`$unwind`、`$bucket`、`$text` 与 `explain('executionStats')`。
 - **Apache CouchDB 3.5**（[compose/couchdb-samples](https://github.com/xy2401/hello-docker/tree/main/compose/couchdb-samples)）
   - 锁定镜像：`couchdb:3.5` · 实测 **8 / 8 通过**（`2026-12-19`）

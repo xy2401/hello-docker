@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "compose/mongo-samples/search/official/check.js",
+    "language": "mongodb-search",
+    "version": "8.0.40",
+    "versionArgv": [
+      "sh",
+      "-ec",
+      "mongorestore --version && exec mongosh --norc --quiet --eval 'print(\"MongoDB \" + db.version()); print(\"mongosh \" + version())'"
+    ],
+    "argv": [
+      "sh",
+      "-ec",
+      "mongorestore --quiet --stopOnError --nsInclude=sample_mflix.movies --nsInclude=sample_mflix.embedded_movies --archive=/data-input/sampledata.archive && exec mongosh --norc --quiet mongodb://127.0.0.1:27017/sample_mflix --file /src/check.js"
+    ],
+    "files": [
+      {
+        "file": "compose/mongo-samples/search/official/check.js",
+        "mount": "src/check.js",
+        "sha256": "14be4459af825f47d58e77b4037382de860a3325f7e9941c064f14c245074c06"
+      },
+      {
+        "file": "compose/mongo-samples/search/official/instance.json",
+        "mount": "src/instance.json",
+        "sha256": "a7d387cf67ab8a3b5c5d108c888b711df026c0bb2cde62ed36a44ccb0fb60a91"
+      },
+      {
+        "file": "compose/mongo-samples/search/official/ranking.cjs",
+        "mount": "src/ranking.cjs",
+        "sha256": "e690e819b8f4c2ff0eed9ad56f82355c1b6aab799a9f21b8fc40ed58821b505c"
+      },
+      {
+        "file": "compose/mongo-samples/input/15-search-movies.js",
+        "mount": "src/15-search-movies.js",
+        "sha256": "35608697be73c5fc94898a02192204356772afe1d592599bc693f9d113798f7d"
+      },
+      {
+        "file": "compose/mongo-samples/input/16-vector-search.js",
+        "mount": "src/16-vector-search.js",
+        "sha256": "5b8b7348657d205a2519c42da1be58e78db56462576717599aa29cb1d952c4d6"
+      }
+    ],
+    "sourceSha256": "14be4459af825f47d58e77b4037382de860a3325f7e9941c064f14c245074c06"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-docker",
+    "sourceSha": "975d4839890687c70ad3fe17db44ed2c0edc4c6c",
+    "sourceDirty": false,
+    "toolSha": "975d4839890687c70ad3fe17db44ed2c0edc4c6c",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "docker.io/mongodb/mongodb-atlas-local@sha256:039cb7353010ee698873018c73e77e77525ef7b1f1fd65a168e157a8abcf3494",
+  "imageId": "sha256:0aa3285337eaf967879fee2a30305106a9251632f291a338fee7c655b71ac3e1",
+  "capturedAt": "2026-12-20T07:53:47.936Z",
+  "versionResult": {
+    "stdout": "mongorestore version: 100.20.1\ngit version: 99fd6bc7140e31e0287a9b4ef7e03194d834c7f0\nGo version: go1.27.3\n   os: linux\n   arch: amd64\n   compiler: gc\nMongoDB 8.0.40\nmongosh 2.14.4\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1439
+  },
+  "programResult": {
+    "stdout": "{\"counts\":{\"movies\":21349,\"embedded\":3483,\"vectors\":3403},\"search\":{\"index\":\"movieSearchIndex\",\"original\":{\"total\":0,\"movies\":[]},\"control\":{\"total\":1,\"movies\":[{\"id\":\"573a1390f29313caabcd42e8\",\"title\":\"The Great Train Robbery\",\"year\":1903}]}},\"vector\":{\"index\":\"vector_index\",\"field\":\"plot_embedding_voyage_3_large\",\"similarity\":\"cosine\",\"dimensions\":2048,\"seed\":{\"id\":\"573a139bf29313caabcf3d23\",\"title\":\"The Matrix\",\"year\":1999,\"sha256\":\"16efdda4dcfcb9060bb6950d37b63a830095c47ca456c40d0da7fa884227cefb\",\"encoding\":\"BSON subtype 9 / float32 LE\"},\"checked\":3403,\"original\":[{\"id\":\"573a139bf29313caabcf3d23\",\"title\":\"The Matrix\",\"year\":1999,\"cosineScore\":1,\"representative\":true,\"filmRank\":1,\"rank\":1,\"copies\":1,\"score\":1},{\"id\":\"573a1397f29313caabce87a9\",\"title\":\"TRON\",\"year\":1982,\"cosineScore\":0.9516463924773064,\"representative\":true,\"filmRank\":2,\"rank\":2,\"copies\":1,\"score\":0.9516463279724121},{\"id\":\"573a13bff29313caabd5e33f\",\"title\":\"TRON: Legacy\",\"year\":2010,\"cosineScore\":0.9256498319376898,\"representative\":true,\"filmRank\":3,\"rank\":3,\"copies\":2,\"score\":0.9256497621536255},{\"id\":\"573a13bff29313caabd5e3be\",\"title\":\"TRON: Legacy\",\"year\":2010,\"cosineScore\":0.9256498319376898,\"representative\":false,\"filmRank\":3,\"rank\":4,\"copies\":2,\"score\":0.9256497621536255},{\"id\":\"573a13dff29313caabdb77ab\",\"title\":\"Arrambam\",\"year\":2013,\"cosineScore\":0.9199926780187819,\"representative\":true,\"filmRank\":4,\"rank\":5,\"copies\":1,\"score\":0.9199926853179932}],\"recommendations\":[{\"id\":\"573a1397f29313caabce87a9\",\"title\":\"TRON\",\"year\":1982,\"cosineScore\":0.9516463924773064,\"representative\":true,\"filmRank\":2,\"rank\":2,\"copies\":1,\"score\":0.9516463279724121},{\"id\":\"573a13bff29313caabd5e33f\",\"title\":\"TRON: Legacy\",\"year\":2010,\"cosineScore\":0.9256498319376898,\"representative\":true,\"filmRank\":3,\"rank\":3,\"copies\":2,\"score\":0.9256498217582703},{\"id\":\"573a13dff29313caabdb77ab\",\"title\":\"Arrambam\",\"year\":2013,\"cosineScore\":0.9199926780187819,\"representative\":true,\"filmRank\":4,\"rank\":5,\"copies\":1,\"score\":0.9199926853179932},{\"id\":\"573a13caf29313caabd7cef3\",\"title\":\"Ra.One\",\"year\":2011,\"cosineScore\":0.9176184053540746,\"representative\":true,\"filmRank\":5,\"rank\":6,\"copies\":2,\"score\":0.9176183938980103},{\"id\":\"573a139af29313caabcef915\",\"title\":\"Virtuosity\",\"year\":1995,\"cosineScore\":0.9141566828904393,\"representative\":true,\"filmRank\":6,\"rank\":8,\"copies\":1,\"score\":0.9141566753387451}]}}\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 6497
+  },
+  "assertions": [
+    "runtime-version",
+    "official-mflix-search-and-2048d-nearest-neighbors"
+  ],
+  "outputSha256": "ff77c8720aed635a76f653fc8ea4a17a06d70640567d88fca873343b4b5aafbf",
+  "recordSha256": "9c881cda0659e2aabd4838d10af09ce9487e8d19faa009487ed66abe3be58861"
+}
