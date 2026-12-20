@@ -22,7 +22,7 @@ Dockerfile + 构建上下文 → 镜像
 node bin/hello-docker.mjs plan --manifest scenarios/container-basics.json --shell powershell
 ```
 
-实际执行入口在 [Actions 工作流](https://github.com/xy2401/hello-docker/actions/workflows/verify-docker.yml)。首次远程运行前，该场景保持[待验证状态](/evidence/container-basics)。
+可查看 [WSL Podman 历史实测记录](/evidence/container-basics)，或按需使用 [Actions 工作流](https://github.com/xy2401/hello-docker/actions/workflows/verify-docker.yml)重新验证。
 
 ## 边界与下一步
 

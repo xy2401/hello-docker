@@ -68,7 +68,7 @@ Podman 的 Compose 场景需要已有的 `podman-compose` 和可供 `python3` �
 
 三个项目的[手动场景工作流](docs/support/actions.md)都可用 `engine` 选择 Docker（默认）或 Podman。组合动作先检查引擎和所需的 Compose 能力，不安装缺失的容器工具。`pull` 默认关闭，缺少缓存镜像时该次采集会停止。仅在已获授权时勾选 `pull`，允许云端按清单摘要拉取镜像。
 
-镜像锁沿用已有 Shell/Lang 快照来源，不表示本项目已经执行验证。`docs/evidence/` 的待验证页面在首轮 Actions 成功后被真实结果替换。
+三个场景的[历史证据](docs/evidence/index.md)来自 WSL Podman 试点。新执行成功后可导入独立批次，复核记录保留在各场景的 `review.json` 中。
 
 ## 为其他项目提供支持
 
@@ -94,7 +94,7 @@ Hello Docker 提供 [Ubuntu 26.04 基线](support/capture/ubuntu/Dockerfile)和[
 
 ## 目录
 
-`docs/` 包含手册和实验台，`compose/` 收录本地服务与配套脚本。`scenarios/` 定义场景清单，`labs/` 保存实验源码，`scripts/lib/` 提供公共逻辑，`tests/` 保存测试。`evidence/` 保存 Actions 证据，`.github/workflows/` 定义工作流。
+`docs/` 包含手册和实验台，`compose/` 收录本地服务与配套脚本。`scenarios/` 定义场景清单，`labs/` 保存实验源码，`scripts/lib/` 提供公共逻辑，`tests/` 保存测试。`evidence/` 保存已核验的场景记录，`.github/workflows/` 定义工作流。
 
 实验台通过 `/playground/?scenario=<场景 ID>` 打开对应的复现计划。选项来自场景清单，手动切换后可复制地址分享。项目路径与命令内容留在本页。
 

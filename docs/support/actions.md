@@ -49,6 +49,6 @@ with:
 
 ## 当前状态与资料
 
-脚本和工作流先完成本地轻量验证。远程发布、首次运行与镜像下载范围需在实际执行前确认。当前证据页均保留待验证标记。
+现有的[三个场景记录](/evidence/)来自 WSL Podman 历史批次复核。云端新执行会单独记录工作流 URL。远程发布、执行与镜像下载范围需在实际操作前确认。
 
 参考 [composite action](https://docs.github.com/en/actions/tutorials/create-actions/create-a-composite-action)、[Artifact](https://docs.github.com/en/actions/tutorials/store-and-share-data)与[工作流触发规则](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow)。

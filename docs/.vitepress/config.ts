@@ -31,7 +31,7 @@ export default defineConfig({
       { text: '📦 更多', items: [
         { text: '生态地图', link: '/ecosystem/' },
         { text: '公共工具与接入', link: '/support/' },
-        { text: 'Actions 验证证据', link: '/evidence/' },
+        { text: '场景验证证据', link: '/evidence/' },
       ] },
     ],
     sidebar: {
@@ -98,8 +98,8 @@ export default defineConfig({
         ] },
       ],
       '/evidence/': [
-        { text: 'Actions 验证证据', items: [
-          { text: 'Actions 验证证据', link: '/evidence/' },
+        { text: '场景验证证据', items: [
+          { text: '场景验证证据', link: '/evidence/' },
           { text: '单容器基础', link: '/evidence/container-basics' },
           { text: '多阶段构建', link: '/evidence/image-build' },
           { text: 'Compose HTTP', link: '/evidence/compose-http' },

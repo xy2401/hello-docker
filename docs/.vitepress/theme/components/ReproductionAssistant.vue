@@ -21,7 +21,13 @@ const commandText = computed(() => {
   return [...scene.value.prepare, scene.value.execute, ...scene.value.cleanup].map(step => `# ${step.phase}\n${formatCommand(replace(step), shell.value)}`).join('\n\n')
 })
 const configText = computed(() => scene.value.configs.map(item => `# ${item.file}\n${item.text}`).join('\n\n'))
-const panelText = computed(() => activePanel.value === 'plan' ? commandText.value : activePanel.value === 'config' ? configText.value : JSON.stringify(evidence.value || { status: 'documented', capturedAt: null, workflowUrl: null, note: '尚未执行；下面的业务断言是预期条件。', assertions: scene.value.manifest.assertions }, null, 2))
+const panelText = computed(() => {
+  if (activePanel.value === 'plan') return commandText.value
+  if (activePanel.value === 'config') return configText.value
+  return JSON.stringify(hasEvidence(evidence.value) ? evidence.value : {
+    status: evidenceStatus.value, note: '以下为预期条件，尚无可核验的执行结果。', assertions: scene.value.manifest.assertions,
+  }, null, 2)
+})
 async function copyPanel() {
   const content = panelText.value
   try { await navigator.clipboard.writeText(content); if (content === panelText.value) feedback.value = '已复制' }

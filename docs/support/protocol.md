@@ -25,7 +25,7 @@
 
 ## 证据结构
 
-`result.json` 保存 source SHA、tool SHA、工作流 URL、时间、镜像、引擎、断言及源码/文件哈希。标准输出、标准错误和步骤日志分别保存在 `stdout.txt`、`stderr.txt` 和 `steps.json`。
+`result.json` 保存源码和工具提交、工作区状态、时间、镜像、引擎、断言及文件摘要。`execution` 标明 GitHub Actions 或 WSL，`engine` 记录引擎名、版本与 Rootless 状态。只有云端采集带工作流 URL。标准输出、标准错误和步骤日志分别保存在 `stdout.txt`、`stderr.txt` 和 `steps.json`。
 
 每次成功回写同时保留 `runs/<runId>-<resourceId>/` 的独立快照；目录根部保存最近一次结果。下载 Artifact 后可在相同源码字节上校验，runner 的绝对路径会转换为项目相对路径比较。
 
@@ -33,4 +33,4 @@
 
 ## 旧证据如何处理
 
-既有 `.out.txt` 保留在原目录，作为历史结果展示，不伪造缺失的运行 ID 或 SHA。新试点写入 `docker-pilot/`；已有目录与断言不被覆盖。
+旧的 `.out.txt` 原样保留。已复核的 WSL 试点使用独立的 `review.json` 引用档案摘要，未记录的字段保留为空。页面优先校验新批次，不能通过核验的新批次会显示异常，不会以历史结果替代。

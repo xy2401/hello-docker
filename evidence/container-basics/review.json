@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "kind": "podman-review",
+  "execution": "local-wsl",
+  "engine": {
+    "name": "podman",
+    "version": "5.7.0",
+    "rootless": null
+  },
+  "platform": "linux/amd64",
+  "workflowUrl": null,
+  "runId": "local-20261004-e8ece368",
+  "project": "hello-docker",
+  "scenarioId": "container-basics",
+  "status": "passed",
+  "sourceSha": "1532a7994c57a09ab80bf03efcb759e05e5ec26c",
+  "toolSha": "1532a7994c57a09ab80bf03efcb759e05e5ec26c",
+  "sourceHashes": {
+    ".env.versions": "e9c48b350109707ed143e01baa01ccf07ed80168c0e2bd53620be363c9685d4b",
+    "scenarios/container-basics.json": "44aa6b3391fe9e25b4fab41d960ed3e1b1c4fa66304510de7a86b04bb5eae524"
+  },
+  "sourceDirty": null,
+  "toolDirty": null,
+  "capturedAt": "2026-10-04T22:56:55.800Z",
+  "timeMs": 7685,
+  "exitCode": 0,
+  "images": {
+    "runtime": {
+      "ref": "docker.io/library/bash:5.2@sha256:3bee76a96d86d5d2d5efc7c1c570e5a7c95db22348a26944e0e546fa174e3324",
+      "id": "sha256:63a6524ed18c3abb44b6241e3623bb111d0f49e46c9af2c6ec95ea121a5a7a2c"
+    }
+  },
+  "builtImage": null,
+  "composeVersion": null,
+  "stdout": "container=hello-docker\nproc=readable\nGNU bash, version 5.2.37(1)-release (x86_64-pc-linux-musl)\n",
+  "stdoutScope": "complete",
+  "outputSha256": "ff4a97175bd776d099e6f8c62d3e6c854c09d5586ec38e77438c698dc9715a79",
+  "stderr": "",
+  "assertions": [
+    {
+      "id": "container-output",
+      "stream": "stdout",
+      "op": "includes",
+      "value": "container=hello-docker",
+      "passed": true
+    },
+    {
+      "id": "proc-readable",
+      "stream": "stdout",
+      "op": "includes",
+      "value": "proc=readable",
+      "passed": true
+    },
+    {
+      "id": "bash-version",
+      "stream": "stdout",
+      "op": "includes",
+      "value": "GNU bash, version 5.2",
+      "passed": true
+    }
+  ],
+  "artifacts": {
+    "stdout.txt": "ff4a97175bd776d099e6f8c62d3e6c854c09d5586ec38e77438c698dc9715a79",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "steps.json": "074082c9309e1228889c5dbeaaaa612f24faa86306d836d9178198ff54e01a01"
+  },
+  "archiveHashes": {
+    "run.mjs": "0ae3f8af8e094b923e8e0197ebf5debe72997abaa8b3edea7b22b52eb670a320",
+    "data/preflight.json": "3ece209eeb44aa9c6519a5f71208fd96657ea52f2cd081b7cb7190d3bcac3d1b",
+    "data/latest.json": "527f0d87501d10196593219827dd8f55251a91bb8d6bab732cb92dec1e4e7314",
+    "data/local-20261004-e8ece368/environment.json": "eaeeab2cd2ab33850fc47327b52445f612487dec23e14f727d5a967c06eb4941",
+    "data/local-20261004-e8ece368/summary.json": "5d7b8b3c3cee39cff08c15e5c5608894438e4bfa840848196c2fc8a8b040ee18",
+    "data/local-20261004-e8ece368/steps.json": "76982e8cfed6b1714b4ae91338ea763b585366b6c55b50e43c9e1e72adb57bcc",
+    "data/local-20261004-e8ece368/before.json": "7679645a06e81fda57c6de336c83d797b0ae71cb682f657c7caaa3e2770e1d68",
+    "data/local-20261004-e8ece368/after.json": "92f751e4f69ac851553ae3837616bd58c9243276d9c40c2f79933759774e9fe7",
+    "data/local-20261004-e8ece368/verification.json": "d61bde5d86805984ab742c1e999e90d5277574dadf1f907f9e49821a05e63378"
+  },
+  "reviewSha256": "fba1f293bf8dc493f19b54844c9520e649ea1d9d7c05bf0a19c933509d63eb9f"
+}
