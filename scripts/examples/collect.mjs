@@ -112,6 +112,8 @@ export async function buildBatch(root, selected, session) {
         const mounts = new Map()
         if (task.dataset) mounts.set(await stageDataset(dir, inputs, task.dataset), '/dataset')
         for (const input of inputs) {
+          // The input lock also contains reference answers. Never mount it.
+          if (input.mount === task.dataset) continue
           const file = path.join(dir, input.mount)
           fs.mkdirSync(path.dirname(file), { recursive: true })
           fs.writeFileSync(file, input.text, { flag: 'wx' })

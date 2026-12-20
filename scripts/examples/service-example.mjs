@@ -28,6 +28,7 @@ export async function captureServiceExample(root, session, task, { archive } = {
     else assert.equal(archive, undefined, 'The selected example does not declare an archive')
     if (task.dataset) await stageDataset(dir, inputs, task.dataset)
     for (const { mount, text } of inputs) {
+      if (mount === task.dataset) continue
       const file = path.join(dir, mount)
       fs.mkdirSync(path.dirname(file), { recursive: true })
       fs.writeFileSync(file, text, { flag: 'wx' })
