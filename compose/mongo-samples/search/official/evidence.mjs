@@ -18,7 +18,11 @@ function validateRows(rows, firstRank, seed) {
     assert.match(row.id, /^[a-f0-9]{24}$/)
     assert(row.title && Number.isInteger(row.year))
     assert(Number.isInteger(row.rank) && row.rank >= 1 && row.rank <= spec.expected.vectors)
-    if (firstRank) assert.equal(row.rank, firstRank + i, 'Exact rank differs from full cosine scan')
+    assert(Number.isInteger(row.copies) && row.copies >= 1)
+    if (firstRank) {
+      assert(row.representative, 'Expected the first document for this film')
+      assert.equal(row.filmRank, firstRank + i, 'Exact film rank differs from full cosine scan')
+    }
     assert(Number.isFinite(row.score) && row.score >= 0 && row.score <= 1.000001)
     assert(Number.isFinite(row.cosineScore) && Math.abs(row.score - row.cosineScore) < 1e-5, 'Score differs from cosine scan')
     if (i) assert(rows[i - 1].score >= row.score, 'Scores must descend')
@@ -48,8 +52,11 @@ export function validateResult({ counts, search, vector }) {
   assert.equal(first.rank, 1)
   assert(Math.abs(first.score - 1) < 1e-5)
   validateRows(vector.recommendations, 2, spec.seed)
+  const films = vector.recommendations.map(row => JSON.stringify([row.title, row.year]))
+  assert.equal(new Set(films).size, 5)
   for (const row of vector.original.slice(1)) {
-    if (row.rank <= 6) assert.equal(row.id, vector.recommendations[row.rank - 2]?.id)
+    const film = vector.recommendations[row.filmRank - 2]
+    if (film && row.representative) assert.equal(row.id, film.id)
   }
 }
 

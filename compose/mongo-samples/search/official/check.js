@@ -88,19 +88,26 @@
   } finally {
     delete globalThis.queryVector;
   }
-  // Request one extra match in exact mode before removing the reference movie.
+  // A movie may have multiple document IDs. Group after vector search, with
+  // explicit tie-breaking before selecting one document per title and year.
   const exact = await db.embedded_movies.aggregate([
-    { $vectorSearch: { index: vector.name, path, queryVector: query, exact: true, limit: 6 } },
+    { $vectorSearch: { index: vector.name, path, queryVector: query, exact: true, limit: 24 } },
     { $match: { _id: { $ne: movie._id } } },
+    { $project: { title: 1, year: 1, score: { $meta: 'vectorSearchScore' } } },
+    { $sort: { score: -1, _id: 1 } },
+    { $group: { _id: { title: '$title', year: '$year' }, first: { $first: '$$ROOT' } } },
+    { $replaceWith: '$first' },
+    { $sort: { score: -1, _id: 1 } },
     { $limit: 5 },
-    { $project: { _id: 1, score: { $meta: 'vectorSearchScore' } } },
   ]).toArray();
 
   // Recalculate every score without using either search result as an input.
   const documents = await db.embedded_movies.find(filter, { title: 1, year: 1, [path]: 1 }).toArray();
   const ranked = rankByCosine(documents, path, query);
   assert.equal(ranked.length, counts.vectors);
-  const byId = new Map(ranked.map((row, index) => [row.id, { ...row, rank: index + 1 }]));
+  const byId = new Map(ranked.map(row => [row.id, row]));
+  const reference = ranked.filter(row => row.id !== seed.id && row.representative).slice(0, 5);
+  assert.deepEqual(exact.map(row => row._id.toHexString()), reference.map(row => row.id));
   const enrich = rows => rows.map(row => {
     const item = byId.get(row._id.toHexString());
     assert(item);
