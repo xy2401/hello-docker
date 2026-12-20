@@ -53,7 +53,7 @@ export async function toolRecords(root, item, session, refs) {
   })) {
     const text = [
       '---', 'status: verified', 'capturedAt: ' + capturedAt, 'dockerImage: ' + refs[0],
-      'imageId: ' + images[0].id, 'origin: ' + JSON.stringify(origin), 'exitCode: 0', '---', contents, '',
+      'imageId: ' + images[0].id, 'origin: ' + JSON.stringify(origin), 'exitCode: 0', '---', contents.trimEnd(), '',
     ].join('\n')
     records.set(path.join(root, 'demos', item.id, 'docker', kind + '.out.txt'), text)
   }
