@@ -83,7 +83,8 @@ docker compose down
 ## 文档、搜索与图数据库（5 套）
 
 - **MongoDB 8.0**（[compose/mongo-samples](https://github.com/xy2401/hello-docker/tree/main/compose/mongo-samples)）
-  - 锁定镜像：`mongo:8.0` · 实测 **20 / 22 通过**（2 项可选云端 Search/Vector Search 跳过，`2026-12-19`）
+  - 锁定镜像：`mongo:8.0` · 实测 **20 / 22 通过**（Search 与 Vector Search 两项跳过，`2026-12-19`）
+  - WSL 补测在 Atlas Local 8.0.40 中索引了 3 部归档电影。案例 15 原查询没有命中，对照查询命中 1 部。案例 16 仅确认 2048 维索引就绪，缺少真实向量。详见[独立记录](https://github.com/xy2401/hello-docker/tree/main/compose/mongo-samples/search)。
   - 覆盖：官方 MFlix 完整 CRUD、`$lookup`、`$unwind`、`$bucket`、`$text` 与 `explain('executionStats')`。
 - **Apache CouchDB 3.5**（[compose/couchdb-samples](https://github.com/xy2401/hello-docker/tree/main/compose/couchdb-samples)）
   - 锁定镜像：`couchdb:3.5` · 实测 **8 / 8 通过**（`2026-12-19`）

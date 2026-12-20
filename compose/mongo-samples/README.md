@@ -140,6 +140,22 @@ Node.js 驱动的 `listIndexes().toArray()` 转为 mongosh 的 `getIndexes()`；
 
 再次执行会更新同名结果；运行前清理本批次旧结果，失败或跳过的输入不生成成功结果文件。发生失败时停止后续项目、返回非零退出码，未执行项目列为 `not-run`。单项默认限时 120 秒，可通过 `MFLIX_CASE_TIMEOUT` 调整；同一个 `output/` 目录同时只允许一轮运行。
 
+### Atlas Local 的独立检索实验
+
+2026-12-20 在 WSL 的 Rootless Podman 5.7.0 中启动了 MongoDB Atlas Local 8.0.40，使用 mongosh 2.14.4 和[锁定镜像](search/instance.json)。实验只读入[案例 17 的三部电影](output/17-vector-hydration.js.json)，独立记录在 [search/check.js.example.json](search/check.js.example.json)。原批次仍有 20 项通过、2 项跳过。
+
+1. 校验原查询与三条归档电影的 SHA-256，等待 `movieSearchIndex` 就绪，再核对已索引的影片数。
+2. 原样执行 [案例 15](input/15-search-movies.js)。三个样本中没有匹配 `love` 和 `Christopher Nolan` 的影片，结果为一个空分页，不能据此推断完整电影库的命中数。
+3. 将相同查询中的两个参数替换为 `train` 和 `Edwin S. Porter`，命中 *The Great Train Robbery*。这一步同时核对计数、标题和电影 ID。
+4. 在空的 `embedded_movies` 上建立 2048 维 `vector_index`，确认索引可查询。样本没有真实文档向量，也没有 Voyage 查询向量，案例 16 仍待采集。
+
+在已准备镜像、工作区干净的 WSL 中，从 hello-docker 根目录执行以下命令。采集器为本轮创建一次性内部网络，禁止拉取和端口映射，只更新独立记录。
+
+```bash
+node compose/mongo-samples/search/collect.mjs
+node --test tests/mongo-search.test.mjs
+```
+
 ### 搜索与查询约束
 
 `15` 需要 MongoDB Search 和 `sample_mflix.movies` 的 `movieSearchIndex`；通过容器执行时传入 `MFLIX_ENABLE_SEARCH=1` 才会执行。普通 `text_search_index` 支持 `$text`，不会替代 `$search` 所需的索引。

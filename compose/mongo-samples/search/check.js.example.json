@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "kind": "teaching-example",
+  "recipe": {
+    "sourceFile": "compose/mongo-samples/search/check.js",
+    "language": "mongodb-search",
+    "version": "8.0.40",
+    "versionArgv": [
+      "mongosh",
+      "--norc",
+      "--quiet",
+      "--eval",
+      "print(\"MongoDB \" + db.version()); print(\"mongosh \" + version())"
+    ],
+    "argv": [
+      "mongosh",
+      "--norc",
+      "--quiet",
+      "mongodb://127.0.0.1:27017/sample_mflix",
+      "--file",
+      "/src/check.js"
+    ],
+    "files": [
+      {
+        "file": "compose/mongo-samples/search/check.js",
+        "mount": "src/check.js",
+        "sha256": "4acdd83352da42d7f11b4a46e22e05ed383d463e1a468e48cf9aecc08ae20f07"
+      },
+      {
+        "file": "compose/mongo-samples/search/instance.json",
+        "mount": "src/instance.json",
+        "sha256": "3eae550a5709dc2f56e4c80ca52c7d21ba57f48f20b73521b5180f7cd1431668"
+      },
+      {
+        "file": "compose/mongo-samples/input/15-search-movies.js",
+        "mount": "src/15-search-movies.js",
+        "sha256": "35608697be73c5fc94898a02192204356772afe1d592599bc693f9d113798f7d"
+      },
+      {
+        "file": "compose/mongo-samples/output/17-vector-hydration.js.json",
+        "mount": "src/17-vector-hydration.js.json",
+        "sha256": "2da2982ebcc73fbab5c288ac888036075c9b929d00d35ba40e6f18be4e48f4eb"
+      }
+    ],
+    "sourceSha256": "4acdd83352da42d7f11b4a46e22e05ed383d463e1a468e48cf9aecc08ae20f07"
+  },
+  "origin": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-docker",
+    "sourceSha": "d348f65f799cac68ba6f9153c2af2b4606bf2aec",
+    "sourceDirty": false,
+    "toolSha": "d348f65f799cac68ba6f9153c2af2b4606bf2aec",
+    "toolDirty": false,
+    "workflowUrl": null
+  },
+  "imageRef": "docker.io/mongodb/mongodb-atlas-local@sha256:039cb7353010ee698873018c73e77e77525ef7b1f1fd65a168e157a8abcf3494",
+  "imageId": "sha256:0aa3285337eaf967879fee2a30305106a9251632f291a338fee7c655b71ac3e1",
+  "capturedAt": "2026-12-20T06:43:03.799Z",
+  "versionResult": {
+    "stdout": "MongoDB 8.0.40\nmongosh 2.14.4\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 1379
+  },
+  "programResult": {
+    "stdout": "{\"sample\":\"17-vector-hydration\",\"indexed\":3,\"searchIndex\":\"movieSearchIndex\",\"original\":[{\"totalCount\":[],\"results\":[]}],\"control\":[{\"totalCount\":[{\"count\":1}],\"results\":[{\"id\":\"573a1390f29313caabcd42e8\",\"title\":\"The Great Train Robbery\"}]}],\"vectorIndex\":{\"name\":\"vector_index\",\"queryable\":true,\"dimensions\":2048,\"documents\":0}}\n",
+    "stderr": "",
+    "exitCode": 0,
+    "timeMs": 2347
+  },
+  "assertions": [
+    "runtime-version",
+    "mflix-indexed-subset-and-positive-control"
+  ],
+  "outputSha256": "2f22f2bf39efe3ae3e04b864b1fa7156fafe463fb3eb544ca9ce54f05f5843f6",
+  "recordSha256": "2088433091d8f8a04b59620dca9aa5f3888836d4f79330b851ee855a9251989e"
+}
