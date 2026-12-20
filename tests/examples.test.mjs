@@ -3,6 +3,7 @@ import { test } from 'node:test'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
+import { createHash } from 'node:crypto'
 import { buildBatch, createSession, selectExamples } from '../scripts/examples/collect.mjs'
 import { readExample, verifyRecord } from '../scripts/examples/record.mjs'
 import { toolRecords } from '../scripts/examples/tools.mjs'
@@ -53,6 +54,44 @@ function session(root, log, override = {}, context = ctx) {
     return ok('42\n')
   }, () => context)
 }
+
+test('a verified dataset is read-only and the answer file stays outside the container', async t => {
+  const root = setup(t)
+  const original = process.env.HELLO_DATASET_DIR
+  process.env.HELLO_DATASET_DIR = root
+  t.after(() => {
+    if (original === undefined) delete process.env.HELLO_DATASET_DIR
+    else process.env.HELLO_DATASET_DIR = original
+  })
+  const file = 'demos/java/reference.json'
+  const mount = 'fixtures/reference.json'
+  const demo = { ...task, dataset: mount, extraFiles: [{ file, mount }] }
+  const dataset = { name: 'sample.bin', bytes: 3, sha256: createHash('sha256').update('abc').digest('hex') }
+  fs.writeFileSync(path.join(root, file), JSON.stringify({ dataset, answer: 42 }))
+  const raw = path.join(root, dataset.name)
+  fs.writeFileSync(raw, 'abc')
+  let invoked = 0
+  const worker = await session(root, [], { run(args) {
+    if (args.at(-1) === '-version') return ok('', version)
+    invoked++
+    const mounts = args.filter((_, i) => args[i - 1] === '-v')
+    assert.equal(mounts.length, 2)
+    assert(mounts.some(m => m.endsWith(':/src:ro')))
+    const staged = mounts.find(m => m.endsWith(':/dataset:ro')).split(':/dataset:ro')[0]
+    assert.deepEqual(fs.readdirSync(staged), ['sample.bin'])
+    assert.equal(fs.readFileSync(path.join(staged, 'sample.bin'), 'utf8'), 'abc')
+    assert(!fs.existsSync(path.resolve(staged, '..', mount)))
+    return ok('42\n')
+  } })
+  const run = () => buildBatch(root, [{ task: demo, ref }], worker)
+  const record = [...(await run()).values()][0].record
+  assert.equal(record.recipe.files[1].file, file)
+  fs.writeFileSync(raw, 'xyz')
+  await assert.rejects(run, /checksum mismatch/)
+  fs.writeFileSync(raw, 'ab')
+  await assert.rejects(run, /pinned size/)
+  assert.equal(invoked, 1)
+})
 
 test('selectors require a scoped request and an immutable image, with no implicit pulls', () => {
   const tasks = [task, probe, { ...task, version: '25', sourceFile: 'demos/java/other', imageKey: 'JDK25' }]

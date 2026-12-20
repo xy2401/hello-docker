@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
 import { spawnSync } from 'node:child_process'
 import { createSession, publish } from '../examples/collect.mjs'
+import { validateOrigin } from '../capture/provenance.mjs'
 import { stageArchive } from '../examples/service-example.mjs'
 import { withServices } from '../examples/services.mjs'
 import { officialEvidence } from '../../compose/mongo-samples/search/official/evidence.mjs'
@@ -73,7 +74,20 @@ try {
     imageId: image.id, exportSha256: digest(script), measuredAt: new Date().toISOString() } }
   const resultFile = path.join(root, 'demos/vectors/movie-reference.json')
   fs.mkdirSync(path.dirname(resultFile), { recursive: true })
-  publish(new Map([[resultFile, JSON.stringify(record, null, 2) + '\n']]))
+  // A second preparation of the same corpus must not invalidate every
+  // downstream recipe just because wall-clock time or Git HEAD changed.
+  if (fs.existsSync(resultFile)) {
+    const { source, ...previous } = JSON.parse(fs.readFileSync(resultFile, 'utf8'))
+    validateOrigin(source)
+    assert(!source.sourceDirty && !source.toolDirty)
+    assert.deepEqual(previous, { ...report, yearRanges }, 'Changed corpus or reference ranking')
+    for (const key of ['archive', 'seed', 'exportSha256', 'imageRef']) {
+      assert.deepEqual(source[key], record.source[key], 'Changed preparation input: ' + key)
+    }
+    console.log('Reproduced the pinned movie reference. Kept original evidence.')
+  } else {
+    publish(new Map([[resultFile, JSON.stringify(record, null, 2) + '\n']]))
+  }
   console.log('Prepared', report.documents, 'vectors,', report.films, 'films', report.dataset)
   for (const row of report.queries) console.log(row.title, row.row, row.top.map(m => m.key + ' ' + m.title))
 } finally {

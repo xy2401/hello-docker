@@ -15,6 +15,8 @@ Hello Docker 提供公共执行机制和证据协议，各项目继续拥有业�
 
 Java、MongoDB 和 RabbitMQ 的[分层采集](./software-capture)使用独立的产品配方，支持 WSL 的 Rootless Podman 和 GitHub Actions 的 Docker 或 Podman。
 
+[向量数据与检索验证](./vectors)说明怎样让语言程序和数据库使用同一份电影向量，比较排名、误差和召回率。
+
 ## 公共接口
 
 ```powershell

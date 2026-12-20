@@ -88,6 +88,7 @@ export default defineConfig({
           { text: '公共支持总览', link: '/support/' },
           { text: '场景协议与证据', link: '/support/protocol' },
           { text: '软件命令与完整文件采集', link: '/support/software-capture' },
+          { text: '向量数据与检索验证', link: '/support/vectors' },
           { text: 'Actions 执行与回写', link: '/support/actions' },
           { text: '五个项目的接入路线', link: '/support/projects' },
         ] },
