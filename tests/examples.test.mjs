@@ -128,4 +128,7 @@ test('tool inventory checks the selected example image and never executes a demo
   assert.equal(outputs.size, 3)
   assert.match([...outputs.values()][1], /Hello.java.+local-wsl/)
   assert(log.every(args => !args.includes('/src/Hello.java')))
+  await assert.rejects(toolRecords(root, { ...item, required: ['javac'] }, tools, [ref]), /Required tool missing/)
+  const checked = await toolRecords(root, { ...item, required: ['java'], checkSession: async () => 'sum=29' }, tools, [ref])
+  assert.match([...checked.values()][1], /sum=29/)
 })

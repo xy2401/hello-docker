@@ -36,9 +36,16 @@ export function runArgs(name, service, config) {
   assert.match(group, /^teaching-[0-9a-f-]{36}$/)
   assert.match(name, safeName)
   assert(Object.hasOwn(images, service.image) && id.test(images[service.image].id), 'Unapproved image')
+  const { cpus, memoryMiB, pids, nofile = 65536 } = service.limits ?? {}
+  for (const value of [cpus, memoryMiB, pids, nofile]) {
+    if (value !== undefined) assert(Number.isSafeInteger(value) && value > 0, 'Invalid service limit')
+  }
   const args = ['run', '-d', '--pull=never', '--name', group + '-' + name,
     '--label', owner + '=' + group, '--network', group, '--network-alias', name,
-    '--security-opt=no-new-privileges', '--no-healthcheck', '--ulimit', 'nofile=65536:65536']
+    '--security-opt=no-new-privileges', '--no-healthcheck', '--ulimit', 'nofile=' + nofile + ':' + nofile]
+  if (cpus) args.push('--cpus', String(cpus))
+  if (memoryMiB) args.push('--memory', memoryMiB + 'm')
+  if (pids) args.push('--pids-limit', String(pids))
   if (service.hostname) {
     assert.match(service.hostname, safeName)
     args.push('--hostname', service.hostname)

@@ -20,7 +20,8 @@ export async function toolRecords(root, item, session, refs) {
     assert(immutableImage(ref), 'Missing immutable tool image')
     const image = await session.inspect(ref)
     images.push(image)
-    const { stdout } = await session.run(ref, [...executables, ...(item.roots ?? [])])
+    const command = item.inventoryCommand ?? [...executables, ...(item.roots ?? [])]
+    const { stdout } = await session.run(ref, command)
     assert(stdout.trim().split('\n').length > 1, 'Empty PATH inventory')
     inventory.push('## ' + ref + '\n' + JSON.stringify(image) + '\n' + stdout.trim())
   }
@@ -30,8 +31,10 @@ export async function toolRecords(root, item, session, refs) {
     inventory.push('## builtins/cmdlets\n' + stdout.trim())
   }
   let samples = []
-  if (item.checkWeb) {
-    samples = [await item.checkWeb(session, refs)]
+  const available = new Set(inventory.join('\n').split('\n'))
+  for (const name of item.required ?? []) assert(available.has(name), 'Required tool missing: ' + name)
+  if (item.checkSession) {
+    samples = [await item.checkSession(session, refs)]
   } else {
     for (const [task, index] of item.examples) {
       const record = readExample(root, task)

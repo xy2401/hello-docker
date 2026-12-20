@@ -22,6 +22,10 @@ test('service groups use private DNS, approved IDs and read-only inputs', () => 
 test('reject foreign resources, escaping paths and unapproved images', () => {
   const invoke = patch => runArgs('app', { ...service, ...patch }, config)
   assert.throws(() => invoke({ image: 'another' }))
+  assert.throws(() => invoke({ limits: { pids: -1 } }))
+  assert.throws(() => invoke({ limits: { cpus: '4 --privileged' } }))
+  const bounded = invoke({ limits: { cpus: 4, memoryMiB: 8192, pids: 4096 } })
+  assert(bounded.includes('8192m') && bounded.includes('4096') && bounded.includes('4'))
   assert.throws(() => invoke({ mounts: [['package.json', '/src', 'rw']] }))
   assert.throws(() => invoke({ mounts: [['..', '/src', 'ro']] }))
   assert.throws(() => invoke({ mounts: [['package.json', '/x/../src', 'ro']] }))
