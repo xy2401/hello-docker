@@ -28,6 +28,14 @@ export function cosine(a, b) {
 
 // One row per source document. Row 0 is the query. A movie key identifies a
 // (title, year) pair and is assigned on the first occurrence in ObjectId order.
+export function releaseYear(value) {
+  // Ten series carry a start year and a malformed separator in this pinned archive.
+  if (Number.isSafeInteger(value)) return value
+  const first = /^(\d{4})è(?:\d{4})?$/.exec(value)
+  assert(first, 'Expected a release year or a known year range')
+  return Number(first[1])
+}
+
 export function encodeCorpus(documents, seed) {
   const sorted = [...documents].sort((a, b) => a.id.localeCompare(b.id, 'en'))
   const index = sorted.findIndex(row => row.id === seed.id)
@@ -38,7 +46,8 @@ export function encodeCorpus(documents, seed) {
   const keys = new Map(), ids = new Set(), labels = []
   const bytes = Buffer.alloc(sorted.length * stride)
   for (const [i, doc] of sorted.entries()) {
-    const { id, title, year, vector } = doc
+    const { id, title, vector } = doc
+    const year = releaseYear(doc.year)
     assert(/^[0-9a-f]{24}$/.test(id) && !ids.has(id), 'Invalid or repeated document ID')
     ids.add(id)
     assert(typeof title === 'string' && title && Number.isSafeInteger(year) && year > 1800 && year < 3000)

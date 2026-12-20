@@ -12,7 +12,7 @@
       const binary = EJSON.serialize(doc[field]).$binary
       if (binary.subType !== '09') throw new Error('Not a binary vector')
       fs.writeSync(file, JSON.stringify({ id: doc._id.toHexString(), title: doc.title,
-        year: Number(doc.year), data: binary.base64 }) + '\n')
+        year: doc.year, data: binary.base64 }) + '\n')
       count++
     }
   } finally {

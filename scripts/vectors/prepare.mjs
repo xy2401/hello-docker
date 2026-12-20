@@ -58,6 +58,8 @@ try {
     assert.equal(rows.length, expected.vectors)
     return rows
   })
+  const yearRanges = documents.filter(row => typeof row.year === 'string').length
+  assert.equal(yearRanges, 10)
   const { bytes, labels } = encodeCorpus(documents, seed)
   const report = makeReference(bytes, labels, [seed.id, '573a1390f29313caabcd42e8', '573a13b5f29313caabd42722', '573a13c5f29313caabd6ee61'])
   assert.deepEqual(report.queries[0].top.map(x => x.id), prior.result.vector.recommendations.map(x => x.id))
@@ -67,7 +69,7 @@ try {
   if (fs.existsSync(target)) assert.equal(digest(fs.readFileSync(target)), report.dataset.sha256)
   else fs.writeFileSync(target, bytes, { flag: 'wx', mode: 0o600 })
   const image = await session.inspect(refs.server)
-  const record = { ...report, source: { ...session.origin, archive, seed, imageRef: refs.server,
+  const record = { ...report, yearRanges, source: { ...session.origin, archive, seed, imageRef: refs.server,
     imageId: image.id, exportSha256: digest(script), measuredAt: new Date().toISOString() } }
   const resultFile = path.join(root, 'demos/vectors/movie-reference.json')
   fs.mkdirSync(path.dirname(resultFile), { recursive: true })
