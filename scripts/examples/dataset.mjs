@@ -4,6 +4,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { createHash } from 'node:crypto'
 import { pipeline } from 'node:stream/promises'
+import { writeMovieTable } from '../vectors/table.mjs'
 
 // The reader hashes the checked-in lock as a recipe input. A capture also
 // checks the staged external bytes before a container can consume them.
@@ -31,5 +32,12 @@ export async function stageDataset(dir, inputs, mount) {
   const folder = path.join(dir, 'dataset')
   fs.mkdirSync(folder)
   await stageFile(source, path.join(folder, lock.name), lock)
+  const instance = inputs.find(file => file.mount === 'src/instance.json')
+  const format = instance && JSON.parse(instance.text).datasetFormat
+  if (format !== undefined) {
+    assert.equal(format, 'movie-psv')
+    assert.equal(lock.name, 'movies.f32')
+    writeMovieTable(path.join(folder, lock.name), path.join(folder, 'movies.psv'))
+  }
   return folder
 }

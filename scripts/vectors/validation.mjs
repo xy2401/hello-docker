@@ -36,3 +36,48 @@ export function percentile(samples, fraction) {
   assert(fraction > 0 && fraction <= 1)
   return [...samples].sort((a, b) => a - b)[Math.ceil(samples.length * fraction) - 1]
 }
+
+// One sample per query and filter, never mix ANN, exact or filtered timings.
+export function checkMeasurements(result, reference, modes) {
+  assert.equal(result.documents, reference.documents)
+  assert.equal(result.films, reference.films)
+  assert.deepEqual(Object.keys(result.modes).sort(), Object.keys(modes).sort())
+  const reports = []
+  for (const [mode, exact] of Object.entries(modes)) {
+    const samples = result.modes[mode]
+    assert.equal(samples.length, reference.queries.length * 2)
+    for (const minYear of [0, 2000]) {
+      const times = [], queries = []
+      for (const query of reference.queries) {
+        const sample = samples.find(item => item.row === query.row && item.minYear === minYear)
+        assert(sample, 'Missing query or filter')
+        const expected = minYear ? query.recent : query.top
+        const { top, ms } = sample
+        assert.equal(top.length, expected.length)
+        const keys = top.map(pair => pair[0])
+        assert.equal(new Set(keys).size, keys.length, 'Duplicate movie')
+        for (const [i, pair] of top.entries()) {
+          const [key, score] = pair
+          assert.equal(pair.length, 2)
+          assert(Number.isInteger(key) && key >= 1 && key <= reference.films && key !== query.key)
+          assert(Number.isFinite(score) && score >= 0 && score <= 1, 'Invalid score')
+          if (i > 0) assert(top[i - 1][1] > score || (top[i - 1][1] === score && keys[i - 1] < key))
+          const match = expected.find(item => item.key === key)
+          if (match) checkTop([pair], [match])
+          else assert(score <= expected.at(-1).score + 1e-5, 'Unrecognized high score')
+        }
+        if (exact) checkTop(top, expected)
+        assert.equal(ms.length, 5)
+        assert(ms.every(value => Number.isFinite(value) && value > 0), 'Invalid duration')
+        times.push(...ms)
+        queries.push({ row: query.row, top, recall: recallAtK(expected.map(item => item.key), keys, expected.length) })
+      }
+      reports.push({
+        mode, minYear, exact, queries, count: times.length,
+        recall: queries.reduce((sum, query) => sum + query.recall, 0) / queries.length,
+        p50: percentile(times, 0.5), p95: percentile(times, 0.95),
+      })
+    }
+  }
+  return reports
+}

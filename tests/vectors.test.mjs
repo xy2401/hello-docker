@@ -2,7 +2,8 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { cosine, digest, encodeCorpus, exactTop, releaseYear, stride, vectorBytes } from '../scripts/vectors/corpus.mjs'
-import { checkMovieOutput, recallAtK, percentile } from '../scripts/vectors/validation.mjs'
+import { checkMovieOutput, checkMeasurements, recallAtK, percentile } from '../scripts/vectors/validation.mjs'
+import { movieLines } from '../scripts/vectors/table.mjs'
 
 test('movie encoding, start-year normalization, pre-filter and movie-level tie breaking', () => {
   assert.equal(releaseYear('2004è2013'), 2004)
@@ -36,4 +37,32 @@ test('ranking and nearest-rank statistics reject fabricated scores and duplicate
   assert.throws(() => checkMovieOutput(text + ' fake', ref))
   assert.throws(() => checkMovieOutput(text.replace(/0\.\d+/, '1'), ref))
   assert.throws(() => checkMovieOutput(text.replace(/^[0-9]+/, '0'), ref))
+})
+
+test('SQL import preserves binary32 coordinates and rejects partial rows', () => {
+  const row = Buffer.alloc(stride)
+  row.writeUInt32LE(9); row.writeUInt32LE(1997, 4)
+  row.writeFloatLE(-0.643517123, 8); row.writeFloatLE(1e-40, 12)
+  const [index, key, year, json] = [...movieLines(row)][0].split('|')
+  assert.deepEqual([index, key, year], ['0', '9', '1997'])
+  const values = JSON.parse(json)
+  assert.equal(values.length, 2048)
+  assert.deepEqual(values.slice(0, 2).map(Math.fround), [row.readFloatLE(8), row.readFloatLE(12)])
+  assert.throws(() => [...movieLines(row.subarray(1))])
+})
+
+test('measurements keep scope, exactness, ranks and samples separate', () => {
+  const ref = JSON.parse(fs.readFileSync(new URL('../demos/vectors/movie-reference.json', import.meta.url)))
+  const exact = ref.queries.flatMap(q => [0, 2000].map(minYear => ({
+    row: q.row, minYear, ms: [2, 1, 3, 4, 5],
+    top: (minYear ? q.recent : q.top).map(item => [item.key, item.score]),
+  })))
+  const data = { documents: ref.documents, films: ref.films, modes: { exact } }
+  const run = () => checkMeasurements(data, ref, { exact: true })
+  assert.deepEqual(run().map(x => [x.count, x.recall, x.p50, x.p95]), [[20, 1, 3, 5], [20, 1, 3, 5]])
+  exact[0].top[4] = [7, 0.1]
+  assert.throws(run)
+  assert.equal(checkMeasurements(data, ref, { exact: false })[0].recall, 0.95)
+  exact[0].top[4] = exact[0].top[0]
+  assert.throws(() => checkMeasurements(data, ref, { exact: false }))
 })
