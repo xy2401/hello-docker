@@ -1,4 +1,9 @@
 *.sh text eol=lf
+/.env.versions text eol=lf
+/scenarios/** text eol=lf
+/labs/build/Dockerfile text eol=lf
+/labs/compose/compose.yaml text eol=lf
+/evidence/** -text
 /scripts/capture/** text eol=lf
 /support/capture/** text eol=lf
 # These files are checked byte-for-byte against the capture summary.

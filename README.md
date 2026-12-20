@@ -60,17 +60,19 @@ node bin/hello-docker.mjs check-evidence --manifest "$manifest" --evidence "$dir
 node bin/hello-docker.mjs import-evidence --manifest "$manifest" --evidence "$dir"
 ```
 
-Compose 场景需要已有的 podman-compose 和 Python YAML 模块。WSL 不允许 `--pull`。云端默认复用缓存，手动触发的仓库场景工作流通过组合动作显式请求拉取锁定的镜像。
+Podman 的 Compose 场景需要已有的 `podman-compose` 和可供 `python3` 导入的 PyYAML。WSL 不允许 `--pull`。
 
 ## 手动 Actions 验证
 
 `verify-docker.yml` 可选择 `container-basics`、`image-build`、`compose-http` 或 `all`，使用 Linux amd64、锁定的镜像 digest，并保存 14 天 Artifact。成功后单独的发布任务验证结果、检查目标分支是否前移，提交指定证据目录和页面到本仓库。任何场景失败都保留日志并停止该批发布。
 
+三个项目的[手动场景工作流](docs/support/actions.md)都可用 `engine` 选择 Docker（默认）或 Podman。组合动作先检查引擎和所需的 Compose 能力，不安装缺失的容器工具。`pull` 默认关闭，缺少缓存镜像时该次采集会停止。仅在已获授权时勾选 `pull`，允许云端按清单摘要拉取镜像。
+
 镜像锁沿用已有 Shell/Lang 快照来源，不表示本项目已经执行验证。`docs/evidence/` 的待验证页面在首轮 Actions 成功后被真实结果替换。
 
 ## 为其他项目提供支持
 
-- `action.yml`：公共 composite action；输入 `manifest`、`project-root`、`output`、`tool-sha`。
+- 公共组合动作 `action.yml` 接收 `manifest`、`project-root`、`output`、`tool-sha`、`engine` 和 `pull`。
 - `templates/`：调用工作流与离线 CLI 入口模板。
 - Shell Bash、Lang Python 已接入独立试点场景；各项目保留自己的业务断言和原采集入口。
 - 调用工作流要求输入已发布的 **40 位 hello-docker 提交 SHA**，检出该版本后调用 action；不使用浮动 `main`。

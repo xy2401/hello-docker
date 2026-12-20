@@ -1,11 +1,24 @@
 # Actions 执行与自动回写
 
-容器实验使用手动 `workflow_dispatch`。普通代码推送不启动新容器采集；首批托管 runner 为 `ubuntu-24.04`，Node.js 为 22。
+容器实验使用手动 `workflow_dispatch`。普通代码推送不启动新容器采集。当前工作流使用 `ubuntu-24.04` 和 Node.js 22。
+
+## 选择引擎和镜像来源
+
+Docker 的 `verify-docker.yml` 和 Shell、Lang 的 `collect-docker-pilot.yml` 共用两个输入。
+
+| 输入 | 默认值 | 作用 |
+| --- | --- | --- |
+| `engine` | `docker` | 可选择 `podman`，采集记录分别保存执行平台、引擎名称、版本和 Rootless 状态。 |
+| `pull` | `false` | 仅使用 runner 缓存。缺镜像时停止。获得下载授权后，手动勾选才会拉取清单锁定的镜像。 |
+
+新建的云端 runner 可能没有所需镜像。执行前先核对镜像摘要和下载范围。公共动作会检查所选引擎能否使用，选择 Compose 场景时还会检查对应的 Compose 工具。Podman 需要 PATH 中已有 `podman-compose`，且 `python3` 可以导入 `yaml`。缺少能力时会在拉取镜像前提示原因，不自动安装工具或切换引擎。
+
+这两个输入只控制场景采集。WSL 的正式采集使用 Rootless Podman，始终只读本地镜像缓存。分层镜像构建使用独立工作流。
 
 ## 工作流路径
 
 1. 检出本次工作流源码，校验场景清单。
-2. 拉取 digest 锁定的镜像，记录实际平台与引擎版本。
+2. 检查所选引擎及镜像策略，按摘要核对实际镜像身份，按需执行已授权的拉取。
 3. 执行场景，检查退出码、业务输出和清理结果。
 4. 无论成功或失败，尽量保存 14 天 Artifact。
 5. 成功后重新检出源码，校验 Artifact，生成页面并构建相关文档。
@@ -22,6 +35,8 @@ with:
   manifest: support/docker/bash-env.json
   output: .artifacts/bash-env
   tool-sha: 已发布的完整提交SHA
+  engine: podman
+  pull: 'false'
 ```
 
 这里只展示输入关系，完整可用工作流在各项目的 `collect-docker-pilot.yml`。

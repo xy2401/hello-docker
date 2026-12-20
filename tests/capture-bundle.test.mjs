@@ -3,8 +3,8 @@ import { test } from 'node:test';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { differences, validateRecipe, validateImages, parseExit } from '../scripts/capture/bundle.mjs';
-import { commandsFromFiles, transitionIndex } from '../scripts/capture/data.mjs';
+import { differences, stagesFromBuild, validateRecipe, validateImages, parseExit } from '../scripts/capture/bundle.mjs';
+import { commandsFromFiles, transitionIndex, sha256 } from '../scripts/capture/data.mjs';
 
 const stages = [{ id: 'ubuntu', label: 'Ubuntu' }, { id: 'sdkman', label: 'SDKMAN' }];
 
@@ -42,6 +42,51 @@ test('generic recipe accepts unrelated software and rejects ambiguous ownership 
   assert.throws(() => validateRecipe({ ...recipe, productRoots: ['/'] }), /specific/);
   const invalid = structuredClone(recipe); invalid.examples[0].steps.push(invalid.examples[0].steps[0]);
   assert.throws(() => validateRecipe(invalid), /step/);
+});
+
+test('build input fixes the recipe, engine, ordered stage IDs and actual images before scanning', t => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'capture-record-'));
+  t.after(() => {
+    assert.equal(path.dirname(directory), os.tmpdir());
+    assert.ok(path.basename(directory).startsWith('capture-record-'));
+    fs.rmSync(directory, { recursive: true, force: true });
+  });
+  const recipe = {
+    schemaVersion: 1, platform: 'linux/amd64', stages, product: { id: 'jdk', version: '1.0' },
+    productRoots: ['/usr/lib/jvm'], commandRoots: ['/usr/bin'],
+    examples: Array.from({ length: 5 }, (_, i) => ({ id: 'group-' + i, steps: [{
+      id: 'run', argv: ['true'], assertions: [{ stream: 'exitCode', op: 'equals', value: 0 }],
+    }] })),
+  };
+  const recipeFile = path.join(directory, 'recipe.json');
+  const imagesFile = path.join(directory, 'results/build-images.json');
+  fs.mkdirSync(path.join(directory, 'results'));
+  fs.writeFileSync(recipeFile, JSON.stringify(recipe));
+  const ids = [{ id: 'ubuntu', image: 'a'.repeat(64) }, { id: 'sdkman', image: 'sha256:' + 'b'.repeat(64) }];
+  const record = { schemaVersion: 1, createdAt: new Date().toISOString(), engine: 'podman',
+    recipeSha256: sha256(fs.readFileSync(recipeFile)), stages: ids };
+  const read = props => {
+    fs.writeFileSync(imagesFile, JSON.stringify({ ...record, ...props }));
+    return stagesFromBuild(recipeFile, imagesFile, 'podman');
+  };
+  for (const change of [
+    { schemaVersion: 0 }, { engine: 'docker' }, { createdAt: 'invalid' },
+    { recipeSha256: 'c'.repeat(64) }, { stages: ids.toReversed() }, { stages: ids.slice(1) },
+    { stages: [...ids, ids[0]] }, { stages: [ids[0], { id: 'sdkman', image: 'sdkman:latest' }] },
+    { stages: [ids[0], { id: 'sdkman', image: 'sha256:' + ids[0].image }] },
+  ]) assert.throws(() => read(change));
+  assert.deepEqual(read({}), ids);
+  fs.writeFileSync(path.join(directory, 'results/stages.txt'), 'ubuntu\nsdkman\n');
+  fs.writeFileSync(path.join(directory, 'results/engine.txt'), 'podman\n');
+  function inspect(id, image, layers) {
+    fs.writeFileSync(path.join(directory, 'results/image-' + id + '.json'),
+      JSON.stringify([{ Id: image, Os: 'linux', Architecture: 'amd64', RootFS: { Layers: layers } }]));
+  }
+  inspect('ubuntu', ids[0].image, ['base']);
+  inspect('sdkman', 'b'.repeat(64), ['base', 'install']);
+  assert.equal(validateImages(directory).length, 2);
+  inspect('sdkman', 'c'.repeat(64), ['base', 'install']);
+  assert.throws(() => validateImages(directory), /Inspection differs/);
 });
 
 test('captured image chain must use compatible architecture and actual parent layers', () => {

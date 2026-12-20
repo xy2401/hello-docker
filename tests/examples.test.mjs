@@ -1,0 +1,131 @@
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import { buildBatch, createSession, selectExamples } from '../scripts/examples/collect.mjs'
+import { readExample, verifyRecord } from '../scripts/examples/record.mjs'
+import { toolRecords } from '../scripts/examples/tools.mjs'
+
+const id = 'sha256:' + 'a'.repeat(64)
+const digest = 'sha256:' + 'b'.repeat(64)
+const ref = 'registry.invalid/demo@' + digest
+const source = 'demos/java/Hello.java'
+const task = {
+  repository: 'hello-lang', sourceFile: source, language: 'java', version: '21', imageKey: 'JDK',
+  versionArgv: ['java', '-version'], argv: ['java', '/src/Hello.java'],
+  assertion: 'value', assertVersion: text => assert.match(text, /version "21/),
+  assertOutput: text => assert.equal(text, '42\n'),
+}
+const probe = { ...task, sourceFile: 'demos/java/env', argv: null }
+const ctx = {
+  engine: 'podman', repository: 'xy2401/hello-lang', sourceSha: 'd'.repeat(40), sourceDirty: false,
+  toolSha: 'c'.repeat(40), toolDirty: false, execution: 'local-wsl', workflowUrl: null,
+}
+const version = 'openjdk version "21.0.1"\n'
+const ok = (stdout, stderr = '') => ({ stdout, stderr, exitCode: 0, timeMs: 2 })
+
+function setup(t) {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'example-test-'))
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }))
+  fs.mkdirSync(path.join(root, 'demos/java/docker'), { recursive: true })
+  fs.writeFileSync(path.join(root, source), 'class Hello {}\r\n')
+  return root
+}
+
+function session(root, log, override = {}, context = ctx) {
+  return createSession(root, context.engine, async (engine, args) => {
+    assert.equal(engine, context.engine)
+    log.push(args)
+    const mock = override[args[0]]
+    if (mock) return mock(args)
+    if (args[0] === 'info') return ok(JSON.stringify(engine === 'podman'
+      ? { version: { Version: '5.7.0' }, host: { security: { rootless: true } } }
+      : { ServerVersion: '27.0.5', SecurityOptions: [] }))
+    if (args[0] === 'image') return ok(JSON.stringify([{ Id: id.slice(7), Os: 'linux', Architecture: 'amd64', Digest: digest }]))
+    if (args[0] === 'rm') return ok('')
+    assert.equal(args[0], 'run')
+    assert(args.includes('--network=none') && args.includes('--pull=never') && args.includes(id))
+    if (args.at(-1) === '-version') return ok('', version)
+    const folder = args[args.indexOf('-v') + 1].split(':/src:ro')[0]
+    assert.deepEqual(fs.readdirSync(folder), ['Hello.java'])
+    assert.equal(fs.readFileSync(path.join(folder, 'Hello.java'), 'utf8'), 'class Hello {}\n')
+    return ok('42\n')
+  }, () => context)
+}
+
+test('selectors require a scoped request and an immutable image, with no implicit pulls', () => {
+  const tasks = [task, probe, { ...task, version: '25', sourceFile: 'demos/java/other', imageKey: 'JDK25' }]
+  const choose = args => selectExamples(tasks, args, { JDK: ref })
+  assert.throws(() => choose([]), /Select/)
+  assert.throws(() => choose(['--example', 'demos/java/../evil']), /No matching/)
+  assert.throws(() => choose(['--lang', 'java', '--image', id]), /one image family/)
+  assert.throws(() => choose(['--example', source, '--image', 'demo:latest']), /immutable/)
+  assert.throws(() => choose(['--lang', 'java', '--pull']))
+  assert.equal(choose(['--example', source]).selected.length, 1)
+  assert.equal(choose(['--lang', 'java', '--version', '21']).selected.length, 2)
+})
+
+test('WSL records include version stderr, command and only selected sources, rechecked on read', async t => {
+  const root = setup(t)
+  const log = []
+  const batch = await buildBatch(root, [{ task, ref }, { task: probe, ref }], await session(root, log))
+  assert.deepEqual(log.map(args => args[0]), ['info', 'image', 'run', 'run'])
+  assert.equal(batch.size, 2)
+  for (const [file, { record, task: item }] of batch) {
+    assert(!fs.existsSync(file))
+    fs.writeFileSync(file, JSON.stringify(record))
+    const view = readExample(root, item)
+    assert.equal(view.output, item.argv ? '42\n' : version.trim())
+    assert.equal(view.engine.name, 'podman')
+    assert.equal(view.execution, 'local-wsl')
+    assert.equal(view.imageId, id)
+    assert.equal(view.sourceSha, ctx.sourceSha)
+    assert.throws(() => verifyRecord(root, item, { ...record, imageId: digest }), /Corrupt/)
+  }
+  assert.throws(() => readExample(root, { ...task, argv: ['java', 'Else'] }), /changed/)
+  fs.writeFileSync(path.join(root, source), 'class Else {}')
+  assert.throws(() => readExample(root, task), /changed/)
+})
+
+test('Docker requires Actions and stamped workflow origin, while WSL requires rootless Podman', async t => {
+  const root = setup(t)
+  await assert.rejects(session(root, [], {}, { ...ctx, engine: 'docker' }), /WSL/)
+  await assert.rejects(session(root, [], {}, { ...ctx, execution: 'fixture' }), /origin/)
+  await assert.rejects(session(root, [], {}, { ...ctx, execution: 'local' }), /origin/)
+  const cloud = { ...ctx, execution: 'github-actions', engine: 'docker', workflowUrl: 'https://github.com/xy2401/hello-lang/actions/runs/14' }
+  for (const engine of ['docker', 'podman']) {
+    const run = await session(root, [], {}, { ...cloud, engine })
+    const records = await buildBatch(root, [{ task, ref: id }], run)
+    const { record } = [...records.values()][0]
+    assert.equal(verifyRecord(root, task, record).workflowUrl, cloud.workflowUrl)
+  }
+})
+
+test('no publication on changed digest, nonzero exit, invalid field assertion or missing input', async t => {
+  const root = setup(t)
+  const capture = async (overrides, image = ref) => buildBatch(root, [{ task, ref: image }], await session(root, [], overrides))
+  await assert.rejects(capture({}, digest), /mismatch/)
+  await assert.rejects(capture({}, 'image@' + id), /digest mismatch/)
+  await assert.rejects(capture({ run: () => ({ ...ok('fake'), exitCode: 2 }) }), /failed/)
+  await assert.rejects(capture({ run: () => ({ ...ok(version), truncated: true }) }), /failed/)
+  await assert.rejects(capture({ run: args => args.at(-1) === '-version' ? ok(version) : ok('fake') }), /42/)
+  await assert.rejects(capture({ run: () => ok('openjdk version "17"') }), /21/)
+  fs.unlinkSync(path.join(root, source))
+  await assert.rejects(capture({}), /ENOENT/)
+  assert.equal(fs.existsSync(path.join(root, source + '.example.json')), false)
+})
+
+test('tool inventory checks the selected example image and never executes a demo', async t => {
+  const root = setup(t)
+  const batch = await buildBatch(root, [{ task, ref }], await session(root, []))
+  const item = { repository: 'hello-lang', id: 'java', keys: ['JDK'], examples: [[task, 0]] }
+  const log = []
+  const tools = await session(root, log, { run: () => ok('PATH=/bin\njava\n') })
+  await assert.rejects(toolRecords(root, item, tools, [ref]), /First capture/)
+  for (const [file, { record }] of batch) fs.writeFileSync(file, JSON.stringify(record))
+  const outputs = await toolRecords(root, item, tools, [ref])
+  assert.equal(outputs.size, 3)
+  assert.match([...outputs.values()][1], /Hello.java.+local-wsl/)
+  assert(log.every(args => !args.includes('/src/Hello.java')))
+})

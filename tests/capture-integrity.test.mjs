@@ -313,6 +313,10 @@ test('import and prune use the version index and lock, preserving other versions
     assert.equal(fs.existsSync(path.join(destination, 'runs/capture-20260101000000001-dupold')), true);
     assert.deepEqual(read(path.join(destination, 'versions.json')), versions);
     versions.versions.pop();
+    versions.versions.at(-1).status = 'partial';
+    writeJson(path.join(destination, 'versions.json'), versions);
+    assert.throws(() => pruneRuns(destination), /Invalid or duplicate version/);
+    versions.versions.at(-1).status = 'passed';
     writeJson(path.join(destination, 'versions.json'), versions);
     writeJson(path.join(destination, 'import-lock.json'), lock);
     assert.throws(() => pruneRuns(destination), /Import lock/);

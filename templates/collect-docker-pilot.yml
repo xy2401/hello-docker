@@ -2,6 +2,15 @@ name: Collect __SCENARIO__ with Hello Docker
 on:
   workflow_dispatch:
     inputs:
+      engine:
+        description: Container engine already installed on the runner
+        type: choice
+        options: [docker, podman]
+        default: docker
+      pull:
+        description: Allow downloading only the images locked by this scenario
+        type: boolean
+        default: false
       tool_sha:
         description: Published full 40-character hello-docker commit SHA
         type: string
@@ -34,6 +43,8 @@ jobs:
           node-version: '22'
       - uses: ./.hello-docker
         with:
+          engine: ${{ inputs.engine }}
+          pull: ${{ inputs.pull }}
           manifest: __MANIFEST__
           output: .artifacts/__SCENARIO__
           tool-sha: ${{ inputs.tool_sha }}

@@ -21,7 +21,10 @@ try {
   }
   const root = fs.realpathSync(path.resolve(options.root || process.cwd()))
   if ((options.engine || options.pull) && !['plan', 'run'].includes(command)) throw new Error('--engine and --pull are for plan/run only')
-  const execution = { engine: options.engine, pull: options.pull === true }
+  const execution = {
+    engine: options.engine ?? (process.env.WSL_DISTRO_NAME && process.env.GITHUB_ACTIONS !== 'true' ? 'podman' : 'docker'),
+    pull: options.pull === true,
+  }
   if (['import-evidence', 'publish-evidence'].includes(command)) {
     const entries = options.batch ? JSON.parse(fs.readFileSync(within(root, options.batch, { exists: true }), 'utf8')) : [{ manifest: options.manifest, evidence: options.evidence }]
     const result = command === 'import-evidence'

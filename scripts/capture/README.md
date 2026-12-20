@@ -24,6 +24,8 @@ SDKMAN/JDK 的 Dockerfile 位于 Lang；MongoDB 位于 SQL；Erlang/RabbitMQ 位
 
 ## 采集入口
 
+每个扫描或案例容器最长运行 20 分钟，单条命令由记录器另行限时。失败或中断时只尝试清理本批次独有名称的容器，诊断写入 `results/cleanup.log`。不会删除已有镜像或其他项目的容器。
+
 产品完成镜像构建后，按配方中 `stages` 的顺序和 ID 传入对应镜像。每个阶段需要唯一的 `id` 和展示名称 `label`。以下示例使用 Java 配方，环境变量由调用方设置。
 
 ```bash
@@ -37,7 +39,17 @@ bash scripts/capture/run.sh \
   --site "$LOCAL_SITE_BUNDLE_DIRECTORY"
 ```
 
-MongoDB 的阶段为 `ubuntu → mongodb`，RabbitMQ 的阶段为 `ubuntu → erlang → rabbitmq`。采集前验证 linux/amd64 及父层链，解析 tag 后全程使用 image ID。每次使用全新的 workspace，旧批次不可覆盖。
+MongoDB 的阶段为 `ubuntu → mongodb`，RabbitMQ 的阶段为 `ubuntu → erlang → rabbitmq`。这两种产品的构建工具都会生成带有引擎、配方摘要和镜像 ID 的 `images.json`，直接传给公共入口即可。两种镜像参数 `--images`、`--stage` 只能选择一种。
+
+```bash
+bash scripts/capture/run.sh \
+  --source-root "$PRODUCT_ROOT" \
+  --recipe "$RECIPE_PATH" \
+  --images "$BUILD_OUTPUT_DIR/images.json" \
+  --workspace "$NEW_CAPTURE_DIRECTORY"
+```
+
+若只需核对配方与构建记录，可运行 `node scripts/capture/bundle.mjs build-stages "$RECIPE_PATH" "$BUILD_OUTPUT_DIR/images.json" "$ENGINE"`。它只读文件，输出各层的镜像 ID。配方字节、引擎、阶段顺序及镜像标识必须匹配。执行采集前还要检查本地镜像、linux/amd64 平台及父层链，全程使用实际镜像 ID。每次使用全新的 workspace，旧批次不可覆盖。
 
 只有一个读写绑定挂载：`workspace:/capture`。其中 `scripts/` 是本批脚本副本，`results/` 保存原始记录，`work/` 存案例临时文件。建议 workspace 放在 WSL 的 Linux 文件系统，源代码仍可位于 Windows 工作区。采集容器禁用外网；服务案例在单独的新容器里运行并使用回环连接。
 

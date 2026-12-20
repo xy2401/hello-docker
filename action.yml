@@ -13,6 +13,12 @@ inputs:
   tool-sha:
     description: Full published tool commit SHA (required for same-repository/local action use)
     default: ''
+  engine:
+    description: Already installed Linux engine (docker or podman)
+    default: docker
+  pull:
+    description: Allow this Actions run to pull digest-locked images
+    default: 'false'
 outputs:
   evidence-path:
     description: Artifact directory; failed executions also retain diagnostic files
@@ -35,7 +41,31 @@ runs:
         PROJECT_ROOT: ${{ inputs.project-root }}
         MANIFEST: ${{ inputs.manifest }}
         OUTPUT: ${{ inputs.output }}
+        ENGINE: ${{ inputs.engine }}
+        ALLOW_PULL: ${{ inputs.pull }}
       run: |
-        node "$TOOL_ROOT/bin/hello-docker.mjs" check-manifest --root "$PROJECT_ROOT" --manifest "$MANIFEST"
-        node "$TOOL_ROOT/bin/hello-docker.mjs" run --engine docker --pull --root "$PROJECT_ROOT" --manifest "$MANIFEST" --output "$OUTPUT"
-        node "$TOOL_ROOT/bin/hello-docker.mjs" render-evidence --root "$PROJECT_ROOT" --manifest "$MANIFEST" --evidence "$OUTPUT"
+        set -euo pipefail
+        fail() { echo "::error::$1" >&2; exit 1; }
+        [[ "$ENGINE" == docker || "$ENGINE" == podman ]] || fail 'Choose docker or podman.'
+        cli="$TOOL_ROOT/bin/hello-docker.mjs"
+        project=(--root "$PROJECT_ROOT" --manifest "$MANIFEST")
+        policy=(--engine "$ENGINE")
+        case "$ALLOW_PULL" in
+          true) policy+=(--pull) ;;
+          false) ;;
+          *) fail 'pull must be true or false.' ;;
+        esac
+        compose=$(node "$cli" plan "${project[@]}" "${policy[@]}" --json |
+          node -e 'const plan = JSON.parse(require("node:fs").readFileSync(0, "utf8")); console.log(plan.prepare.some(step => step.phase === "compose-config"))')
+        command -v "$ENGINE" >/dev/null || fail "This runner does not have $ENGINE installed."
+        "$ENGINE" info >/dev/null || fail "Cannot access the $ENGINE engine on this runner."
+        if [[ "$compose" == true ]]; then
+          if [[ "$ENGINE" == podman ]]; then
+            podman-compose --version >/dev/null || fail 'Podman Compose requires podman-compose on PATH.'
+            python3 -c 'import yaml' || fail 'Podman Compose requires PyYAML available to python3.'
+          else
+            docker compose version >/dev/null || fail 'This scenario requires Docker Compose.'
+          fi
+        fi
+        node "$cli" run "${project[@]}" "${policy[@]}" --output "$OUTPUT"
+        node "$cli" render-evidence "${project[@]}" --evidence "$OUTPUT"

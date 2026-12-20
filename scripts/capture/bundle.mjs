@@ -113,16 +113,42 @@ export function parseExit(value) {
   if (!/^(0|[1-9][0-9]{0,2})\n?$/.test(value)) return null;
   const result = Number(value); return result <= 255 ? result : null;
 }
+export function stagesFromBuild(recipeFile, imagesFile, engine) {
+  const bytes = fs.readFileSync(recipeFile);
+  const recipe = validateRecipe(JSON.parse(bytes));
+  const record = read(imagesFile);
+  if (recipe.schemaVersion !== 1 || recipe.platform !== 'linux/amd64' ||
+      record.schemaVersion !== 1 || !Array.isArray(record.stages) || !Number.isFinite(Date.parse(record.createdAt))) {
+    throw new Error('Invalid recipe platform or image build record');
+  }
+  if (record.recipeSha256 !== sha256(bytes)) throw new Error('Recipe changed since the image build');
+  if (!['podman', 'docker'].includes(record.engine) || engine !== record.engine) throw new Error('Image build engine mismatch');
+  if (!isDeepStrictEqual(record.stages.map(stage => stage.id), recipe.stages.map(stage => stage.id))) {
+    throw new Error('Build stages must match the recipe order');
+  }
+  const seen = new Set();
+  return record.stages.map(({ id, image }) => {
+    if (typeof image !== 'string' || !/^(sha256:)?[a-f0-9]{64}$/.test(image)) throw new Error('Invalid image ID for ' + id);
+    const digest = image.replace(/^sha256:/, '');
+    if (seen.has(digest)) throw new Error('Duplicate stage image ID');
+    seen.add(digest);
+    return { id, image };
+  });
+}
 export function validateImages(workspace) {
   const names = text(path.join(workspace, 'results/stages.txt')).trim().split('\n');
   const recipe = read(path.join(workspace, 'recipe.json'));
   if (!isDeepStrictEqual(names, recipe.stages.map(stage => stage.id))) throw new Error('Image stages must match the recipe order');
   const stages = names.map(id => ({ id, image: read(path.join(workspace, `results/image-${id}.json`))[0] }));
+  const imagesFile = path.join(workspace, 'results/build-images.json');
+  const build = fs.existsSync(imagesFile) ? stagesFromBuild(path.join(workspace, 'recipe.json'), imagesFile,
+    text(path.join(workspace, 'results/engine.txt')).trim()) : null;
   for (let index = 0; index < stages.length; index++) {
     const current = stages[index].image, parent = stages[index - 1]?.image;
     if (current.Architecture !== 'amd64' || current.Os !== 'linux' || !/^(sha256:)?[a-f0-9]{64}$/.test(current.Id) ||
         !Array.isArray(current.RootFS?.Layers) || !current.RootFS.Layers.length) throw new Error('Expected linux/amd64 image identity and layers');
-    if (parent && (current.RootFS?.Layers?.length <= parent.RootFS?.Layers?.length || JSON.stringify(current.RootFS.Layers.slice(0, parent.RootFS.Layers.length)) !== JSON.stringify(parent.RootFS.Layers))) throw new Error(`${stages[index].id} does not extend the captured parent image`);
+    if (build && build[index].image.replace(/^sha256:/, '') !== current.Id.replace(/^sha256:/, '')) throw new Error('Inspection differs from build record');
+    if (parent && (current.RootFS.Layers.length <= parent.RootFS.Layers.length || JSON.stringify(current.RootFS.Layers.slice(0, parent.RootFS.Layers.length)) !== JSON.stringify(parent.RootFS.Layers))) throw new Error(`${stages[index].id} does not extend the captured parent image`);
   }
   return stages;
 }
@@ -296,7 +322,7 @@ function readVersionIndex(destination) {
   const seen = new Set(), captures = new Set();
   for (const item of index.versions) {
     if (typeof item.version !== 'string' || !item.version.trim() || seen.has(item.version) || captures.has(item.captureId) ||
-      !safeId(item.product) || item.product !== lock.product || !['passed', 'partial', 'failed'].includes(item.status) ||
+      !safeId(item.product) || item.product !== lock.product || item.status !== 'passed' ||
       !/^capture-[a-z0-9-]+$/.test(item.captureId) || item.manifestFile !== `runs/${item.captureId}/manifest.json` ||
       !/^[a-f0-9]{64}$/.test(item.manifestSha256)) throw new Error('Invalid or duplicate version entry');
     seen.add(item.version);
@@ -365,12 +391,15 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const [command, ...args] = process.argv.slice(2);
   try {
     if (command === 'prepare') prepare(...args);
+    else if (command === 'build-stages') {
+      for (const { id, image } of stagesFromBuild(...args)) console.log(id + '=' + image);
+    }
     else if (command === 'validate-images') validateImages(...args);
     else if (command === 'finish') { if (finish(...args).status !== 'passed') process.exitCode = 2; }
     else if (command === 'verify') console.log(JSON.stringify({ valid: true, status: verify(...args).state.status }));
     else if (command === 'import') importBundle(...args);
     else if (command === 'prune') console.log(JSON.stringify(pruneRuns(...args)));
     else if (command === 'archive') archive(...args);
-    else throw new Error('bundle.mjs prepare|validate-images|finish|verify|import|prune|archive');
+    else throw new Error('bundle.mjs prepare|build-stages|validate-images|finish|verify|import|prune|archive');
   } catch (error) { console.error(error.stack); process.exitCode = 1; }
 }

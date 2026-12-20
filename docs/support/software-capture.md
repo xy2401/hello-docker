@@ -48,7 +48,9 @@ bash scripts/capture/run.sh \
   --stage "jdk=$JDK_IMAGE_ID"
 ```
 
-每次要求全新目录，旧批次不覆盖。仅挂载一个读写目录 `workspace:/capture`：`scripts/` 保存本批脚本副本，`results/` 保存原始输出，`work/` 保存案例临时数据。建议采集目录放在 WSL 的 Linux 文件系统，源代码可继续保存在 Windows 工作区。扫描与案例使用不同的新容器；采集容器禁用外网，服务案例通过回环地址通信。
+MongoDB、RabbitMQ 也使用这个入口，传入 `--images "$BUILD_OUTPUT_DIR/images.json"`，省去逐项指定 `--stage`。公共工具核对配方摘要、引擎、镜像顺序和实际 ID，仓库仅保留各自的产品安装脚本与案例。
+
+每次要求全新目录，旧批次不覆盖。仅挂载一个读写目录 `workspace:/capture`，其中 `scripts/` 保存本批脚本副本，`results/` 保存原始输出，`work/` 保存案例临时数据。建议采集目录放在 WSL 的 Linux 文件系统，源代码可继续保存在 Windows 工作区。扫描与案例使用不同的新容器，采集容器禁用外网，服务案例通过回环地址通信。
 
 完整参数及验证命令见[公共采集脚本说明](https://github.com/xy2401/hello-docker/blob/main/scripts/capture/README.md)。
 
