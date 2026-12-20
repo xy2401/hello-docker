@@ -1,11 +1,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { release } from 'node:os';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { randomBytes } from 'node:crypto';
 import { isDeepStrictEqual } from 'node:util';
 import { makeSiteBundle, commandsFromFiles, transitionIndex, sha256, stableJson, inside, safeRelative } from './data.mjs';
 import { normalizeSnapshot } from './normalize.mjs';
+import { captureOrigin, engineSummary, publicCapture, validateOrigin } from './provenance.mjs';
 
 const read = file => JSON.parse(fs.readFileSync(file, 'utf8'));
 const write = (file, data) => { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, stableJson(data)); };
@@ -32,11 +34,17 @@ function artifactResolver(root) {
   };
 }
 function sourceAt(directory) {
-  try {
-    const git = (...args) => execFileSync('git', ['-C', directory, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
-    const remote = git('remote', 'get-url', 'origin');
-    return { commit: git('rev-parse', 'HEAD'), dirty: !!git('status', '--porcelain', '--untracked-files=normal'), repository: remote.replace(/^git@([^:]+):/, 'https://$1/').replace(/\.git$/, '') };
-  } catch { return { commit: null, dirty: true }; }
+  const git = (...args) => execFileSync('git', ['-C', directory, ...args], { encoding: 'utf8', timeout: 15000 }).trim();
+  const remote = git('remote', 'get-url', 'origin');
+  return {
+    root: fs.realpathSync(git('rev-parse', '--show-toplevel')),
+    commit: git('rev-parse', 'HEAD'),
+    dirty: !!git('status', '--porcelain', '--untracked-files=normal'),
+    repository: remote.replace(/^git@github\.com:/, 'https://github.com/').replace(/\.git$/, ''),
+  };
+}
+function recordedEngine(workspace) {
+  return engineSummary(text(path.join(workspace, 'results/engine.txt')).trim(), read(path.join(workspace, 'results/engine.json')));
 }
 export function validateRecipe(recipe) {
   if (!safeId(recipe.product?.id) || typeof recipe.product.version !== 'string' || !recipe.product.version.trim() || !Array.isArray(recipe.examples) || recipe.examples.length !== 5) throw new Error('Recipe needs a product/version and five example groups');
@@ -55,13 +63,31 @@ export function validateRecipe(recipe) {
   }
   return recipe;
 }
-export function prepare(workspace, recipeFile, toolDirectory) {
+export function prepare(workspace, recipeFile, toolDirectory, sourceRoot) {
+  if (!sourceRoot || !toolDirectory) throw new Error('Product checkout and tool directory are required');
+  if (process.platform !== 'linux' || (process.env.GITHUB_ACTIONS !== 'true' && !/microsoft/i.test(release()))) {
+    throw new Error('Layered capture requires Linux GitHub Actions or WSL');
+  }
+  const source = sourceAt(sourceRoot), tool = sourceAt(toolDirectory);
+  if (fs.realpathSync(sourceRoot) !== source.root) throw new Error('Expected the product repository root');
+  return prepareCapture(workspace, recipeFile, toolDirectory, captureOrigin({
+    sourceRepository: source.repository, sourceSha: source.commit, sourceDirty: source.dirty,
+    toolSha: tool.commit, toolDirty: tool.dirty, engine: recordedEngine(workspace),
+  }, process.env));
+}
+export function prepareCapture(workspace, recipeFile, toolDirectory, origin) {
+  validateOrigin(origin);
   const recipe = validateRecipe(read(recipeFile));
-  const source = sourceAt(path.dirname(recipeFile)), toolSource = sourceAt(toolDirectory);
+  if (recipe.sourceRepository && recipe.sourceRepository !== origin.sourceRepository) throw new Error('Recipe repository mismatch');
   const sourceHashes = Object.fromEntries(filesIn(path.join(workspace, 'scripts')).map(file => [path.relative(workspace, file).split(path.sep).join('/'), sha256(fs.readFileSync(file))]));
   for (const file of filesIn(toolDirectory).filter(file => /\.(mjs|sh|yaml)$/.test(file))) sourceHashes[`tool/${path.relative(toolDirectory, file).split(path.sep).join('/')}`] = sha256(fs.readFileSync(file));
   const id = `capture-${new Date().toISOString().replace(/[^0-9]/g, '')}-${randomBytes(4).toString('hex')}`;
-  const state = { id, protocolVersion: 2, status: 'failed', execution: process.env.GITHUB_ACTIONS === 'true' ? 'github-actions' : process.env.WSL_DISTRO_NAME ? 'local-wsl' : 'local-linux', sourceSha: source.commit, sourceDirty: source.dirty, toolSha: toolSource.commit, toolDirty: toolSource.dirty, sourceHashes, recipeSha256: sha256(fs.readFileSync(recipeFile)), capturedAt: new Date().toISOString(), platform: 'linux/amd64', base: recipe.base, workflowUrl: process.env.GITHUB_ACTIONS === 'true' ? `https://github.com/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}` : null, sourceRepository: recipe.sourceRepository ?? source.repository ?? null, errors: [] };
+  const state = {
+    ...origin, id, protocolVersion: 2, status: 'failed', sourceHashes,
+    recipeSha256: sha256(fs.readFileSync(recipeFile)), capturedAt: new Date().toISOString(),
+    platform: 'linux/amd64', base: recipe.base, errors: [],
+    ...(recipe.fixtureOnly && { fixtureOnly: true }),
+  };
   write(path.join(workspace, 'run.json'), state);
   const script = ['#!/usr/bin/env bash', 'set -euo pipefail', 'source /capture/scripts/common/record.sh', 'mkdir -p /capture/work /capture/results/examples', 'cd /capture/work'];
   for (const [name, value] of Object.entries(recipe.environment ?? {})) {
@@ -94,10 +120,17 @@ export function validateImages(workspace) {
   const stages = names.map(id => ({ id, image: read(path.join(workspace, `results/image-${id}.json`))[0] }));
   for (let index = 0; index < stages.length; index++) {
     const current = stages[index].image, parent = stages[index - 1]?.image;
-    if (current.Architecture !== 'amd64' || current.Os !== 'linux' || !/^(sha256:)?[a-f0-9]{64}$/.test(current.Id)) throw new Error('Expected linux/amd64 image identity');
+    if (current.Architecture !== 'amd64' || current.Os !== 'linux' || !/^(sha256:)?[a-f0-9]{64}$/.test(current.Id) ||
+        !Array.isArray(current.RootFS?.Layers) || !current.RootFS.Layers.length) throw new Error('Expected linux/amd64 image identity and layers');
     if (parent && (current.RootFS?.Layers?.length <= parent.RootFS?.Layers?.length || JSON.stringify(current.RootFS.Layers.slice(0, parent.RootFS.Layers.length)) !== JSON.stringify(parent.RootFS.Layers))) throw new Error(`${stages[index].id} does not extend the captured parent image`);
   }
   return stages;
+}
+function imageChain(stages, recipe) {
+  return stages.map((stage, index) => ({
+    id: stage.id, label: recipe.stages[index].label,
+    imageId: stage.image.Id, parentImageId: stages[index - 1]?.image.Id ?? null,
+  }));
 }
 export function differences(before, after, transition) {
   const output = [];
@@ -113,7 +146,7 @@ export function differences(before, after, transition) {
   return output;
 }
 function collectExamples(workspace, recipe, captureId) {
-  return { schemaVersion: 1, captureId, product: recipe.product, preparation: { command: recipe.prepare, stdout: text(path.join(workspace, 'results/prepare.stdout')), stderr: text(path.join(workspace, 'results/prepare.stderr')), exitCode: parseExit(text(path.join(workspace, 'results/prepare.exit'))) }, examples: recipe.examples.map(group => {
+  return { schemaVersion: 1, captureId, product: recipe.product, preparation: { command: recipe.prepare ?? null, stdout: text(path.join(workspace, 'results/prepare.stdout')), stderr: text(path.join(workspace, 'results/prepare.stderr')), exitCode: parseExit(text(path.join(workspace, 'results/prepare.exit'))) }, examples: recipe.examples.map(group => {
     const steps = group.steps.map(step => {
       const directory = path.join(workspace, 'results/examples', group.id, step.id);
       const exitCode = parseExit(text(path.join(directory, 'exit')));
@@ -164,9 +197,9 @@ export function finish(workspace) {
     return { ...file, origin: owned ? 'product' : base.entries.has(file.path) && !baseChanges.has(file.path) ? 'system' : previous.entries.has(file.path) && !finalChanges.has(file.path) ? 'dependency' : 'unconfirmed', introducedAt: stages[first]?.id ?? stages.at(-1).id, ownership: owned ? { method: 'declared-install-root', root: productRoot, imageId: stages.at(-1).image.Id, recipeSha256: state.recipeSha256, note: '安装目录归属；缓存、系统工具及包装脚本不计为产品命令。' } : null };
   });
   const commands = commandsFromFiles(records, recipe), examples = collectExamples(workspace, recipe, state.id);
-  state.stages = stages.map((stage, index) => ({ id: stage.id, label: recipe.stages[index].label, imageId: stage.image.Id, parentImageId: stages[index - 1]?.image.Id ?? null }));
+  state.stages = imageChain(stages, recipe);
   state.snapshots = Object.fromEntries(stages.map((stage, index) => [stage.id, snapshots[index].summary]));
-  state.engine = read(path.join(workspace, 'results/engine.json'));
+  if (!isDeepStrictEqual(state.engine, recordedEngine(workspace))) throw new Error('Engine changed during capture');
   state.base = { ...(recipe.base ?? {}), image: stages[0].image.Id };
   if (!commands.length) state.errors.push('No product commands could be attributed');
   if (examples.preparation.exitCode !== 0 || parseExit(text(path.join(workspace, 'results/cases.exit'))) !== 0) state.errors.push('Example preparation or container execution failed');
@@ -179,13 +212,16 @@ export function finish(workspace) {
   }
   write(path.join(workspace, 'run.json'), state);
   const site = path.join(workspace, 'site');
-  makeSiteBundle(site, recipe, state, records, changes, commands, examples);
+  makeSiteBundle(site, recipe, publicCapture(state), records, changes, commands, examples);
   console.log(JSON.stringify({ captureId: state.id, status: state.status, files: records.length, commands: commands.length, changes: changes.length, snapshots: state.snapshots, errors: state.errors }));
   return state;
 }
 export function verify(workspace) {
   const state = read(path.join(workspace, 'run.json')), site = path.join(workspace, 'site'), manifest = read(path.join(site, 'manifest.json'));
-  if (manifest.schemaVersion !== 1 || state.protocolVersion !== 2 || !/^capture-[a-z0-9-]+$/.test(state.id) || !['passed', 'partial', 'failed'].includes(state.status) || !['local-wsl', 'local-linux', 'github-actions'].includes(state.execution) || !isDeepStrictEqual(state, manifest.capture)) throw new Error('Mixed or unsupported capture provenance');
+  if (manifest.schemaVersion !== 1 || state.protocolVersion !== 2 || !/^capture-[a-z0-9-]+$/.test(state.id) ||
+      !['passed', 'partial', 'failed'].includes(state.status) || !isDeepStrictEqual(publicCapture(state), manifest.capture)) {
+    throw new Error('Mixed or unsupported capture provenance');
+  }
   for (const [root, artifacts] of [[workspace, state.artifacts], [site, manifest.artifacts]]) {
     const resolve = artifactResolver(root);
     if (!artifacts || !Object.keys(artifacts).length) throw new Error('Missing artifact hashes');
@@ -199,12 +235,22 @@ export function verify(workspace) {
   if (sha256(fs.readFileSync(path.join(workspace, 'recipe.json'))) !== state.recipeSha256) throw new Error('Recipe hash mismatch');
   const recipe = validateRecipe(read(path.join(workspace, 'recipe.json')));
   if (!isDeepStrictEqual(recipe.product, manifest.product)) throw new Error('Product mismatch');
-  if (!Array.isArray(state.stages) || state.stages.length !== recipe.stages.length || state.stages.some(({ id, label }, i) => id !== recipe.stages[i].id || label !== recipe.stages[i].label)) throw new Error('Capture stages do not match recipe');
+  if (recipe.sourceRepository && recipe.sourceRepository !== state.sourceRepository) throw new Error('Recipe repository mismatch');
+  if (!state.artifacts['results/engine.json'] || !state.artifacts['results/engine.txt'] ||
+      !isDeepStrictEqual(state.engine, recordedEngine(workspace))) throw new Error('Engine evidence mismatch');
+  if (Boolean(recipe.fixtureOnly) !== Boolean(state.fixtureOnly)) throw new Error('Fixture provenance mismatch');
+  const chain = imageChain(validateImages(workspace), recipe);
+  if (!isDeepStrictEqual(state.stages, chain) || state.base.image !== chain[0].imageId ||
+      state.platform !== 'linux/amd64' || !Number.isFinite(Date.parse(state.capturedAt))) {
+    throw new Error('Capture stages or platform do not match recorded images');
+  }
   for (const name of [manifest.catalog, manifest.examples, manifest.fileIndex, manifest.diffIndex]) if (!manifest.artifacts[name]) throw new Error('Missing bundle entrypoint');
   const load = name => { if (!manifest.artifacts[name]) throw new Error('Unhashed chunk reference'); return read(inside(site, name)); };
   const fileIndex = load(manifest.fileIndex), diffIndex = load(manifest.diffIndex), paths = new Set();
   const examples = load(manifest.examples);
-  if (!isDeepStrictEqual(examples, read(path.join(workspace, 'examples.json'))) || examples.examples.some(group => group.steps.some(step => typeof step.cwd !== 'string' || !step.cwd.startsWith('/')))) throw new Error('Invalid example evidence or working directory');
+  if (!isDeepStrictEqual(examples, read(path.join(workspace, 'examples.json'))) ||
+      !isDeepStrictEqual(examples, collectExamples(workspace, recipe, state.id)) ||
+      examples.examples.some(group => group.steps.some(step => typeof step.cwd !== 'string' || !step.cwd.startsWith('/')))) throw new Error('Invalid example evidence or working directory');
   let count = 0, changes = 0;
   for (const directory of fileIndex.directories) {
     let directoryCount = 0;
@@ -227,7 +273,20 @@ export function verify(workspace) {
   }
   if (!isDeepStrictEqual(diffIndex.transitions, transitions.values())) throw new Error('Invalid transition index');
   if (count !== fileIndex.total || changes !== diffIndex.total) throw new Error('Index count mismatch');
-  if (state.status === 'passed' && (state.errors.length || Object.values(state.snapshots).some(snapshot => !snapshot.complete) || examples.examples.some(group => group.status !== 'passed'))) throw new Error('Invalid passed status');
+  if (state.status === 'passed') {
+    if (state.errors.length || chain.some(stage => !state.snapshots[stage.id]?.complete) ||
+        examples.preparation.exitCode !== 0 || parseExit(text(path.join(workspace, 'results/cases.exit'))) !== 0 ||
+        examples.examples.some(group => group.status !== 'passed')) throw new Error('Invalid passed status');
+    // Partial captures may have missing/changed scripts. A successful capture
+    // must bind the executed script bytes to the originally recorded inputs.
+    for (const [name, hash] of Object.entries(state.sourceHashes)) {
+      const archived = safeRelative(name).replace(/^tool\//, 'scripts/common/');
+      if (!hash || state.artifacts[archived]?.sha256 !== hash) throw new Error('Invalid source hash: ' + name);
+    }
+    for (const name of Object.keys(state.artifacts).filter(name => name.startsWith('scripts/'))) {
+      if (!state.sourceHashes[name]) throw new Error('Missing source hash: ' + name);
+    }
+  }
   return { state, manifest };
 }
 function readVersionIndex(destination) {
@@ -264,6 +323,7 @@ export function pruneRuns(destination) {
 }
 export function importBundle(workspace, destination) {
   const { state, manifest } = verify(workspace), source = path.join(workspace, 'site');
+  if (state.status !== 'passed' || state.fixtureOnly) throw new Error('Only passed non-fixture evidence may be imported');
   const versionsFile = path.join(destination, 'versions.json');
   const runsDir = path.join(destination, 'runs');
   const versions = fs.existsSync(versionsFile) || fs.existsSync(path.join(destination, 'import-lock.json')) || (fs.existsSync(runsDir) && fs.readdirSync(runsDir).length)

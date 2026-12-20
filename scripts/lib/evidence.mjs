@@ -3,6 +3,7 @@ import path from 'node:path'
 import assert from 'node:assert/strict'
 import { evaluateAssertions } from './manifest.mjs'
 import { inspectImage, inspectEngine, checkComposeConfig, checkContainer } from './runner.mjs'
+import { validateOrigin } from '../capture/provenance.mjs'
 import { makePlan } from './plan.mjs'
 import { sha256, sourceHashes, within, portableArgs } from './paths.mjs'
 
@@ -18,11 +19,13 @@ export function checkEvidence(root, manifest, directory, { allowFixture = false 
   assert(['github-actions', 'local-wsl'].includes(result.execution) || (allowFixture && result.execution === 'fixture'), 'Fixture evidence cannot be published')
   assert(/^[a-f0-9]{40}$/.test(result.source?.sha), 'Missing source SHA')
   assert(/^[a-f0-9]{40}$/.test(result.toolSha), 'Missing tool SHA')
+  if (result.execution !== 'fixture') validateOrigin({
+    ...result, sourceRepository: 'https://github.com/' + result.source.repository, sourceSha: result.source.sha,
+  })
   assert.equal(typeof result.pull, 'boolean', 'Missing image policy')
   if (result.execution === 'local-wsl') {
-    assert.equal(result.workflowUrl, null)
     assert(/^wsl-[a-f0-9-]+$/.test(result.runId), 'Invalid WSL batch id')
-    assert(result.engine.name === 'podman' && result.engine.rootless && !result.pull, 'WSL requires offline rootless Podman')
+    assert(!result.pull, 'WSL requires an offline image policy')
   } else if (result.execution === 'github-actions') {
     assert(/^\d+$/.test(result.runId), 'Missing run id')
     assert.equal(result.workflowUrl, `https://github.com/${result.source.repository}/actions/runs/${result.runId}`, 'Invalid workflow provenance')

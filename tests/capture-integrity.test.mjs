@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { prepare, verify, pruneRuns } from '../scripts/capture/bundle.mjs';
+import { prepareCapture, verify, pruneRuns } from '../scripts/capture/bundle.mjs';
 import { sha256 } from '../scripts/capture/data.mjs';
 
 const processor = fileURLToPath(new URL('../scripts/capture/bundle.mjs', import.meta.url));
@@ -41,13 +41,13 @@ function snapshot(directory, installed) {
   write(path.join(directory, 'steps.tsv'), requiredSteps.map(name => `${name}\t0\n`).join(''));
 }
 
-function fixture() {
+function fixture({ testImport = false } = {}) {
   const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'capture-integrity-test-'));
   const workspace = path.join(temporary, 'workspace');
   const script = path.join(workspace, 'scripts/common/record.sh');
   write(script, '# Synthetic test source; never executed.\n');
   const recipe = {
-    schemaVersion: 1, fixtureOnly: true,
+    schemaVersion: 1, fixtureOnly: !testImport,
     product: { id: 'fixture-only', name: 'Unit test fixture', version: 'synthetic' },
     stages: [{ id: 'base', label: 'Base' }, { id: 'installed', label: 'Installed' }],
     productRoots: ['/opt/fixture'], commandRoots: ['/opt/fixture/bin'], commandNotes: {},
@@ -60,15 +60,21 @@ function fixture() {
   };
   const recipeFile = path.join(workspace, 'recipe.json');
   writeJson(recipeFile, recipe);
-  prepare(workspace, recipeFile, path.dirname(script));
-  const state = read(path.join(workspace, 'run.json'));
-  state.fixtureOnly = true;
-  writeJson(path.join(workspace, 'run.json'), state);
+  prepareCapture(workspace, recipeFile, path.dirname(script), {
+    execution: 'local-wsl', workflowUrl: null,
+    engine: { name: 'podman', version: '5.7.0', rootless: true },
+    sourceRepository: 'https://github.com/example/fixture-only',
+    sourceSha: 'a'.repeat(40), toolSha: 'b'.repeat(40), sourceDirty: true, toolDirty: false,
+  });
   write(path.join(workspace, 'results/stages.txt'), 'base\ninstalled\n');
   const image = { Architecture: 'amd64', Os: 'linux' };
   writeJson(path.join(workspace, 'results/image-base.json'), [{ ...image, Id: 'a'.repeat(64), RootFS: { Layers: ['fixture-base'] } }]);
   writeJson(path.join(workspace, 'results/image-installed.json'), [{ ...image, Id: 'b'.repeat(64), RootFS: { Layers: ['fixture-base', 'fixture-installed'] } }]);
-  writeJson(path.join(workspace, 'results/engine.json'), { fixtureOnly: true, engine: 'synthetic; no containers executed' });
+  write(path.join(workspace, 'results/engine.txt'), 'podman\n');
+  writeJson(path.join(workspace, 'results/engine.json'), {
+    host: { hostname: 'private-host', security: { rootless: true } },
+    version: { Version: '5.7.0' },
+  });
   snapshot(path.join(workspace, 'results/base'), false);
   snapshot(path.join(workspace, 'results/installed'), true);
   for (const name of ['base', 'installed', 'cases', 'prepare']) write(path.join(workspace, `results/${name}.exit`), '0\n');
@@ -108,6 +114,9 @@ test('complete synthetic evidence verifies and generated execution scripts are s
     const { manifest } = verify(item.workspace);
     assert.equal(manifest.capture.id, state.id);
     assert.equal(manifest.capture.protocolVersion, 2);
+    assert.deepEqual(manifest.capture.engine, { name: 'podman', version: '5.7.0', rootless: true });
+    assert.ok(!JSON.stringify(manifest).includes('private-host'));
+    assert.equal(cli('import', item.workspace, path.join(item.temporary, 'must-not-publish')).status, 1);
     assert.deepEqual(manifest.capture.stages.map(stage => stage.label), ['Base', 'Installed']);
     const index = read(path.join(item.workspace, 'site', manifest.diffIndex));
     assert.deepEqual(index.transitions, [{ id: 'base-to-installed', label: 'Base → Installed', count: 1, chunks: index.chunks }]);
@@ -171,6 +180,28 @@ test('corrupted raw evidence is rejected before import writes any destination', 
   } finally { item.clean(); }
 });
 
+test('matching edits to the raw and public indexes cannot change the recorded engine, images or source hashes', () => {
+  const item = fixture();
+  try {
+    const state = finishFixture(item);
+    const manifestFile = path.join(item.workspace, 'site/manifest.json');
+    const manifest = read(manifestFile);
+    for (const [edit, error] of [
+      [capture => { capture.engine.version = '5.8.2'; }, /Engine evidence mismatch/],
+      [capture => { capture.stages[1].imageId = 'c'.repeat(64); }, /recorded images/],
+      [capture => { capture.sourceHashes['scripts/cases.sh'] = '0'.repeat(64); }, /Invalid source hash/],
+      [capture => { delete capture.sourceHashes['scripts/cases.sh']; }, /Missing source hash/],
+    ]) {
+      const raw = structuredClone(state), site = structuredClone(manifest);
+      edit(raw);
+      edit(site.capture);
+      writeJson(path.join(item.workspace, 'run.json'), raw);
+      writeJson(manifestFile, site);
+      assert.throws(() => verify(item.workspace), error);
+    }
+  } finally { item.clean(); }
+});
+
 test('a foreign capture artifact is rejected even when its content hash is valid', () => {
   const item = fixture();
   try {
@@ -209,7 +240,7 @@ test('a missing transition label is rejected even if the chunk hash was updated'
 });
 
 test('modified site bytes fail hash verification and an existing immutable batch cannot be replaced', () => {
-  const item = fixture();
+  const item = fixture({ testImport: true });
   try {
     finishFixture(item);
     const manifest = read(path.join(item.workspace, 'site/manifest.json'));
@@ -229,7 +260,7 @@ test('modified site bytes fail hash verification and an existing immutable batch
 });
 
 test('import and prune use the version index and lock, preserving other versions and unrelated files', () => {
-  const first = fixture(), second = fixture();
+  const first = fixture({ testImport: true }), second = fixture({ testImport: true });
   try {
     const firstState = finishFixture(first);
     const destination = path.join(first.temporary, 'published');
@@ -252,6 +283,19 @@ test('import and prune use the version index and lock, preserving other versions
     assert.equal(sha256(fs.readFileSync(path.join(destination, lock.manifestFile))), lock.manifestSha256);
     assert.equal(fs.existsSync(path.join(destination, `runs/${firstState.id}`)), true);
     assert.equal(fs.existsSync(path.join(destination, 'runs/capture-20260101000000000-keepother')), true);
+
+    const broken = fixture({ testImport: true });
+    try {
+      write(path.join(broken.step, 'exit'), '1\n');
+      const partial = finishFixture(broken, 2);
+      assert.equal(partial.status, 'partial');
+      assert.equal(cli('archive', broken.workspace, path.join(broken.temporary, 'raw')).status, 0);
+      const attempt = cli('import', broken.workspace, destination);
+      assert.equal(attempt.status, 1);
+      assert.match(attempt.stderr, /Only passed/);
+      assert.deepEqual(read(path.join(destination, 'import-lock.json')), lock);
+      assert.ok(!fs.existsSync(path.join(destination, 'runs', partial.id)));
+    } finally { broken.clean(); }
 
     const secondState = finishFixture(second);
     assert.notEqual(secondState.id, firstState.id);

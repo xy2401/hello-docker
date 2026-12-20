@@ -1,6 +1,6 @@
 # 软件命令与完整文件采集
 
-当前方案使用 **Bash + Podman / Docker + Compose**：先构建可复用的独立镜像，再采集各层完整文件清单，最后用 Node.js 整理差分、命令目录和案例结果。本地在 WSL2 或原生 Linux 执行，手动 Actions 调用同一套脚本。每批是否完整、案例是否通过，以真实记录为准。
+先构建可复用的独立镜像，再用 Bash 和 Compose 采集各层完整文件清单，最后用 Node.js 整理差分、命令目录和案例结果。WSL 的 rootless Podman 和 GitHub Actions 的 Docker 或 Podman 都可以提供正式证据。执行平台和引擎分别标明。
 
 ## 独立镜像与项目归属
 
@@ -28,7 +28,7 @@ Ubuntu 26.04 更新后基线                   Hello Docker
 
 ## 本地执行与单一挂载
 
-在 WSL2 / Linux 中准备 Node.js 22、Podman 和 Compose provider。默认使用 rootless Podman，provider 明确设置为 `podman-compose`；设 `ENGINE=docker` 使用 Docker Compose。从 Hello Docker 仓库根目录构建公共基线：
+在 WSL 中准备 Node.js 22、rootless Podman 和 `podman-compose`。公共基线的构建会下载依赖，需要提前安排。已有基线和产品镜像时可以跳过所有构建步骤。以下构建命令从 Hello Docker 仓库根目录执行。
 
 ```bash
 export ENGINE=podman PODMAN_COMPOSE_PROVIDER=podman-compose
@@ -36,10 +36,11 @@ export BASE_IMAGE=localhost/hello-capture/ubuntu:26.04
 bash support/capture/ubuntu/build.sh
 ```
 
-随后在产品项目构建子层。版本及入口见 [Java](https://github.com/xy2401/hello-lang/tree/main/support/capture/java)、[MongoDB](https://github.com/xy2401/hello-sql/tree/main/support/capture/mongodb)、[RabbitMQ](https://github.com/xy2401/hello-mq/tree/main/support/capture/rabbitmq) 源码目录。以 Java 为例，公共入口按照配方中 `stages` 的顺序接收镜像。
+各产品的版本与构建入口见 [Java](https://github.com/xy2401/hello-lang/tree/main/support/capture/java)、[MongoDB](https://github.com/xy2401/hello-sql/tree/main/support/capture/mongodb)、[RabbitMQ](https://github.com/xy2401/hello-mq/tree/main/support/capture/rabbitmq) 源码目录。以 Java 为例，将 `PRODUCT_ROOT` 指向 Hello Lang 的 Git 仓库根目录，`RECIPE_PATH` 指向生成的配方，按照 `stages` 的顺序传入构建时记录的镜像 ID。公共采集入口只使用已存在的镜像。
 
 ```bash
 bash scripts/capture/run.sh \
+  --source-root "$PRODUCT_ROOT" \
   --recipe "$RECIPE_PATH" \
   --workspace "$NEW_CAPTURE_DIRECTORY" \
   --stage "ubuntu=$BASE_IMAGE_ID" \
@@ -73,7 +74,9 @@ node scripts/capture/bundle.mjs archive "$CAPTURE_DIRECTORY" "$NEW_PRODUCT_ARCHI
 node scripts/capture/bundle.mjs import "$CAPTURE_DIRECTORY" "$LOCAL_SITE_BUNDLE_DIRECTORY"
 ```
 
-归档保留清单、脚本和执行证据，不复制 `work/` 内的数据库、cookie 或其他案例文件。展示包保存采集协议版本 2、采集 ID、工具和产品来源、工作区修改状态及内容哈希。导入前核验批次一致性。各站独立构建部署，页面通过 `versions.json` 和 `import-lock.json` 读取本站 `runs/<采集 ID>/manifest.json` 指向的展示数据。
+归档保留清单、脚本和执行证据，不复制 `work/` 内的数据库、cookie 或其他案例文件。原始引擎数据中的宿主机信息只留在归档。展示包保存采集协议版本 2、批次 ID、工具和产品提交、工作区修改状态、内容哈希、执行平台、引擎及版本、rootless 状态。云端采集还显示工作流链接。
+
+只有通过的真实批次才能更新展示版本。失败或部分完成时保留诊断和原有成功结果。各站独立构建部署，页面通过 `versions.json` 和 `import-lock.json` 读取本站 `runs/<采集 ID>/manifest.json` 指向的展示数据。
 
 各产品页的 `/products/<产品 ID>/docker-commands` 展示命令、最终文件清单和阶段差异，按目录分块加载，每页 50 项。`/products/<产品 ID>/docker-command-ops` 展示命令、备注和实际输出，结构化结果可切换表格或 JSON。
 

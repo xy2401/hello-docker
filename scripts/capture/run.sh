@@ -3,11 +3,12 @@
 set -euo pipefail
 here=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 engine=${ENGINE:-podman}
-recipe= workspace= site=
+recipe= workspace= site= source_root=
 stages=()
 while (($#)); do
   case "$1" in
     --recipe) recipe=$2; shift 2;;
+    --source-root) source_root=$2; shift 2;;
     --workspace) workspace=$2; shift 2;;
     --site) site=$2; shift 2;;
     --stage) stages+=("$2"); shift 2;;
@@ -15,8 +16,9 @@ while (($#)); do
   esac
 done
 case "$engine" in podman|docker) ;; *) echo 'ENGINE must be podman or docker' >&2; exit 2;; esac
-[[ -n "$recipe" && -n "$workspace" && ${#stages[@]} -ge 2 ]] || { echo 'run.sh --recipe FILE --workspace NEW_DIRECTORY --stage name=image --stage name=image [--site DIRECTORY]' >&2; exit 2; }
+[[ -n "$recipe" && -n "$source_root" && -n "$workspace" && ${#stages[@]} -ge 2 ]] || { echo 'run.sh --source-root PRODUCT_REPOSITORY --recipe FILE --workspace NEW_DIRECTORY --stage name=image --stage name=image [--site DIRECTORY]' >&2; exit 2; }
 recipe=$(realpath -- "$recipe")
+source_root=$(realpath -- "$source_root")
 if [[ -e "$workspace" ]]; then echo 'Use a new workspace for each immutable capture.' >&2; exit 2; fi
 mkdir -p -- "$workspace"
 workspace=$(realpath -- "$workspace")
@@ -26,9 +28,13 @@ processor=$workspace/scripts/common/bundle.mjs
 while IFS= read -r -d '' source; do cp -- "$source" "$workspace/scripts/product/"; done < <(find "$(dirname "$recipe")" -maxdepth 1 -type f \( -name '*.sh' -o -name '*.json' -o -name '*.mjs' -o -name '*Dockerfile*' -o -name '*.yaml' \) -print0)
 if [[ -d "$(dirname "$recipe")/source" ]]; then cp -R -- "$(dirname "$recipe")/source" "$workspace/scripts/product/source"; fi
 cp -- "$recipe" "$workspace/recipe.json"
-node "$here/bundle.mjs" prepare "$workspace" "$recipe" "$here"
-"$engine" info --format json > "$workspace/results/engine.json"
+if [[ "$engine" == podman ]]; then
+  podman info --format json > "$workspace/results/engine.json"
+else
+  docker info --format '{{json .}}' > "$workspace/results/engine.json"
+fi
 printf '%s\n' "$engine" > "$workspace/results/engine.txt"
+node "$here/bundle.mjs" prepare "$workspace" "$recipe" "$here" "$source_root"
 export PODMAN_COMPOSE_PROVIDER=${PODMAN_COMPOSE_PROVIDER:-podman-compose}
 "$engine" compose version > "$workspace/results/compose.stdout" 2> "$workspace/results/compose.stderr"
 names=()
@@ -61,5 +67,5 @@ status=0
 printf '%s\n' "$status" > "$workspace/results/cases.exit"
 result=0
 node "$processor" finish "$workspace" || result=$?
-if [[ -n "$site" ]]; then node "$processor" import "$workspace" "$site"; fi
+if [[ "$result" == 0 && -n "$site" ]]; then node "$processor" import "$workspace" "$site"; fi
 exit "$result"

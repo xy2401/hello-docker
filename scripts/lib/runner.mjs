@@ -3,6 +3,7 @@ import path from 'node:path'
 import { randomUUID } from 'node:crypto'
 import os from 'node:os'
 import { execFileSync } from 'node:child_process'
+import { engineSummary } from '../capture/provenance.mjs'
 import { makePlan } from './plan.mjs'
 import { evaluateAssertions } from './manifest.mjs'
 import { executeProcess } from './process.mjs'
@@ -51,14 +52,7 @@ export function executionContext(root, toolRoot, { engine, pull = false } = {}) 
 }
 
 export function inspectEngine(output, name) {
-  const info = JSON.parse(output)
-  if (name === 'docker' && typeof info.ServerVersion === 'string' && info.ServerVersion.trim() && Array.isArray(info.SecurityOptions)) {
-    return { name, version: info.ServerVersion, rootless: info.SecurityOptions.includes('name=rootless') }
-  }
-  if (name === 'podman' && typeof info.version?.Version === 'string' && info.version.Version.trim() && typeof info.host?.security?.rootless === 'boolean') {
-    return { name, version: info.version.Version, rootless: info.host.security.rootless }
-  }
-  throw new Error('Missing container engine metadata for ' + name)
+  return engineSummary(name, JSON.parse(output))
 }
 
 const imageId = id => /^(?:sha256:)?[a-f0-9]{64}$/.test(id) ? 'sha256:' + id.replace(/^sha256:/, '') : null

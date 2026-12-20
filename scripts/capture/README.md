@@ -2,9 +2,15 @@
 
 公共工具接收已有镜像与产品配方。产品项目负责安装、版本锁、案例和原始批次。Docker 项目负责 Ubuntu 基线、Bash 全量扫描、JSON 整理与展示包核验。
 
-## 本地环境
+## 执行环境与来源
 
-在 WSL2 或原生 Linux 中运行，需要 Node.js 22、Podman 和 `podman-compose`。默认使用 rootless Podman，设置 `ENGINE=docker` 可改用 Docker Compose。无需 Windows Docker Desktop，也不修改宿主机的 Java、数据库或 MQ 安装。
+正式采集支持 WSL 中的 rootless Podman，以及 GitHub Actions 上的 Podman 或 Docker。默认 `ENGINE=podman`。WSL 需要 Node.js 22、Podman 和 `podman-compose`。云端选择 Docker 时设置 `ENGINE=docker`。采集只读取已构建的本地镜像，缺镜像时会在扫描前停止。
+
+`--source-root` 必须指向产品 Git 仓库根目录。配方可以位于仓库外的构建目录。工具会从产品和公共工具各自的 Git 检出读取提交和工作区状态。云端核对工作流所在仓库及提交，记录运行链接。WSL 实测不生成工作流链接。
+
+## 单独构建基线
+
+构建基线会更新系统并下载依赖。已有基线时跳过本节，直接运行下一节的采集命令。
 
 ```bash
 export ENGINE=podman PODMAN_COMPOSE_PROVIDER=podman-compose
@@ -22,6 +28,7 @@ SDKMAN/JDK 的 Dockerfile 位于 Lang；MongoDB 位于 SQL；Erlang/RabbitMQ 位
 
 ```bash
 bash scripts/capture/run.sh \
+  --source-root "$PRODUCT_ROOT" \
   --recipe "$RECIPE_PATH" \
   --workspace "$NEW_CAPTURE_DIRECTORY" \
   --stage "ubuntu=$BASE_IMAGE_ID" \
@@ -48,7 +55,9 @@ node scripts/capture/bundle.mjs archive "$CAPTURE_DIRECTORY" "$NEW_PRODUCT_ARCHI
 node scripts/capture/bundle.mjs import "$CAPTURE_DIRECTORY" "$LOCAL_SITE_BUNDLE_DIRECTORY"
 ```
 
-archive 只复制清单、元数据、脚本与执行证据，不复制 `work/` 内的数据库或其他案例文件。展示包保留协议版本 2、采集 ID、工具提交、产品提交、工作区修改标记、实际源文件哈希和每个分块哈希。导入先核验所有文件，再更新 `versions.json` 并切换 `import-lock.json`。两个文件的当前批次必须一致，清单位于 `runs/<采集 ID>/manifest.json`。页面读取本站数据，每目录按 500 项分块、每页 50 项。原始 JSONL 属于产品项目的归档。
+archive 只复制清单、元数据、脚本与执行证据，不复制 `work/` 内的数据库或其他案例文件。原始引擎信息留在归档的 `results/engine.json` 中，包含主机信息，归档应限制访问。公开展示包使用精简字段，`execution` 记录 `local-wsl` 或 `github-actions`，`engine` 只记录名称、版本和 rootless 状态。协议版本 2、批次 ID、镜像链、工具提交、产品提交、工作区修改标记、实际源文件哈希和分块哈希一并保留。
+
+导入时先核验批次与原始证据，只有通过的真实批次才能更新 `versions.json` 并切换 `import-lock.json`。部分完成和失败批次保留诊断，不改写站点版本。清单位于 `runs/<采集 ID>/manifest.json`，两个入口文件的当前批次必须一致。页面读取本站数据，每目录按 500 项分块、每页 50 项。原始 JSONL 属于产品项目的归档。
 
 手动 Actions 可调用相同脚本，只上传产物。工具不自动提交、推送或发布镜像。新基线更新会产生新 image ID 与新批次；旧证据不会被改写。
 
