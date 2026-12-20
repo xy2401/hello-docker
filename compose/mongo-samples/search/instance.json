@@ -1,0 +1,53 @@
+{
+  "refs": {
+    "server": "docker.io/mongodb/mongodb-atlas-local@sha256:039cb7353010ee698873018c73e77e77525ef7b1f1fd65a168e157a8abcf3494"
+  },
+  "runtime": "db",
+  "services": {
+    "db": {
+      "image": "server",
+      "hostname": "atlas",
+      "environment": {
+        "MONGODB_INITDB_DATABASE": "sample_mflix",
+        "DO_NOT_TRACK": "1",
+        "MONGOSH_DISABLE_TELEMETRY": "1"
+      },
+      "limits": {
+        "cpus": 4,
+        "memoryMiB": 6144,
+        "pids": 2048
+      },
+      "health": [
+        "mongosh",
+        "--quiet",
+        "--norc",
+        "mongodb://127.0.0.1:27017/sample_mflix",
+        "--eval",
+        "if (!db.hello().isWritablePrimary || !db.hello().setName) quit(1); if (!db.getCollectionNames().includes('movies')) db.createCollection('movies'); db.movies.getSearchIndexes()"
+      ],
+      "mounts": [
+        [
+          "src",
+          "/src",
+          "ro"
+        ]
+      ]
+    }
+  },
+  "versionArgv": [
+    "mongosh",
+    "--norc",
+    "--quiet",
+    "--eval",
+    "print(\"MongoDB \" + db.version()); print(\"mongosh \" + version())"
+  ],
+  "argv": [
+    "mongosh",
+    "--norc",
+    "--quiet",
+    "mongodb://127.0.0.1:27017/sample_mflix",
+    "--file",
+    "/src/check.js"
+  ],
+  "timeoutMs": 145000
+}

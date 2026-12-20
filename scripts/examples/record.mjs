@@ -11,7 +11,7 @@ const repositoryDigest = /^[a-z0-9][a-z0-9._:/-]*@sha256:[a-f0-9]{64}$/
 export const immutableImage = ref => typeof ref === 'string' && (imageId.test(ref) || repositoryDigest.test(ref))
 
 function inputPath(root, name) {
-  assert.match(name, /^(demos|scripts)\/(?:[\w.-]+\/)*[\w.-]+$/)
+  assert.match(name, /^(demos|scripts|compose)\/(?:[\w.-]+\/)*[\w.-]+$/)
   assert(!name.split('/').some(part => part === '.' || part === '..'), 'Invalid example path')
   const file = path.resolve(root, name)
   // Check existing parents as well: a symlinked directory could redirect output.
