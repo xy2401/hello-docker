@@ -1,0 +1,369 @@
+{
+  "format": "uint32le key + uint32le year + 2048 float32le",
+  "dimensions": 2048,
+  "stride": 8200,
+  "documents": 3403,
+  "films": 3278,
+  "dataset": {
+    "name": "movies.f32",
+    "bytes": 27904600,
+    "sha256": "8b26d74c1a60033e55f9b94d73879f9f21798d8ac77fc56f3903c88acf5d5b5e"
+  },
+  "queries": [
+    {
+      "row": 0,
+      "key": 1,
+      "id": "573a139bf29313caabcf3d23",
+      "title": "The Matrix",
+      "year": 1999,
+      "top": [
+        {
+          "key": 492,
+          "id": "573a1397f29313caabce87a9",
+          "title": "TRON",
+          "year": 1982,
+          "score": 0.9516463924773064
+        },
+        {
+          "key": 2437,
+          "id": "573a13bff29313caabd5e33f",
+          "title": "TRON: Legacy",
+          "year": 2010,
+          "score": 0.9256498319376898
+        },
+        {
+          "key": 3130,
+          "id": "573a13dff29313caabdb77ab",
+          "title": "Arrambam",
+          "year": 2013,
+          "score": 0.9199926780187819
+        },
+        {
+          "key": 2735,
+          "id": "573a13caf29313caabd7cef3",
+          "title": "Ra.One",
+          "year": 2011,
+          "score": 0.9176184053540746
+        },
+        {
+          "key": 1102,
+          "id": "573a139af29313caabcef915",
+          "title": "Virtuosity",
+          "year": 1995,
+          "score": 0.9141566828904393
+        }
+      ],
+      "recent": [
+        {
+          "key": 2437,
+          "id": "573a13bff29313caabd5e33f",
+          "title": "TRON: Legacy",
+          "year": 2010,
+          "score": 0.9256498319376898
+        },
+        {
+          "key": 3130,
+          "id": "573a13dff29313caabdb77ab",
+          "title": "Arrambam",
+          "year": 2013,
+          "score": 0.9199926780187819
+        },
+        {
+          "key": 2735,
+          "id": "573a13caf29313caabd7cef3",
+          "title": "Ra.One",
+          "year": 2011,
+          "score": 0.9176184053540746
+        },
+        {
+          "key": 2613,
+          "id": "573a13c5f29313caabd6ee61",
+          "title": "Inception",
+          "year": 2010,
+          "score": 0.9103476718507182
+        },
+        {
+          "key": 1893,
+          "id": "573a13aef29313caabd2e9e2",
+          "title": "Stealth",
+          "year": 2005,
+          "score": 0.9064893792167832
+        }
+      ]
+    },
+    {
+      "row": 1,
+      "key": 2,
+      "id": "573a1390f29313caabcd42e8",
+      "title": "The Great Train Robbery",
+      "year": 1903,
+      "top": [
+        {
+          "key": 344,
+          "id": "573a1396f29313caabce5b00",
+          "title": "A Genius, Two Friends, and an Idiot",
+          "year": 1975,
+          "score": 0.929092683395669
+        },
+        {
+          "key": 285,
+          "id": "573a1396f29313caabce4abe",
+          "title": "The Great Northfield Minnesota Raid",
+          "year": 1972,
+          "score": 0.9195563419477507
+        },
+        {
+          "key": 130,
+          "id": "573a1394f29313caabce081e",
+          "title": "The Tall T",
+          "year": 1957,
+          "score": 0.917421243201815
+        },
+        {
+          "key": 502,
+          "id": "573a1397f29313caabce8aac",
+          "title": "The Grey Fox",
+          "year": 1982,
+          "score": 0.9167748389082617
+        },
+        {
+          "key": 220,
+          "id": "573a1395f29313caabce3040",
+          "title": "Blood River",
+          "year": 1967,
+          "score": 0.916067087406585
+        }
+      ],
+      "recent": [
+        {
+          "key": 2452,
+          "id": "573a13bff29313caabd5fbb9",
+          "title": "Takers",
+          "year": 2010,
+          "score": 0.9157442131087119
+        },
+        {
+          "key": 1528,
+          "id": "573a13a3f29313caabd0de19",
+          "title": "American Outlaws",
+          "year": 2001,
+          "score": 0.9065456500064042
+        },
+        {
+          "key": 2705,
+          "id": "573a13c8f29313caabd78900",
+          "title": "Heathens and Thieves",
+          "year": 2012,
+          "score": 0.9010579836733255
+        },
+        {
+          "key": 1712,
+          "id": "573a13a9f29313caabd1ee4e",
+          "title": "Open Range",
+          "year": 2003,
+          "score": 0.893467534544758
+        },
+        {
+          "key": 1505,
+          "id": "573a13a2f29313caabd0b4cb",
+          "title": "3000 Miles to Graceland",
+          "year": 2001,
+          "score": 0.8927567955061059
+        }
+      ]
+    },
+    {
+      "row": 2190,
+      "key": 2117,
+      "id": "573a13b5f29313caabd42722",
+      "title": "The Dark Knight",
+      "year": 2008,
+      "top": [
+        {
+          "key": 1506,
+          "id": "573a13a2f29313caabd0b570",
+          "title": "Batman Beyond: Return of the Joker",
+          "year": 2000,
+          "score": 0.9580001173317207
+        },
+        {
+          "key": 748,
+          "id": "573a1398f29313caabceb515",
+          "title": "Batman",
+          "year": 1989,
+          "score": 0.9449747670684399
+        },
+        {
+          "key": 2603,
+          "id": "573a13c4f29313caabd6cc80",
+          "title": "The Dark Knight Rises",
+          "year": 2012,
+          "score": 0.9433389281028384
+        },
+        {
+          "key": 3072,
+          "id": "573a13daf29313caabdad1f7",
+          "title": "Batman: The Dark Knight Returns, Part 1",
+          "year": 2012,
+          "score": 0.9355123194567305
+        },
+        {
+          "key": 1850,
+          "id": "573a13aef29313caabd2c349",
+          "title": "Batman Begins",
+          "year": 2005,
+          "score": 0.9310918870188801
+        }
+      ],
+      "recent": [
+        {
+          "key": 1506,
+          "id": "573a13a2f29313caabd0b570",
+          "title": "Batman Beyond: Return of the Joker",
+          "year": 2000,
+          "score": 0.9580001173317207
+        },
+        {
+          "key": 2603,
+          "id": "573a13c4f29313caabd6cc80",
+          "title": "The Dark Knight Rises",
+          "year": 2012,
+          "score": 0.9433389281028384
+        },
+        {
+          "key": 3072,
+          "id": "573a13daf29313caabdad1f7",
+          "title": "Batman: The Dark Knight Returns, Part 1",
+          "year": 2012,
+          "score": 0.9355123194567305
+        },
+        {
+          "key": 1850,
+          "id": "573a13aef29313caabd2c349",
+          "title": "Batman Begins",
+          "year": 2005,
+          "score": 0.9310918870188801
+        },
+        {
+          "key": 3020,
+          "id": "573a13d7f29313caabda4bad",
+          "title": "Batman: The Dark Knight Returns, Part 2",
+          "year": 2013,
+          "score": 0.9251033886824183
+        }
+      ]
+    },
+    {
+      "row": 2711,
+      "key": 2613,
+      "id": "573a13c5f29313caabd6ee61",
+      "title": "Inception",
+      "year": 2010,
+      "top": [
+        {
+          "key": 1043,
+          "id": "573a139af29313caabcef0da",
+          "title": "The City of Lost Children",
+          "year": 1995,
+          "score": 0.9142913187251239
+        },
+        {
+          "key": 603,
+          "id": "573a1398f29313caabce9df6",
+          "title": "Black Moon Rising",
+          "year": 1986,
+          "score": 0.9135340152740298
+        },
+        {
+          "key": 1,
+          "id": "573a139bf29313caabcf3d23",
+          "title": "The Matrix",
+          "year": 1999,
+          "score": 0.9103476718507182
+        },
+        {
+          "key": 2620,
+          "id": "573a13c5f29313caabd6fe15",
+          "title": "Total Recall",
+          "year": 2012,
+          "score": 0.9082112489903402
+        },
+        {
+          "key": 87,
+          "id": "573a1394f29313caabcdee4d",
+          "title": "Beauties of the Night",
+          "year": 1952,
+          "score": 0.8995962985920487
+        }
+      ],
+      "recent": [
+        {
+          "key": 2620,
+          "id": "573a13c5f29313caabd6fe15",
+          "title": "Total Recall",
+          "year": 2012,
+          "score": 0.9082112489903402
+        },
+        {
+          "key": 1529,
+          "id": "573a13a3f29313caabd0df09",
+          "title": "Swordfish",
+          "year": 2001,
+          "score": 0.8942717539112655
+        },
+        {
+          "key": 2945,
+          "id": "573a13d4f29313caabd988ba",
+          "title": "Imaginaerum",
+          "year": 2012,
+          "score": 0.8918435167188297
+        },
+        {
+          "key": 2410,
+          "id": "573a13bef29313caabd5c73e",
+          "title": "Ink",
+          "year": 2009,
+          "score": 0.888078556411532
+        },
+        {
+          "key": 1525,
+          "id": "573a13a3f29313caabd0da5f",
+          "title": "Waking Life",
+          "year": 2001,
+          "score": 0.8876936593686411
+        }
+      ]
+    }
+  ],
+  "yearRanges": 10,
+  "source": {
+    "engine": {
+      "name": "podman",
+      "version": "5.7.0",
+      "rootless": true
+    },
+    "execution": "local-wsl",
+    "sourceRepository": "https://github.com/xy2401/hello-docker",
+    "sourceSha": "3fe777cef2c5546f993de35075570b6cd32a528f",
+    "sourceDirty": false,
+    "toolSha": "3fe777cef2c5546f993de35075570b6cd32a528f",
+    "toolDirty": false,
+    "workflowUrl": null,
+    "archive": {
+      "url": "https://atlas-education.s3.amazonaws.com/sampledata.archive",
+      "etag": "68f309688f8790e3c8c2cc07557d4029-24",
+      "sha256": "0410504b739610564c603a96f53380cc6dc67f4a3aea5eaa81cab4978d851c2e",
+      "bytes": 398249219
+    },
+    "seed": {
+      "id": "573a139bf29313caabcf3d23",
+      "title": "The Matrix",
+      "year": 1999,
+      "sha256": "16efdda4dcfcb9060bb6950d37b63a830095c47ca456c40d0da7fa884227cefb"
+    },
+    "imageRef": "docker.io/mongodb/mongodb-atlas-local@sha256:039cb7353010ee698873018c73e77e77525ef7b1f1fd65a168e157a8abcf3494",
+    "imageId": "sha256:0aa3285337eaf967879fee2a30305106a9251632f291a338fee7c655b71ac3e1",
+    "exportSha256": "33204dfa0350e10ea7fb0e171bed0e3145cb1aa064a4f1cd5839b52320267a86",
+    "measuredAt": "2026-12-20T08:28:46.993Z"
+  }
+}

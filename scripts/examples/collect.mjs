@@ -9,6 +9,7 @@ import { engineSummary, validateOrigin } from '../capture/provenance.mjs'
 import { executionContext, inspectImage } from '../lib/runner.mjs'
 import { executeProcess } from '../lib/process.mjs'
 import { parseEnv } from '../lib/manifest.mjs'
+import { stageDataset } from './dataset.mjs'
 import { evidencePath, immutableImage, makeRecord, sources, verifyRecord } from './record.mjs'
 
 const toolRoot = fileURLToPath(new URL('../../', import.meta.url))
@@ -109,6 +110,7 @@ export async function buildBatch(root, selected, session) {
       const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'teaching-example-'))
       try {
         const mounts = new Map()
+        if (task.dataset) mounts.set(await stageDataset(dir, inputs, task.dataset), '/dataset')
         for (const input of inputs) {
           const file = path.join(dir, input.mount)
           fs.mkdirSync(path.dirname(file), { recursive: true })
