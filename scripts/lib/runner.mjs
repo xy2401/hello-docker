@@ -9,7 +9,12 @@ import { evaluateAssertions } from './manifest.mjs'
 import { executeProcess } from './process.mjs'
 import { portableArgs, sha256, sourceHashes } from './paths.mjs'
 
-const git = (directory, ...args) => execFileSync('git', ['-C', directory, ...args], { encoding: 'utf8', timeout: 10_000 }).trim()
+const git = (directory, ...args) => execFileSync('git', ['-C', directory, ...args], {
+  encoding: 'utf8',
+  // Git in WSL may need to re-read every tracked file on a Windows mount.
+  // Keep the full dirty check and fail closed if even that scan times out.
+  timeout: args[0] === 'status' && wsl() ? 180_000 : 10_000,
+}).trim()
 const dirty = directory => Boolean(git(directory, 'status', '--porcelain'))
 const fullSha = /^[a-f0-9]{40}$/
 const wsl = () => process.platform === 'linux' && Boolean(process.env.WSL_DISTRO_NAME) && /microsoft/i.test(os.release())
