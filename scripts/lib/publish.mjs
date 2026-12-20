@@ -27,7 +27,7 @@ export function publishEvidence(root, entries, { context, git } = {}) {
   if (!context) throw new Error('Missing Actions publication context')
   const prepared = preparePublication(root, entries)
   const sourceSha = prepared[0].result.source.sha
-  if (context.sourceSha !== sourceSha || prepared.some(item => item.result.toolSha !== context.toolSha || item.result.source.repository !== context.repository || item.result.runId !== context.runId || item.result.source.branch !== context.branch)) throw new Error('Publication provenance does not match this workflow')
+  if (context.sourceSha !== sourceSha || prepared.some(item => item.result.execution !== 'github-actions' || item.result.toolSha !== context.toolSha || item.result.source.repository !== context.repository || item.result.runId !== context.runId || item.result.source.branch !== context.branch)) throw new Error('Publication provenance does not match this workflow')
   const runGit = git || (args => execFileSync('git', args, { cwd: root, encoding: 'utf8', timeout: 30_000 }).trim())
   if (runGit(['rev-parse', 'HEAD']) !== sourceSha) throw new Error('Source branch changed before publication')
   if (runGit(['status', '--porcelain', '--untracked-files=no'])) throw new Error('Publication checkout contains tracked changes')
@@ -35,23 +35,7 @@ export function publishEvidence(root, entries, { context, git } = {}) {
   if (typeof branch !== 'string' || !branch || /[\r\n\0]/.test(branch) || branch.startsWith('-')) throw new Error('Invalid publication branch')
   const remote = runGit(['ls-remote', '--exit-code', 'origin', `refs/heads/${branch}`]).split(/\s/)[0]
   if (remote !== sourceSha) throw new Error('Remote branch advanced; artifacts retained, rerun against the new source')
-  const files = ['result.json', 'stdout.txt', 'stderr.txt', 'steps.json']
-  for (const item of prepared) {
-    const destination = within(root, item.manifest.output.evidenceDir)
-    fs.mkdirSync(destination, { recursive: true })
-    const history = `${item.manifest.output.evidenceDir}/runs/${item.result.runId}-${item.result.resourceId}`
-    const historyPath = within(root, history)
-    if (fs.existsSync(historyPath)) throw new Error('Historical snapshot already exists; do not overwrite it')
-    fs.mkdirSync(historyPath, { recursive: true })
-    for (const name of files) {
-      const source = within(item.directory, name, { exists: true })
-      fs.copyFileSync(source, within(root, `${item.manifest.output.evidenceDir}/${name}`))
-      fs.copyFileSync(source, within(root, `${history}/${name}`))
-    }
-    const page = within(root, item.manifest.output.page)
-    fs.mkdirSync(path.dirname(page), { recursive: true })
-    fs.writeFileSync(page, item.page)
-  }
+  writeEvidence(root, prepared)
   const manifests = prepared.map(item => item.manifest)
   const destinations = manifests.flatMap(manifest => [manifest.output.evidenceDir, manifest.output.page])
   runGit(['add', '--', ...destinations])
@@ -62,4 +46,33 @@ export function publishEvidence(root, entries, { context, git } = {}) {
   // A normal push rejects a later race. No rebase or force push of stale evidence.
   runGit(['push', 'origin', `HEAD:refs/heads/${branch}`])
   return { committed: true, files: staged }
+}
+
+export function importEvidence(root, entries) {
+  const prepared = preparePublication(root, entries)
+  writeEvidence(root, prepared)
+  return prepared.map(item => item.manifest.id)
+}
+
+function writeEvidence(root, prepared) {
+  for (const { manifest, result } of prepared) {
+    const history = within(root, `${manifest.output.evidenceDir}/runs/${result.runId}-${result.resourceId}`)
+    if (fs.existsSync(history)) throw new Error('Historical snapshot already exists; do not overwrite it')
+  }
+  const files = ['result.json', 'stdout.txt', 'stderr.txt', 'steps.json']
+  for (const item of prepared) {
+    const destination = within(root, item.manifest.output.evidenceDir)
+    fs.mkdirSync(destination, { recursive: true })
+    const history = `${item.manifest.output.evidenceDir}/runs/${item.result.runId}-${item.result.resourceId}`
+    const historyPath = within(root, history)
+    fs.mkdirSync(historyPath, { recursive: true })
+    for (const name of files) {
+      const source = within(item.directory, name, { exists: true })
+      fs.copyFileSync(source, within(root, `${item.manifest.output.evidenceDir}/${name}`))
+      fs.copyFileSync(source, within(root, `${history}/${name}`))
+    }
+    const page = within(root, item.manifest.output.page)
+    fs.mkdirSync(path.dirname(page), { recursive: true })
+    fs.writeFileSync(page, item.page)
+  }
 }

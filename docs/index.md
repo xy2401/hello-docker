@@ -39,7 +39,7 @@ features:
     link: /kubernetes/
   - icon: 🔬
     title: 可追溯验证
-    details: 共用场景脚本在 GitHub Actions 执行，源码、镜像与日志一同形成验证证据。
+    details: 在 GitHub Actions 或 WSL Podman 中执行，共同记录源码、镜像和日志。
     link: /evidence/
 ---
 
@@ -61,6 +61,6 @@ Hello Docker 把通用容器操作、镜像锁定和证据格式沉淀为公共�
 
 ## 当前验证状态
 
-🧪 实验台可以生成命令、展示源文件和读取已有证据。实际容器实验通过手动 Actions 工作流执行；未采集的场景显示待验证。只有真实运行与断言通过，结果才会自动回写到文档。
+🧪 实验台可以生成命令、展示源文件和读取已有证据。容器场景可由 GitHub Actions 或 WSL Podman 执行。证据页面标明来源，未采集的场景显示待验证。
 
-[查看 Actions 验证证据](/evidence/) · [了解执行与回写规则](/support/actions)
+[查看场景验证证据](/evidence/) · [了解执行与回写规则](/support/actions)

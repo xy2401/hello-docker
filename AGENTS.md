@@ -14,7 +14,7 @@ This project contains a Chinese VitePress handbook and shared Docker tooling. Pa
 
 Use Node.js 22.16+. Run `npm ci`, then `npm run docs:dev` for port 24045. `npm run docs:build` regenerates the portable scenario catalog and builds documentation. `npm run check:manifests` checks scenarios and local links. `npm test` runs Node's test runner with fixture processes, without Docker.
 
-Use `node bin/hello-docker.mjs plan --manifest scenarios/container-basics.json` for offline scenario plans. The scenario runner remains Actions-only. The layered collector in `scripts/capture/` also supports explicitly authorized local Linux/WSL rootless Podman execution. Product recipes and results belong to their product repositories. Run `npm run test:capture` for focused collector checks. Publication and remote Actions still require authorization.
+Use `node bin/hello-docker.mjs plan --manifest scenarios/container-basics.json` for offline plans. GitHub Actions (Docker or Podman) and WSL (rootless Podman) are official capture environments. Record the source and engine separately. Keep common execution and evidence tools in hello-docker, product recipes and results in their product repositories. WSL runs use existing images only. Run `npm run test:capture` for focused collector checks. Execution, downloads, publication and remote Actions still require the corresponding authorization.
 
 ## Coding Style & Naming Conventions
 

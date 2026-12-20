@@ -47,7 +47,20 @@ node bin/hello-docker.mjs plan --manifest scenarios/container-basics.json --shel
 node bin/hello-docker.mjs plan --manifest scenarios/compose-http.json --json
 ```
 
-这些命令只读取配置与源码。本地 `run`、`publish-evidence` 被明确拒绝；这些场景的执行和自动回写由 Linux Actions runner 完成。
+这些命令只读取配置与源码。场景可以在 GitHub Actions 或 WSL 的 Rootless Podman 中采集。执行位置与引擎分别记录，测试替身不能导入正式证据。WSL 在发行版内使用 Node.js，要求本地已有清单锁定的镜像。缺少镜像时停止，不自动拉取。
+
+以下命令以单容器实验为例。先检查计划，获得执行许可后再运行后续步骤。每次使用新的输出目录。`import-evidence` 在本地复核并写入证据和页面，不提交或推送。`publish-evidence` 只交给授权的 Actions 发布任务。
+
+```bash
+manifest=scenarios/container-basics.json
+dir=.artifacts/container-basics-001
+node bin/hello-docker.mjs plan --engine podman --manifest "$manifest"
+node bin/hello-docker.mjs run --engine podman --manifest "$manifest" --output "$dir"
+node bin/hello-docker.mjs check-evidence --manifest "$manifest" --evidence "$dir"
+node bin/hello-docker.mjs import-evidence --manifest "$manifest" --evidence "$dir"
+```
+
+Compose 场景需要已有的 podman-compose 和 Python YAML 模块。WSL 不允许 `--pull`。云端默认复用缓存，手动触发的仓库场景工作流通过组合动作显式请求拉取锁定的镜像。
 
 ## 手动 Actions 验证
 
@@ -75,7 +88,7 @@ Hello Docker 提供 [Ubuntu 26.04 基线](support/capture/ubuntu/Dockerfile)和[
 | MongoDB | [hello-sql](https://github.com/xy2401/hello-sql/tree/main/support/capture/mongodb) | Ubuntu → MongoDB |
 | RabbitMQ | [hello-mq](https://github.com/xy2401/hello-mq/tree/main/support/capture/rabbitmq) | Ubuntu → Erlang → RabbitMQ |
 
-用 `npm run test:capture` 检查采集脚本与展示包处理。真实采集可在获授权的 Linux / WSL 环境或产品项目的手动 Actions 中执行。核验、归档与导入命令见[软件命令与完整文件采集](docs/support/software-capture.md)。
+用 `npm run test:capture` 检查采集脚本与展示包处理。正式采集支持 WSL 的 Rootless Podman 与 GitHub Actions 的 Docker 或 Podman。核验、归档与导入命令见[软件命令与完整文件采集](docs/support/software-capture.md)。
 
 ## 目录
 

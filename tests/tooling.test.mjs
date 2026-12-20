@@ -35,9 +35,9 @@ function executor(manifest, modify = () => {}) {
   const fn = async (program, args, options) => {
     calls.push({ program, args, options })
     let stdout = ''
-    if (args[0] === 'version') stdout = JSON.stringify({ Client: { Version: 'test' }, Server: { Version: 'test-fixture' } })
+    if (args[0] === 'info') stdout = JSON.stringify({ ServerVersion: '27.2.0', SecurityOptions: [] })
     if (args[0] === 'image' && args[1] === 'inspect') stdout = JSON.stringify([{ Id: 'sha256:' + 'c'.repeat(64), Os: 'linux', Architecture: 'amd64', RepoDigests: args.at(-1).includes('@') ? [args.at(-1)] : [] }])
-    if (args[0] === 'inspect') stdout = JSON.stringify([{ State: { Running: false, ExitCode: 0 } }])
+    if (args[0] === 'inspect') stdout = JSON.stringify([{ Image: 'sha256:' + 'c'.repeat(64), State: { Running: false, ExitCode: 0 } }])
     if (args[0] === 'compose' && args.includes('version')) stdout = 'test-compose-fixture\n'
     if (args.includes('config')) stdout = JSON.stringify({ services: { server: { image: manifest.resolvedImages.PYTHON_IMAGE }, client: { image: manifest.resolvedImages.PYTHON_IMAGE } } })
     if (args[0] === 'run' || args.includes('up')) stdout = outputFor(manifest.id)
@@ -62,7 +62,8 @@ test('all three own scenarios are offline-loadable and produce bounded plans', t
   for (const id of ['container-basics', 'image-build', 'compose-http']) {
     const { root, manifest } = fixture(t, id)
     const plan = makePlan(root, manifest)
-    assert(plan.prepare.some(step => step.phase === 'pull'))
+    assert(!plan.prepare.some(step => step.phase === 'pull'))
+    assert(makePlan(root, manifest, 'preview', { pull: true }).prepare.some(step => step.phase === 'pull'))
     assert(plan.cleanup.every(step => !step.args.includes('prune')))
     assert(!plan.execute.args.includes('--privileged'))
   }
@@ -166,10 +167,10 @@ test('publication rejects staged changes outside its allowlist', async t => {
 })
 test('local run command rejects execution before invoking Docker', t => {
   const { root } = fixture(t)
-  const env = { ...process.env, GITHUB_ACTIONS: '' }
+  const env = { ...process.env, GITHUB_ACTIONS: '', WSL_DISTRO_NAME: '' }
   const result = spawnSync(process.execPath, [path.join(project, 'bin/hello-docker.mjs'), 'run', '--root', root, '--manifest', 'scenarios/container-basics.json'], { env, encoding: 'utf8', windowsHide: true })
   assert.equal(result.status, 1)
-  assert.match(result.stderr, /GitHub Actions runner/)
+  assert.match(result.stderr, /GitHub Actions|WSL/)
 })
 test('process runner passes literal argv without a host shell', async () => {
   const result = await executeProcess(process.execPath, ['-e', 'console.log(process.argv[1])', 'literal $HOME `cmd`'], { timeoutMs: 3000 })

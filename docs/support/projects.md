@@ -11,7 +11,7 @@
 
 Bash 使用原有 5.2 镜像锁；Python 使用原有 3.12 镜像锁，不与浏览器 Python 3.14 混为一谈。各自原采集命令与历史证据保留。
 
-独立克隆时，可把工具仓库放在相邻目录，或设置 `HELLO_DOCKER_HOME`。离线入口只做校验和计划生成，Actions 才执行。
+独立克隆时，可把工具仓库放在相邻目录，或设置 `HELLO_DOCKER_HOME`。先离线验证计划。实际执行可选择 WSL 的 Rootless Podman，或在 GitHub Actions 使用 Docker 或 Podman。
 
 ## 软件采集与运行环境
 

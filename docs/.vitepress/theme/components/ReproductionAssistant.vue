@@ -3,7 +3,7 @@ import { computed, nextTick, ref, watch } from 'vue'
 import { useRouter, withBase } from 'vitepress'
 import catalog from '../data/catalog.json'
 import { formatCommand } from '../../../../scripts/lib/shell.mjs'
-import { evidenceFor, hasActionsEvidence } from '../data/evidence'
+import { evidenceFor, hasEvidence, evidenceLabel } from '../data/evidence'
 import { usePlaygroundSelection } from '../data/usePlaygroundSelection'
 
 const selectedId = ref(catalog[0].id)
@@ -14,7 +14,7 @@ const activePanel = ref('plan')
 const feedback = ref('')
 const scene = computed(() => catalog.find(item => item.id === selectedId.value)!)
 const evidence = computed(() => evidenceFor(scene.value.id))
-const evidenceStatus = computed(() => !evidence.value ? '待首次 Actions 验证' : hasActionsEvidence(evidence.value) ? '已有 Actions 历史证据' : '证据未通过')
+const evidenceStatus = computed(() => evidenceLabel(evidence.value))
 watch([selectedId, shell, projectRoot, activePanel], () => { feedback.value = '' })
 const commandText = computed(() => {
   const replace = (step: any) => ({ ...step, args: step.args.map((arg: string) => arg.replaceAll('<project-root>', projectRoot.value)) })
@@ -43,8 +43,8 @@ const workflowUrl = 'https://github.com/xy2401/hello-docker/actions/workflows/ve
 <template>
   <div class="assistant">
     <header class="assistant-heading">
-      <div><span class="eyebrow">HELLO DOCKER / 场景计划</span><h2>把配置变成可追溯的实验</h2><p>查看配置与复现命令，容器实验由 GitHub Actions 执行。</p></div>
-      <span class="status" :class="{ verified: hasActionsEvidence(evidence) }">{{ evidenceStatus }}</span>
+      <div><span class="eyebrow">HELLO DOCKER / 场景计划</span><h2>把配置变成可追溯的实验</h2><p>查看配置与复现命令，核对 GitHub Actions 或 WSL Podman 的采集记录。</p></div>
+      <span class="status" :class="{ verified: hasEvidence(evidence) }">{{ evidenceStatus }}</span>
     </header>
     <div class="controls">
       <label>实验场景<select v-model="selectedId" @change="feedback = ''"><option v-for="item in catalog" :key="item.id" :value="item.id">{{ item.title }}</option></select></label>

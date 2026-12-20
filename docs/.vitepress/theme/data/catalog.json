@@ -52,20 +52,9 @@
         "phase": "engine",
         "program": "docker",
         "args": [
-          "version",
+          "info",
           "--format",
           "{{json .}}"
-        ],
-        "env": {}
-      },
-      {
-        "phase": "pull",
-        "program": "docker",
-        "args": [
-          "pull",
-          "--platform",
-          "linux/amd64",
-          "python:3.12-slim@sha256:2c941e860699f878900b0edc2403613c234d4b32eda3cc9fa7036991a2a63c4a"
         ],
         "env": {}
       },
@@ -220,20 +209,9 @@
         "phase": "engine",
         "program": "docker",
         "args": [
-          "version",
+          "info",
           "--format",
           "{{json .}}"
-        ],
-        "env": {}
-      },
-      {
-        "phase": "pull",
-        "program": "docker",
-        "args": [
-          "pull",
-          "--platform",
-          "linux/amd64",
-          "bash:5.2@sha256:3bee76a96d86d5d2d5efc7c1c570e5a7c95db22348a26944e0e546fa174e3324"
         ],
         "env": {}
       },
@@ -350,20 +328,9 @@
         "phase": "engine",
         "program": "docker",
         "args": [
-          "version",
+          "info",
           "--format",
           "{{json .}}"
-        ],
-        "env": {}
-      },
-      {
-        "phase": "pull",
-        "program": "docker",
-        "args": [
-          "pull",
-          "--platform",
-          "linux/amd64",
-          "bash:5.2@sha256:3bee76a96d86d5d2d5efc7c1c570e5a7c95db22348a26944e0e546fa174e3324"
         ],
         "env": {}
       },
@@ -382,11 +349,11 @@
         "program": "docker",
         "args": [
           "build",
+          "--pull=false",
           "--platform",
           "linux/amd64",
           "--network",
           "none",
-          "--pull=false",
           "--label",
           "io.hello-docker.run=preview",
           "--file",

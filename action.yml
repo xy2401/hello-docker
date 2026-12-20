@@ -37,5 +37,5 @@ runs:
         OUTPUT: ${{ inputs.output }}
       run: |
         node "$TOOL_ROOT/bin/hello-docker.mjs" check-manifest --root "$PROJECT_ROOT" --manifest "$MANIFEST"
-        node "$TOOL_ROOT/bin/hello-docker.mjs" run --root "$PROJECT_ROOT" --manifest "$MANIFEST" --output "$OUTPUT"
+        node "$TOOL_ROOT/bin/hello-docker.mjs" run --engine docker --pull --root "$PROJECT_ROOT" --manifest "$MANIFEST" --output "$OUTPUT"
         node "$TOOL_ROOT/bin/hello-docker.mjs" render-evidence --root "$PROJECT_ROOT" --manifest "$MANIFEST" --evidence "$OUTPUT"
